@@ -21,7 +21,7 @@ Write three short lines before building:
 
 - **Read:** *"<kind of page> for <who, in what moment>, feeling <2 or 3 words>; the first screen's job is <the one job>."*
 - **Mode:** which kind of surface this is, because each has different rules (step 3). **Persuade** (landing and marketing pages), **operate** (dashboards, tools, app screens), **read** (articles, docs), or **experience** (portfolios, campaigns, games).
-- **The rut:** what every page in this category looks like (a coffee roaster: kraft brown, a script logo, a hero photo of beans; a law firm: navy, a stock handshake, three service cards), and its predictable opposite. Avoid both on autopilot. Then name the one memorable thing this design will have that belongs to this business and no other: the shop's chalkboard, the deadline as a countdown, the route on a map.
+- **The rut:** what every page in this category looks like (a coffee roaster: kraft brown, a script logo, a hero photo of beans; a law firm: navy, a stock handshake, three service cards), and its predictable opposite. Avoid both on autopilot. Then name the one memorable thing this design will have that belongs to this business and no other: the shop's chalkboard, the deadline as a countdown, the route on a map. Make it something you can see on the first screen, built into the layout, not only a palette and a typeface.
 
 If two reads are equally likely and would look very different, ask which one. Otherwise state them and build.
 
@@ -40,7 +40,7 @@ Decide these once, as tokens or styles at the top (CSS variables, Figma styles, 
 
 Every screen has one thing that is clearly first. Squint at it: if two things shout equally, demote one. Then follow the mode:
 
-- **Persuade:** headline in at most two lines, a short supporting line, the main action visible without scrolling, four elements at most on the first screen. The page's one job decides what goes first.
+- **Persuade:** headline in at most two lines, a short supporting line, the main action visible without scrolling, four elements at most on the first screen. The page's one job decides what goes first. Don't reach for headline on the left and a photo or form on the right by habit; let the memorable thing shape the first screen when it can.
 - **Operate:** the task comes first, not a pitch. No hero. The data or controls people use most sit where the eye lands; density is fine if it's aligned and scannable; navigation and the current state are always visible. Build it with realistic data, including at least one state that matters (something overdue, an alert, an empty filter result). Test: with the name covered, could someone do the job from this screen?
 - **Read:** the text is the design. Comfortable measure and size, quiet chrome, clear headings, generous line spacing.
 - **Experience:** one strong idea carried all the way through, motion with a purpose, and the plain information (who, what, how to get in touch) still easy to find.
@@ -77,6 +77,7 @@ Fix these on sight:
 - Decoration that imitates a product: a big number with a small label and a row of stats, a coloured stripe down one side of rounded cards, gradient text, cards inside cards
 - Stock phrases: "Elevate", "Seamless", "Unlock", "Crafted with care"
 - A marketing page that could belong to any business: default white or grey, a default sans, one blue or green button, nothing memorable
+- An image placeholder that is the biggest thing on the first screen
 
 Keep these only if they come from this business, not from habit: cream or beige with terracotta, a near-black page with one neon accent, thin editorial rules and a broadsheet grid, ALL-CAPS letter-spaced labels above headings, one word of the headline in italic or another colour.
 
