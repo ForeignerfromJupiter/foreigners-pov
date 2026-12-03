@@ -21,7 +21,7 @@ Write three short lines before building:
 
 - **Read:** *"<kind of page> for <who, in what moment>, feeling <2 or 3 words>; the first screen's job is <the one job>."*
 - **Mode:** which kind of surface this is, because each has different rules (step 3). **Persuade** (landing and marketing pages), **operate** (dashboards, tools, app screens), **read** (articles, docs), or **experience** (portfolios, campaigns, games).
-- **The rut:** what every page in this category looks like (a coffee roaster: kraft brown, a script logo, a hero photo of beans; a law firm: navy, a stock handshake, three service cards), and its predictable opposite. Avoid both on autopilot. Then name the one memorable thing this design will have that belongs to this business and no other: the shop's chalkboard, the deadline as a countdown, the route on a map.
+- **The rut:** what every page in this category looks like (a coffee roaster: kraft brown, a script logo, a hero photo of beans; a law firm: navy, a stock handshake, three service cards), and its predictable opposite. Avoid both on autopilot. Then name the one memorable thing this design will have that belongs to this business and no other: the shop's chalkboard, the deadline as a countdown, the route on a map. In persuade and experience mode, make it something you can see on the first screen, built into the layout, not only a palette and a typeface. In operate and read mode it stays a detail (a header mark, a label style, an empty-state drawing) and never shapes the layout.
 
 If two reads are equally likely and would look very different, ask which one. Otherwise state them and build.
 
@@ -34,12 +34,14 @@ Decide these once, as tokens or styles at the top (CSS variables, Figma styles, 
 - **Space.** One base unit (4 or 8px) and multiples of it. Generous, consistent gaps between sections; tighter inside groups, so grouping reads from spacing alone.
 - **Shape and theme.** One corner-radius system, one theme for the whole design. No section flips to an inverted look without a reason.
 
+**In operate mode** (dashboards, tools, app screens), the business's world lends the palette, the type, and one signature detail, never the layout, navigation, or controls: those stay standard so people can work fast. Character still matters: give the one thing people look for first (the next patient, today's total) a display face with a voice, and set the data in a plain family with tabular numerals and a tighter scale (each size about 1.125 to 1.2 times the one below). Keep the business's ground rather than defaulting to grey; keep strong colour for state and the main action. Panels of equal weight are a smell: one leads, the rest support.
+
 ## 3. Hierarchy, by mode
 
 Every screen has one thing that is clearly first. Squint at it: if two things shout equally, demote one. Then follow the mode:
 
-- **Persuade:** headline in at most two lines, a short supporting line, the main action visible without scrolling, four elements at most on the first screen. The page's one job decides what goes first.
-- **Operate:** the task comes first, not a pitch. No hero. The data or controls people use most sit where the eye lands; density is fine if it's aligned and scannable; navigation and the current state are always visible.
+- **Persuade:** headline in at most two lines, a short supporting line, the main action visible without scrolling, four elements at most on the first screen. The page's one job decides what goes first. Don't reach for headline on the left and a photo or form on the right by habit; let the memorable thing shape the first screen when it can.
+- **Operate:** the task comes first, not a pitch. No hero. The data or controls people use most sit where the eye lands; density is fine if it's aligned and scannable; navigation and the current state are always visible. Build it with realistic data, including at least one state that matters (something overdue, an alert, an empty filter result). Test: with the name covered, could someone do the job from this screen?
 - **Read:** the text is the design. Comfortable measure and size, quiet chrome, clear headings, generous line spacing.
 - **Experience:** one strong idea carried all the way through, motion with a purpose, and the plain information (who, what, how to get in touch) still easy to find.
 
@@ -72,12 +74,14 @@ Fix these on sight:
 - Emoji as icons, purple-to-blue gradients, glassmorphism for no reason
 - Fade-up animation on every section
 - Numbered markers (01, 02, 03) on things that aren't a sequence
+- Decoration that imitates a product: a big number with a small label and a row of stats, a coloured stripe down one side of rounded cards, gradient text, cards inside cards
 - Stock phrases: "Elevate", "Seamless", "Unlock", "Crafted with care"
-- A page that could belong to any business: default white or grey, a default sans, one blue or green button, nothing memorable
+- A marketing page that could belong to any business: default white or grey, a default sans, one blue or green button, nothing memorable
+- An image placeholder that is the biggest thing on the first screen
 
 Keep these only if they come from this business, not from habit: cream or beige with terracotta, a near-black page with one neon accent, thin editorial rules and a broadsheet grid, ALL-CAPS letter-spaced labels above headings, one word of the headline in italic or another colour.
 
-Also: navigation fits on one line on desktop, no button label wraps, nothing overflows at phone width, text and button contrast pass (including light text on a bright button), and there are no em dashes in the copy.
+Also: navigation fits on one line on desktop, no button label wraps, nothing overflows at phone width, layouts hold with the longest real text, typed input survives an error or going back, text and button contrast pass (including light text on a bright button), and there are no em dashes in the copy.
 
 ## Writes to the brain
 
