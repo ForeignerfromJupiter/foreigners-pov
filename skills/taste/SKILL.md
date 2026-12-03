@@ -34,7 +34,7 @@ Decide these once, as tokens or styles at the top (CSS variables, Figma styles, 
 - **Space.** One base unit (4 or 8px) and multiples of it. Generous, consistent gaps between sections; tighter inside groups, so grouping reads from spacing alone.
 - **Shape and theme.** One corner-radius system, one theme for the whole design. No section flips to an inverted look without a reason.
 
-**In operate mode** (dashboards, tools, app screens), the business's world lends the palette, the type, and one signature detail, never the layout, navigation, or controls: those stay standard so people can work fast. One type family is often enough, with a tighter scale (each size about 1.125 to 1.2 times the one below) and tabular numerals for figures. A calm ground is fine here; keep colour for state and the main action.
+**In operate mode** (dashboards, tools, app screens), the business's world lends the palette, the type, and one signature detail, never the layout, navigation, or controls: those stay standard so people can work fast. Character still matters: give the one thing people look for first (the next patient, today's total) a display face with a voice, and set the data in a plain family with tabular numerals and a tighter scale (each size about 1.125 to 1.2 times the one below). Keep the business's ground rather than defaulting to grey; keep strong colour for state and the main action. Panels of equal weight are a smell: one leads, the rest support.
 
 ## 3. Hierarchy, by mode
 
