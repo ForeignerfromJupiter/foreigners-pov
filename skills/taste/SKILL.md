@@ -21,7 +21,7 @@ Write three short lines before building:
 
 - **Read:** *"<kind of page> for <who, in what moment>, feeling <2 or 3 words>; the first screen's job is <the one job>."*
 - **Mode:** which kind of surface this is, because each has different rules (step 3). **Persuade** (landing and marketing pages), **operate** (dashboards, tools, app screens), **read** (articles, docs), or **experience** (portfolios, campaigns, games).
-- **The rut:** what every page in this category looks like (a coffee roaster: kraft brown, a script logo, a hero photo of beans; a law firm: navy, a stock handshake, three service cards), and its predictable opposite. Avoid both on autopilot. Then name the one memorable thing this design will have that belongs to this business and no other: the shop's chalkboard, the deadline as a countdown, the route on a map. Make it something you can see on the first screen, built into the layout, not only a palette and a typeface.
+- **The rut:** what every page in this category looks like (a coffee roaster: kraft brown, a script logo, a hero photo of beans; a law firm: navy, a stock handshake, three service cards), and its predictable opposite. Avoid both on autopilot. Then name the one memorable thing this design will have that belongs to this business and no other: the shop's chalkboard, the deadline as a countdown, the route on a map. In persuade and experience mode, make it something you can see on the first screen, built into the layout, not only a palette and a typeface. In operate and read mode it stays a detail (a header mark, a label style, an empty-state drawing) and never shapes the layout.
 
 If two reads are equally likely and would look very different, ask which one. Otherwise state them and build.
 
