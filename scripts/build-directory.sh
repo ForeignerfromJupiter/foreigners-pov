@@ -26,7 +26,7 @@ cd "$wt"
 # Mirror the source commit exactly, then drop what the directory refuses.
 git rm -rq --ignore-unmatch . >/dev/null
 git checkout "$src" -- .
-git rm -rq --ignore-unmatch hooks scripts evals >/dev/null
+git rm -rqf --ignore-unmatch hooks scripts evals >/dev/null
 
 # Check the result against the directory's file rules.
 fail=0
