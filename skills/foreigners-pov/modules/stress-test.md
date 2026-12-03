@@ -14,7 +14,7 @@ If only one approach has been considered, lay out 2 or 3 first: the smallest tha
 
 Start with what holds up: one or two lines on the strongest part of the concept, so the objections land against its best version.
 
-Then run each voice in turn. Each gives its single sharpest objection, not a list of worries. A voice with nothing real to object says so; never invent a weakness to fill the table. Write each objection as a condition that would sink the concept ("Fails if agency clients email their account manager, not a shared address"), with a kill criterion (the result that means stop or change) and the cheapest test. Rank them by impact, likelihood, and how cheap they are to test. Use the `war-room` agent when available, and send it the concept, success criteria, and principles only.
+Then run each voice in turn. Each gives its single sharpest objection, not a list of worries. A voice with nothing real to object says so; never invent a weakness to fill the table. Write each objection as a condition that would sink the concept ("Fails if agency clients email their account manager, not a shared address"), with a kill criterion (the result that means stop or change) and the cheapest test. Rank them by impact, likelihood, and how cheap they are to test. Use the `war-room` agent when available, and send it the concept, success criteria, and principles only. Before showing the objections, pass them to the `challenger` agent when available (the concept, the objections, and the path to `.foreigners-pov/`) and show only what it keeps. Without agents, do the same check yourself: drop any objection that would read the same for any product, has no mechanism, or is already answered in the project notes.
 
 | Voice | Asks |
 |---|---|

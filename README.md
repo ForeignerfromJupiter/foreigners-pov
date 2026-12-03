@@ -44,7 +44,7 @@ claude plugin marketplace add ForeignerfromJupiter/foreigners-pov
 claude plugin install foreigner@foreignerfromjupiter
 ```
 
-Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, ten commands, four subagents, and two small hooks (see [What it runs](#what-it-runs)).
+Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, ten commands, six subagents, and two small hooks (see [What it runs](#what-it-runs)).
 
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, and 40+ other agents
 
@@ -64,7 +64,7 @@ Recommended: add this line to your project's `AGENTS.md` (or `CLAUDE.md`, `GEMIN
 For product or design decisions (what to build, UI choices, launches, a metric that dropped), use the foreigners-pov skill before answering or writing code.
 ```
 
-The hooks and the four subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
+The hooks and the six subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
 
 ### Claude.ai, or the skill alone in Claude Code
 

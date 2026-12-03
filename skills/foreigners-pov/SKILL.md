@@ -175,12 +175,14 @@ You own the thinking: framing, stage, success criteria, decisions, and the brief
 
 ## Subagents
 
-When this plugin's agents are available (in Claude Code they're named `foreigner:researcher` and so on), use them for parallel or independent work:
+When this plugin's agents are available (in Claude Code they're named `foreigner:researcher` and so on), you are the conductor and they are specialists. You decide which one runs, write its brief, read what it returns, and decide the next step. Specialists never hand work to each other; everything comes back through you. A specialist runs only when its trigger is in front of you, and only for work that gains from a fresh view or from running in parallel. Everything else you do yourself.
 
 - `researcher`: competitor ceilings, analog industries, review and forum mining. Give it the framed problem and the specific questions. Offer it first ("I can research X and Y now, want me to?") and start it only on a yes, or when the person asked for research. Never before the framing is confirmed: research on the wrong framing is wasted.
 - `war-room`: stakeholder objections and the pre-mortem. Give it the concept, success criteria, and principles, not the whole conversation, so its voices aren't anchored to your view.
 - `preflight-runner`: one instance per backlog item, all started in the same turn.
 - `accessibility-auditor`: built UI code or large design files. Small outputs get the inline silent check instead.
+- `challenger`: before you show a war-room or stress-test result, or any list of more than three objections or risks, send it the concept in a few lines, the list, and the path to `.foreigners-pov/`, not your reasoning. Show only what it keeps, in your own words, and mention in one line how many it dropped if any.
+- `visual-checker`: used by the taste skill after rendering, and on visuals another design skill hands back. Send it the screenshot paths, the screen's job, and the mode, not how it was built.
 
 Each agent sees only what you send it. Send the brief and the path to `.foreigners-pov/`.
 
