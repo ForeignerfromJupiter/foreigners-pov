@@ -64,7 +64,7 @@ This is the step that matters most. Look at the real result before you show it:
 - **Code:** if you can run commands, take screenshots and read them. With Node available: `npx -y playwright screenshot --viewport-size=1440,2000 file:///full/path/page.html desktop.png` and again with `--viewport-size=390,1400` for the phone (if it asks, `npx -y playwright install chromium` first). A Chromium-based browser also works headless: `<browser binary> --headless --screenshot=desktop.png --window-size=1440,2000 file:///full/path/page.html`. A preview tool in your environment is fine too.
 - **Figma or Canva:** take a screenshot of the frames or pages you made with the tool's own screenshot or export.
 
-Then look as a stranger would. Write down the first three things your eye lands on and compare them with what should come first. Note the 3 worst problems (broken layout, weak hierarchy, crowding, contrast, a page that could belong to any business, anything in step 7), fix them, and look again. If you can't render, say so in one line and list the 3 things the person should check.
+Then look as a stranger would. Write down the first three things your eye lands on and compare them with what should come first. Look at the whole desktop shot for empty blocks, and at the top of the phone shot for the header. Note the 3 worst problems (broken layout, weak hierarchy, crowding, contrast, a page that could belong to any business, anything in step 7), fix them, and look again. If you can't render, say so in one line and list the 3 things the person should check.
 
 ## 7. Before you show it
 
@@ -81,7 +81,7 @@ Fix these on sight:
 
 Keep these only if they come from this business, not from habit: cream or beige with terracotta, a near-black page with one neon accent, thin editorial rules and a broadsheet grid, ALL-CAPS letter-spaced labels above headings, one word of the headline in italic or another colour.
 
-Also: navigation fits on one line on desktop, no button label wraps, nothing overflows at phone width, layouts hold with the longest real text, typed input survives an error or going back, text and button contrast pass (including light text on a bright button), and there are no em dashes in the copy.
+Also: navigation fits on one line on desktop, no button label wraps, nothing overflows at phone width, the phone header stays on one line and keeps the main action (or the main action sits right under the headline), tabs and filters fit or scroll inside their own row, no large empty block on desktop (side-by-side columns end near the same height), decoration is placed on a grid or a path rather than scattered, a working button never looks disabled, layouts hold with the longest real text, typed input survives an error or going back, text and button contrast pass (including light text on a bright button), and there are no em dashes in the copy.
 
 ## Writes to the brain
 
