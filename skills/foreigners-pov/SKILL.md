@@ -182,7 +182,6 @@ When this plugin's agents are available (in Claude Code they're named `foreigner
 - `preflight-runner`: one instance per backlog item, all started in the same turn.
 - `accessibility-auditor`: built UI code or large design files. Small outputs get the inline silent check instead.
 - `challenger`: before you show a war-room or stress-test result, or any list of more than three objections or risks, send it the concept in a few lines, the list, and the path to `.foreigners-pov/`, not your reasoning. Show only what it keeps, in your own words, and mention in one line how many it dropped if any.
-- `visual-checker`: used by the taste skill after rendering, and on visuals another design skill hands back. Send it the screenshot paths, the screen's job, and the mode, not how it was built.
 
 Each agent sees only what you send it. Send the brief and the path to `.foreigners-pov/`.
 

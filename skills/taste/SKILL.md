@@ -12,7 +12,7 @@ Make visuals look designed for this business, not generated. This skill doesn't 
 ## When to use it
 
 - **You build the visual** (HTML or UI code, a Figma frame, a Canva design): follow every step below.
-- **Another design skill builds it** (for example a Figma or frontend skill the person asked for): let it build, then run step 6's look (with the `visual-checker` agent when available) and step 7 on what comes back, and report only failures.
+- **Another design skill builds it** (for example a Figma or frontend skill the person asked for): let it build, then run step 7 on what comes back and report only failures.
 - **Stay out of it** for a small edit inside an existing design system, or when the person only asked a question.
 
 ## 1. Read it before you design it
@@ -64,9 +64,7 @@ This is the step that matters most. Look at the real result before you show it:
 - **Code:** if you can run commands, take screenshots and read them. With Node available: `npx -y playwright screenshot --viewport-size=1440,2000 file:///full/path/page.html desktop.png` and again with `--viewport-size=390,1400` for the phone (if it asks, `npx -y playwright install chromium` first). A Chromium-based browser also works headless: `<browser binary> --headless --screenshot=desktop.png --window-size=1440,2000 file:///full/path/page.html`. A preview tool in your environment is fine too.
 - **Figma or Canva:** take a screenshot of the frames or pages you made with the tool's own screenshot or export.
 
-When the `visual-checker` agent is available (Claude Code), send it the screenshot paths, the screen's job in one line, and the mode, but not your reasoning or the system you chose: it should see the page the way a stranger would. Fix what it reports, render again, and check the fixes yourself. Without it, do the look yourself:
-
-Look as a stranger would. Write down the first three things your eye lands on and compare them with what should come first. Note the 3 worst problems (broken layout, weak hierarchy, crowding, contrast, a page that could belong to any business, anything in step 7), fix them, and look again. If you can't render, say so in one line and list the 3 things the person should check.
+Then look as a stranger would. Write down the first three things your eye lands on and compare them with what should come first. Note the 3 worst problems (broken layout, weak hierarchy, crowding, contrast, a page that could belong to any business, anything in step 7), fix them, and look again. If you can't render, say so in one line and list the 3 things the person should check.
 
 ## 7. Before you show it
 
