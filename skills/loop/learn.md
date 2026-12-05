@@ -42,6 +42,11 @@ The loop decides which tools, skills and agents to use for each job. The person'
 
 **Explore.** When a fitting tool has no record, give it one low-risk job in a run: a research question, a third variant, a second scan. Try at most one new tool per run, and record how it did.
 
+**Adapt and tell.** When an installed skill, agent or plugin does a job clearly better than the loop's own way (it wins the comparison, or passes checks more often), say so in the next message in one line: "The installed <skill> did <job> better than our builder: <what it does differently>. I'll use it for <job> here." Never copy its text. Learn the technique, write it in our own words, and:
+- use that skill or agent directly for that job from now on, through the toolbox;
+- if the technique would help on computers where it isn't installed, propose a `skill-study` loop (read-only): it studies what the tool does well, drafts an agent or brief of our own that uses the technique, and tests it against the current one on the next real jobs. The new agent joins the loop only if it wins, and only after the person's yes.
+Add the finding to the library's `agents.md`, so it carries to the next job.
+
 **Record.** In `toolbox.md`, per tool and job: runs, passed, average score, failures, last used, and in a line each what it did best, what it got wrong, and the brief that got its best work. Prefer the best record; keep trying a tool whose record is short. Start from the library's `agents.md`: a tool that was strong at a job at an earlier job starts with that as its first guess.
 
 ## 6. The plugin itself (the `improve` run, weekly at most)
