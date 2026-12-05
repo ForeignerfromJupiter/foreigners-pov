@@ -18,7 +18,7 @@ The origin was a week in London on foot and by transit, then scrolling Instagram
 - **I want to move the way a city actually works.** Maps make you pick one mode for the whole journey; real journeys mix walking, tube, and bus. (evidence: own use)
 - **I need to trust a place is worth a detour.** (assumption)
 
-## Why not just use the giant?
+## Where the giant falls short
 
 Maps apps are excellent at "what's near me" and bad at "what's worth going out of my way for". The answer: a hard split between curated (personally verified places) and generic (plain map results with no editorial treatment). The gap is kept visible on purpose; narrow it and the reason to have a curated tier disappears. Lean on the giant for the generic layer; compete on curation and mixed-mode routing.
 

@@ -44,7 +44,7 @@ claude plugin marketplace add ForeignerfromJupiter/foreigners-pov
 claude plugin install foreigner@foreignerfromjupiter
 ```
 
-Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, eight subagents, and two small hooks (see [What it runs](#what-it-runs)).
+Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, nine subagents, and two small hooks (see [What it runs](#what-it-runs)).
 
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, and 40+ other agents
 
@@ -64,7 +64,7 @@ Recommended: add this line to your project's `AGENTS.md` (or `CLAUDE.md`, `GEMIN
 For product or design decisions (what to build, UI choices, launches, a metric that dropped), use the foreigners-pov skill before answering or writing code.
 ```
 
-The hooks and the eight subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
+The hooks and the nine subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
 
 ### Claude.ai, or the skill alone in Claude Code
 
@@ -135,7 +135,7 @@ Each command is also something you can just ask for in plain words. In Claude Co
 | `/foreigner:directions` | Write a directions brief and get 2 or 3 genuinely different visual directions |
 | `/foreigner:research` | Plan interviews to test an assumption (who, questions, what would change your mind), or synthesize notes |
 | `/foreigner:launch` | Pre-launch checklist: measurement on every platform, store rules, remote switches, real devices, day-1 and week-1 checks |
-| `/foreigner:loop` | Keeps working on the product on its own, on a schedule: senses your analytics, feedback and research, picks one problem, builds 2 or 3 variants on branches, checks them, and brings one message with a pick. `start` once, `run` on a schedule. See [the loop](docs/the-loop.md) |
+| `/foreigner:loop` | Keeps working on the product on its own, on a schedule: senses your analytics, feedback and research, picks one problem, builds 2 or 3 variants on branches, checks them, and brings one message with a pick. `start` once, then `tick` hourly. See [the loop](docs/the-loop.md) |
 | `/foreigner:watch` | After launch: check the agreed numbers in your analytics, and when something changed for real, bring the problem and 2 or 3 fixes with a pick in one message. `setup` the first time, `check` on a schedule |
 | `/foreigner:taste` | Visual craft for building a page, screen, UI code, or a Figma or Canva design. Also kicks in on its own whenever visuals get built |
 
@@ -146,10 +146,11 @@ Most product work stops at launch. `/foreigner:loop` keeps going while you're aw
 1. **Sense.** Your analytics (Mixpanel, PostHog, Amplitude, GA4, or an export), feedback, meeting notes if a notes tool is connected, and web research on open questions.
 2. **Decide.** At most one problem a cycle: something that broke for real, an experiment that's due, your latest request, or the top backlog item. New ideas go through the war room first.
 3. **Build.** 2 or 3 variants by different routes, front end and back end, each on its own branch and worktree, behind a flag, with tests and screenshots. Visuals use the taste skill and any design skill you have installed.
-4. **Check.** An evaluator agent runs the tests itself and reviews each variant against your success criteria and principles; UI gets an accessibility pass. Weak variants get one repair round or are dropped.
+4. **Check.** A separate evaluator agent uses each variant with the flag on and off and scores it on a rubric; UI gets an accessibility scan plus a keyboard and zoom pass. Every finding needs evidence. Weak variants get one repair round or are dropped, and the rest are compared in pairs.
 5. **Ask.** One message with the problem, the variants and a pick. It also waits in `.foreigners-pov/inbox.md`.
 6. **You pick and ship.** Reply with a number. It never merges, deploys, pushes to your main branch, or turns on flags.
-7. **Measure and learn.** It watches the pick against a group that didn't get it, records the result, learns how you decide (`playbook.md`) and which tools and skills worked (`toolbox.md`), and starts the next cycle from there.
+7. **Measure and learn.** It watches the pick against a group that didn't get it and records the result. It learns how you decide (`playbook.md`), which tools and skills work here (`toolbox.md`, chosen by results, not by habit), and its own rules for the project (`rules.md`, which it edits itself and retires when they hurt). Loops start loops for areas that need their own attention.
+8. **Gets better everywhere.** Weekly, it can send general lessons home, with no product details and after your yes. Changes to the plugin's own core rules ship only after they win a blind test and you say yes.
 
 It uses the tools you've already connected in Claude, and tells you the one command to add a missing one. It never asks for or copies keys. To connect Mixpanel in Claude Code:
 
@@ -157,7 +158,7 @@ It uses the tools you've already connected in Claude, and tells you the one comm
 claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp
 ```
 
-Run `/foreigner:loop start` once, then schedule `/foreigner:loop run`: a scheduled task in the Claude desktop app (runs while the app is open and the computer awake), or `/schedule` for a cloud run with the laptop closed. For numbers only, without building, use `/foreigner:watch`. The full design is in [docs/the-loop.md](docs/the-loop.md).
+Run `/foreigner:loop start` once, then schedule `/foreigner:loop tick` hourly. A cheap check runs each hour and the right loop kicks in only when something happened. Schedule it with a scheduled task in the Claude desktop app (runs while the app is open and the computer awake), or `/schedule` for a cloud run with the laptop closed. For numbers only, without building, use `/foreigner:watch`. The full design is in [docs/the-loop.md](docs/the-loop.md).
 
 ## The rules
 
@@ -227,7 +228,8 @@ Everything runs locally. The plugin sends nothing anywhere on its own. The hooks
 - **Session-start hook** (`scripts/session-start.sh`): if the project has `.foreigners-pov/`, prints the stage, parked items, and killed-idea index into Claude's context. Otherwise prints nothing.
 - **Prompt hook** (`scripts/prompt-router.sh`): checks each prompt you send for product and design phrasing (for example "landing page", "switch or checkbox", "onboarding", "launch", "rule builder") and, only on a match, adds one line asking Claude to use the foreigners-pov skill. Nothing is stored or sent. It exists because smaller models with many skills installed often skip skills; with it, Haiku uses the router reliably. To turn it off, switch off **Route design prompts to Foreigner's POV** in `/config`.
 - **Researcher agent**: uses web search and fetch, only when you say yes to research, or on an open question during a loop run you set up.
-- **Builder, evaluator and analyst agents** (loop only): the builder edits code on its own branch in a separate worktree and runs your test and dev commands; the evaluator runs tests and reads the diff; the analyst runs read-only analytics queries. None of them push, merge, deploy, or read key files.
+- **Builder, evaluator and analyst agents** (loop only): the builder edits code on its own branch in a separate worktree and runs your test and dev commands; the evaluator runs tests and reads the diff; the analyst runs read-only analytics queries. None of them push, merge, deploy, or read key files. The sentry agent runs the cheap hourly check and only reads.
+- **Lessons** (loop only): weekly, the loop can write general lessons about doing the job, with no product, company, customer or people details. It shows them to you in full and sends them only after your yes, to a private repository you name or as a file you paste.
 - **Analytics**: if you've connected an analytics or data tool (PostHog, Mixpanel, Amplitude, a warehouse), the metric-drop and retro flows read from it, read-only, and say which query they ran. It never changes tracking or data.
 - **Skills** read and write files in `.foreigners-pov/` in your project.
 
