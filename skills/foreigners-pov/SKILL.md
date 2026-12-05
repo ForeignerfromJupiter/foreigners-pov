@@ -115,6 +115,7 @@ The module and case files sit in this skill's own directory (the base directory 
 | Launch | `modules/launch.md` | Release, store submission, or go-live is coming | Internal change behind a flag |
 | Build brief | `modules/build-brief.md` | Agreed solution is about to be coded from scratch | Code is only a small change |
 | Retro | `modules/retro.md` | After launch, against success criteria | Nothing shipped yet |
+| Watch | the `watch` skill | Something shipped and they ask how it's doing, pick a fix from a check-in, or want it watched after launch | Nothing shipped yet |
 
 Worked reasoning chains live in `cases/`. Open one only when the problem in front of you has the same shape (a rules or logic builder, a funnel drop, a consumer discovery product). Use it as a pattern for the questions, not as an answer.
 
@@ -156,7 +157,7 @@ The brain lives in `.foreigners-pov/` at the project root and is the project's m
 
 If they go ahead with a new angle, log it as a new ledger entry that links to the old one.
 
-**Honesty about time.** You don't run between sessions. "Background" work means subagents running in parallel during this session, or checks at session start. Never say you'll keep watching something.
+**Honesty about time.** You don't run between sessions. "Background" work means subagents running in parallel during this session, or checks at session start. Never say you'll keep watching something, unless a scheduled run of the `watch` skill is set up; then name the schedule.
 
 ## When another skill does it better: hand off or suggest
 

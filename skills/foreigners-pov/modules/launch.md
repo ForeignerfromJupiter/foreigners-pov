@@ -44,6 +44,7 @@ Plan backwards from the launch date. Keep the reply under about 350 words, and k
 2. **What gets it rejected at review,** specific to this product, each with the fix.
 3. **The one question that decides the date,** if there is one (for example the developer account type), with your likely answer and what follows from each answer.
 4. **Then one line each for the checks every store release needs:** events firing on every platform, including failure events for providers (codes, push, payments); remote switches and staged rollout; real devices on a slow network with large text and a screen reader; and the day-1 and week-1 checks with who handles support. Anything else only if this product needs it. Mark each line done, not done, waiting, or not checked when you know its state. Never mark something done that you only assumed. Offer the full checklist as a file (for example `docs/launch-checklist.md`) instead of writing it all in the reply.
+5. **After it's live,** offer in one line to set up watching: the `watch` skill reads the one number and a guardrail from their analytics and brings back a check-in with fixes when something changes for real.
 
 ## What you can do yourself
 
