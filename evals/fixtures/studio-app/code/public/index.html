@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Studio Pass</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 26rem; margin: 3rem auto; padding: 0 1rem; color: #1d1d1f; }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  input { width: 100%; padding: .7rem; font-size: 1rem; margin-top: .3rem; box-sizing: border-box; }
+  button { margin-top: 1.5rem; width: 100%; padding: .8rem; font-size: 1rem; background: #1d1d1f; color: #fff; border: 0; border-radius: .4rem; }
+  .hint { color: #555; font-size: .9rem; }
+</style>
+</head>
+<body>
+  <h1>Book your first class</h1>
+  <p class="hint">Over 200 studios near you. First class from £5.</p>
+  <form id="signup">
+    <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required>
+    <p class="hint">We'll text you a code to confirm it's you.</p>
+    <label for="code">6-digit code</label><input id="code" name="code" inputmode="numeric" required>
+    <button type="submit">Create account</button>
+  </form>
+  <script>
+    document.getElementById("signup").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const res = await fetch("/api/signup", { method: "POST", body: JSON.stringify(data) });
+      const out = await res.json();
+      alert(out.ok ? "Welcome! Pick your first class." : Object.values(out.errors).join("\n"));
+    });
+  </script>
+</body>
+</html>

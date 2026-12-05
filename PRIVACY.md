@@ -19,6 +19,7 @@ The plugin writes a project brain to `.foreigners-pov/` (or `.designfounder/` in
 - backlog items and pre-flight results
 - learnings and research notes
 - watch settings and check-ins: the numbers checked, counts from your analytics, short paraphrases of feedback, and proposed fixes. Check-ins never copy names, emails, phone numbers or other details that identify a person.
+- loop settings, the inbox, cycle notes, the playbook (how you pick between options) and the toolbox (which tools are connected and how well they did). The toolbox lists tool names, never keys or tokens.
 
 These files can contain personal data if you put it there, for example names or quotes from interview notes you paste in. They stay on your machine unless you commit or share them yourself. You can edit or delete the folder at any time; the plugin works without it.
 

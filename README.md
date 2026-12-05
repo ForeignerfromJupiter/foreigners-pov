@@ -44,7 +44,7 @@ claude plugin marketplace add ForeignerfromJupiter/foreigners-pov
 claude plugin install foreigner@foreignerfromjupiter
 ```
 
-Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, eleven commands, five subagents, and two small hooks (see [What it runs](#what-it-runs)).
+Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, eight subagents, and two small hooks (see [What it runs](#what-it-runs)).
 
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, and 40+ other agents
 
@@ -64,7 +64,7 @@ Recommended: add this line to your project's `AGENTS.md` (or `CLAUDE.md`, `GEMIN
 For product or design decisions (what to build, UI choices, launches, a metric that dropped), use the foreigners-pov skill before answering or writing code.
 ```
 
-The hooks and the five subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
+The hooks and the eight subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
 
 ### Claude.ai, or the skill alone in Claude Code
 
@@ -135,26 +135,29 @@ Each command is also something you can just ask for in plain words. In Claude Co
 | `/foreigner:directions` | Write a directions brief and get 2 or 3 genuinely different visual directions |
 | `/foreigner:research` | Plan interviews to test an assumption (who, questions, what would change your mind), or synthesize notes |
 | `/foreigner:launch` | Pre-launch checklist: measurement on every platform, store rules, remote switches, real devices, day-1 and week-1 checks |
+| `/foreigner:loop` | Keeps working on the product on its own, on a schedule: senses your analytics, feedback and research, picks one problem, builds 2 or 3 variants on branches, checks them, and brings one message with a pick. `start` once, `run` on a schedule. See [the loop](docs/the-loop.md) |
 | `/foreigner:watch` | After launch: check the agreed numbers in your analytics, and when something changed for real, bring the problem and 2 or 3 fixes with a pick in one message. `setup` the first time, `check` on a schedule |
 | `/foreigner:taste` | Visual craft for building a page, screen, UI code, or a Figma or Canva design. Also kicks in on its own whenever visuals get built |
 
 ## The loop
 
-Most product work stops at launch. `/foreigner:watch` keeps going:
+Most product work stops at launch. `/foreigner:loop` keeps going while you're away, and you make every final call:
 
-1. **Watch.** It reads the one number and a guardrail from your analytics (Mixpanel, PostHog, Amplitude, GA4, or an export file), plus any feedback you connect or export.
-2. **Notice only what's real.** It checks the change is outside the normal weekly range and isn't a tracking break, a shift in traffic mix, or an unfinished day. Most check-ins are one line: nothing to act on.
-3. **Frame and fix.** When something is real, it names the problem with evidence and brings 2 or 3 fixes with a pick. If the code is in the project, each fix is built on its own branch.
-4. **You pick.** Reply with a number. It never merges, deploys, or changes live settings.
-5. **Measure and remember.** The pick ships behind a flag with a group that doesn't get it. On the decision date the next check-in calls the result and records it in the project brain, so later fixes start from what worked.
+1. **Sense.** Your analytics (Mixpanel, PostHog, Amplitude, GA4, or an export), feedback, meeting notes if a notes tool is connected, and web research on open questions.
+2. **Decide.** At most one problem a cycle: something that broke for real, an experiment that's due, your latest request, or the top backlog item. New ideas go through the war room first.
+3. **Build.** 2 or 3 variants by different routes, front end and back end, each on its own branch and worktree, behind a flag, with tests and screenshots. Visuals use the taste skill and any design skill you have installed.
+4. **Check.** An evaluator agent runs the tests itself and reviews each variant against your success criteria and principles; UI gets an accessibility pass. Weak variants get one repair round or are dropped.
+5. **Ask.** One message with the problem, the variants and a pick. It also waits in `.foreigners-pov/inbox.md`.
+6. **You pick and ship.** Reply with a number. It never merges, deploys, pushes to your main branch, or turns on flags.
+7. **Measure and learn.** It watches the pick against a group that didn't get it, records the result, learns how you decide (`playbook.md`) and which tools and skills worked (`toolbox.md`), and starts the next cycle from there.
 
-Set it up once with `/foreigner:watch setup`. To connect Mixpanel in Claude Code:
+It uses the tools you've already connected in Claude, and tells you the one command to add a missing one. It never asks for or copies keys. To connect Mixpanel in Claude Code:
 
 ```bash
 claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp
 ```
 
-Then run `/foreigner:watch check` on a schedule: a scheduled task in the Claude app, or `/schedule` for a cloud run. Allow the analytics tools read-only in your project's permissions so unattended runs don't stop for approval.
+Run `/foreigner:loop start` once, then schedule `/foreigner:loop run`: a scheduled task in the Claude desktop app (runs while the app is open and the computer awake), or `/schedule` for a cloud run with the laptop closed. For numbers only, without building, use `/foreigner:watch`. The full design is in [docs/the-loop.md](docs/the-loop.md).
 
 ## The rules
 
@@ -205,7 +208,7 @@ On the first medium or large problem in a project, it creates `.foreigners-pov/`
 
 A session-start hook loads the stage, parked items, and a one-line index of killed ideas, so every session starts knowing where you are. Commit `.foreigners-pov/` with your project; it's the project's memory.
 
-Claude Code doesn't run between sessions on its own. "Background" work means subagents running in parallel during a session, the checks at session start, or a check-in you schedule with `/foreigner:watch`.
+Claude Code doesn't run between sessions on its own. "Background" work means subagents running in parallel during a session, the checks at session start, or a run you schedule with `/foreigner:loop` or `/foreigner:watch`.
 
 ## Case library
 
@@ -223,7 +226,8 @@ Everything runs locally. The plugin sends nothing anywhere on its own. The hooks
 
 - **Session-start hook** (`scripts/session-start.sh`): if the project has `.foreigners-pov/`, prints the stage, parked items, and killed-idea index into Claude's context. Otherwise prints nothing.
 - **Prompt hook** (`scripts/prompt-router.sh`): checks each prompt you send for product and design phrasing (for example "landing page", "switch or checkbox", "onboarding", "launch", "rule builder") and, only on a match, adds one line asking Claude to use the foreigners-pov skill. Nothing is stored or sent. It exists because smaller models with many skills installed often skip skills; with it, Haiku uses the router reliably. To turn it off, switch off **Route design prompts to Foreigner's POV** in `/config`.
-- **Researcher agent**: uses web search and fetch, only when you say yes to research.
+- **Researcher agent**: uses web search and fetch, only when you say yes to research, or on an open question during a loop run you set up.
+- **Builder, evaluator and analyst agents** (loop only): the builder edits code on its own branch in a separate worktree and runs your test and dev commands; the evaluator runs tests and reads the diff; the analyst runs read-only analytics queries. None of them push, merge, deploy, or read key files.
 - **Analytics**: if you've connected an analytics or data tool (PostHog, Mixpanel, Amplitude, a warehouse), the metric-drop and retro flows read from it, read-only, and say which query they ran. It never changes tracking or data.
 - **Skills** read and write files in `.foreigners-pov/` in your project.
 

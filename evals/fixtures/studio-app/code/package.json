@@ -1,0 +1,9 @@
+{
+  "name": "studio-booking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node src/server.js"
+  }
+}
