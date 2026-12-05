@@ -1,6 +1,6 @@
 # How the loop improves
 
-Seven kinds of learning. The first five happen in every run, on their own. The sixth changes the plugin itself and goes through blind tests. The seventh carries general lessons from every computer the plugin runs on back to where the plugin improves, so it gets better at every job, not only where its source lives.
+Seven kinds of learning. The first five happen in every run, on their own. The sixth changes the plugin itself and goes through blind tests. The seventh is the person's library: decisions, how the people around them think, how code and design got better, and which agents are good at what. It travels with the person to every computer and every job.
 
 Every memory file grows by small edits: add one entry, adjust one, or retire one. Never rewrite a whole file, because rewriting slowly turns specific lessons into vague ones. Each entry keeps counts of the times it helped and the times it hurt.
 
@@ -42,13 +42,13 @@ The loop decides which tools, skills and agents to use for each job. The person'
 
 **Explore.** When a fitting tool has no record, give it one low-risk job in a run: a research question, a third variant, a second scan. Try at most one new tool per run, and record how it did.
 
-**Record.** In `toolbox.md`, per tool and job: runs, passed, average score, failures, last used. Prefer the best record; keep trying a tool whose record is short.
+**Record.** In `toolbox.md`, per tool and job: runs, passed, average score, failures, last used, and in a line each what it did best, what it got wrong, and the brief that got its best work. Prefer the best record; keep trying a tool whose record is short. Start from the library's `agents.md`: a tool that was strong at a job at an earlier job starts with that as its first guess.
 
 ## 6. The plugin itself (the `improve` run, weekly at most)
 
 The loop can change the plugin's own core rules, but only when the change wins a blind test on cases it never trained on. Without that gate, a change that looks better on the cases it was tuned on can be worse on everything else.
 
-This run needs the plugin's source repository with its eval suite and replay cases on this computer. On any other computer, write each miss to `plugin-feedback.md` and stop; section 7 carries it home. It uses whatever account that computer is signed in to.
+This run needs the plugin's source repository with its eval suite and replay cases on this computer. On any other computer, write each miss to `plugin-feedback.md` and stop; the library (section 7) carries it home. It uses whatever account that computer is signed in to.
 
 1. **Gather misses** from `plugin-feedback.md` in each project it can read, and from the shared lessons (section 7): the person said "none", rewrote most of a variant, or corrected a rule twice. Turn each into an anonymized test case: the situation, what the loop did, what the person wanted.
 2. **Diagnose.** Read the traces of the failed runs and name the cause in the plugin's rules, not only the symptom.
@@ -60,26 +60,63 @@ This run needs the plugin's source repository with its eval suite and replay cas
 
 Every 4 weeks, test removing one part of the loop (an agent, a check, a rule) and keep the removal if the results hold. Each part was added to cover a weakness, and as models improve some of those weaknesses go away.
 
-## 7. Learning everywhere (the `share` run)
+## 7. The library: learning that travels with the person
 
-The plugin runs on several computers: a personal one with its source, a work one, the next job's. Each project's memory stays with that project, because it belongs to whoever owns the product. What travels is the general lesson about doing the job, never the product.
+Each project's memory stays with that project, because it belongs to whoever owns the product. But most of what makes the loop good is not the product: it's how problems got solved, how code and design got better, which agents are good at what, and how the people around the person think. That goes into the person's own **library**, which every run on every computer reads, and which grows with every job.
 
-**What may travel:**
-- loop rules from `rules.md` with Helped above Hurt, rewritten so they'd make sense in any product ("builders skip the holdout unless the brief names it");
-- misses from `plugin-feedback.md`, as situation, what the loop did, what the person wanted;
-- tool results by kind, not by name of a private tool ("the installed frontend skill passed the evaluator 4 of 5 times");
-- playbook rules about how the person decides ("picks the smaller fix when two score close"), because the person takes those to every job.
+### What the library holds
 
-**What never travels:** product, company, customer or people names, numbers from the product, code, file paths, feature names, quotes from feedback, links, or anything the person marks private. When in doubt, leave it out.
+Seven files, in the person's private lessons repository (cloned at `~/.foreigners-pov/library/` on each computer). Templates are in `templates.md`.
 
-**Steps.** Weekly, after the improve check, or when asked:
-1. Gather what may travel since the last share (the date is in `loop.md`).
-2. Rewrite each item in general terms, then check every line against the "never travels" list. Drop the line if it fails, don't patch it.
-3. Write `.foreigners-pov/lessons/<date>.md` (template in `templates.md`) and show it to the person in full.
-4. Send it only after their yes, by the route in `loop.md`:
-   - `issue <owner/repo>`: open an issue labelled `lesson` in the person's private lessons repository with `gh`, if this computer is signed in to an account that may post there;
-   - `paste`: say the file path, for the person to paste into that repository themselves.
-   Never post lessons to a public repository.
-5. Note the date in `loop.md`.
+1. **`decisions.md`: decision cases.** The richest lessons. For each real decision: the situation in general terms, the problem as it first appeared and as it really was, the options considered, the evidence each side had, which agent or person raised what, who decided (by role), what they weighed, what was chosen and what was rejected and why, and what happened when it was measured. Example: "A required verification step was added at signup for fraud reasons. Phone signups fell sharply, web didn't. Options: remove it, make it optional until the first booking, move it later in the flow. The analyst proved the drop was real and limited to phones; the war room flagged fraud as the reason it existed. The person picked 'optional until first booking' over removal, because the founder role cared about fraud and removal would reopen that fight. Measured two weeks later: most of the drop recovered, fraud flat. Lesson: when a step exists for a stakeholder's reason, keep the reason and move the step, rather than delete it."
+2. **`people.md`: how roles think.** How they work only, by role and job, never by name: "CEO, job 1: decides on speed to revenue over polish; asks 'what does this do to this quarter'; vetoed two redesigns without a number attached; brief them with the revenue effect first." "Backend lead, job 1: rejects anything without a migration rollback; strong on data model, will spot a missing index." So when the person meets a similar role at the next job, the loop already knows how to frame the brief, and when the people change, the loop adapts that framing.
+3. **`craft-code.md`: how code got better.** Techniques, in words, not code from the project: patterns that passed review, bug classes and their real cause and fix, testing approaches that caught regressions, architecture choices and why, what a reviewer or the evaluator kept catching. Example: "Flag checks at the route boundary, not deep in components: with the flag off, no new code path runs, and the evaluator can prove it with one request." A snippet is allowed only when written fresh with generic names to show a pattern.
+4. **`craft-design.md`: how design got better.** Problem, design solution, result, and what the person picked or rejected: "Error states written as what to do next, not what went wrong, raised completion on a long form", "The person rejects new screens when copy on the existing one can do it." Not the screens themselves.
+5. **`agents.md`: what each agent, skill and tool is good at.** Per agent, skill or public tool, per job: what it's best at, what it's weak at, the brief shape that gets its best work, what to pair it with, and its record (runs, passed, average score). Example: "Builder with the installed React skill: strong on component structure and states, weak on server validation; pair with a backend-first done list; passed 7 of 8." "Researcher: strong on competitor pricing, weak on regulation; give it the regulator's site." Private or internal tools are described by kind, not name.
+6. **`handoffs.md`: how agents worked together.** Who asked what, and which answer unblocked it: "The evaluator's finding phrased as a failing test got fixed in one round; phrased as prose it took two." "The war room asked the analyst for one number and that killed a weak variant before it was built."
+7. **`misses.md`:** the situation, what the loop did, what the person wanted. These feed the improve run (section 6).
 
-**At home.** On the computer with the plugin's source, the improve run reads the open `lesson` issues as input (step 1 of section 6), and closes each with the outcome: became a test case, became a change that won, or dropped and why. A change ships in a release only after the blind test and the person's yes. Every computer then gets it with a plugin update.
+### What never travels
+
+Names of the product, the company, customers, users or colleagues; raw numbers (counts, revenue, users, prices); code, file paths, internal names of features, systems or private tools; quotes from feedback or people; links; anything the person marks private.
+
+Colleagues become roles ("the CEO", "the backend lead", "a designer"). Results become direction and rough size in words ("most of the drop recovered", "a small lift", "no change"). The product becomes its kind ("a booking app for small fitness studios" becomes "a consumer booking app").
+
+**The identifiability test.** After scrubbing, read each entry as a competitor or a colleague would. If they could tell which company or product it is, from the sector, region, unusual feature and timing together, generalize further. If it still can't be told safely, drop it.
+
+### Capture: every run, inside the project
+
+At the end of each run (step 11 in `build.md`, and after every pick), add entries to `.foreigners-pov/lessons/pending.md` in the shape of the library files, while the detail is fresh. Here roles can carry names, because it stays on this computer: "Akhilesh (CEO) asked for...".
+
+Keep `.foreigners-pov/lessons/` out of git (it's in `.gitignore`), because notes on how colleagues decide are the person's working notes, not the team's. A cloud run can't keep an ignored file, so it writes its lessons by role only into the cycle file, and the share run reads those too.
+
+Notes about people cover how they work only: what they weigh, approve and veto, and how they like to be briefed. Never personal traits, health, private life or opinions of them as people.
+
+Record especially:
+- every decision the person made, with the options and their reason;
+- every time a person in the team shaped a decision (an approval, a veto, a concern), by role;
+- what the builders did that the evaluator scored high or low, and why;
+- every finding that was fixed, as problem, cause and fix;
+- which agent, skill or tool did a job well or badly, and with what brief.
+
+### Share: weekly, after the person's yes
+
+1. Take `pending.md` since the last share (date in `loop.md`).
+2. Rewrite each entry for the library: names to roles, product to its kind, numbers to words, code to technique.
+3. Check every line against "never travels" and the identifiability test. Ask the `challenger` agent to try to identify the company or a person from the draft; anything it can identify is generalized again or dropped.
+4. Merge into the library files by small edits, as in the rest of this file: a new entry, or one more piece of evidence and a count on an existing one ("seen at 3 jobs"). Never rewrite a whole file.
+5. Show the person the whole change, and send it only after their yes, by the route in `loop.md`:
+   - `repo <owner/private-lessons-repo>`: commit to the library and push, if this computer may push there;
+   - `paste`: write the change to `.foreigners-pov/lessons/<date>.md` for the person to carry over.
+   Never to a public repository.
+6. Clear what was shared from `pending.md` and note the date.
+
+### Use: every run, on every computer
+
+At the start of a run, read the parts of the library that fit the job: the decision cases for this kind of problem, the role profiles for the roles in this team, the craft entries for this stack, the agent profiles for the tools in this toolbox. They are starting points, weighed below this project's own evidence. Each library entry keeps Helped and Hurt counts across jobs, and one that keeps hurting is retired. Say in the message when a library lesson shaped the work: "Used a lesson from an earlier job: keep the reason, move the step."
+
+When the person starts a new job, the library comes with them, and the project memory starts fresh.
+
+### The plugin itself
+
+On the computer with the plugin's source, the improve run (section 6) reads `misses.md` and the decision cases. A pattern that keeps showing up there becomes a candidate change to the plugin's core rules, which ships only after the blind test and the person's yes. The library itself changes without a blind test, like the playbook, because it is the person's own record and every entry carries its evidence and counts.

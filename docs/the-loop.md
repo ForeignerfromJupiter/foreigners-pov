@@ -58,7 +58,14 @@ The conductor is the `loop` skill, in the main session, because only the main se
 4. **Your playbook** (every pick). How you decide: the kind of fix you pick, what you reject, your quality bar. Two consistent picks make a rule.
 5. **The toolbox** (every run). Results per tool and job, as above.
 6. **The plugin itself** (weekly at most, with a blind test). Misses become test cases. A change to the plugin's core rules is kept only if it beats the current version and plain Claude on cases it never saw. It ships in a release only after your yes.
-7. **Learning everywhere** (weekly, after your yes). Each project's memory stays with that project, because it belongs to whoever owns the product. General lessons about doing the job (rules that held, misses, which kinds of tools worked, how you decide) are rewritten with no product, company, customer or people details, shown to you in full, and sent home only after your yes: to a private lessons repository on your GitHub, or as a file you paste there. On the computer with the plugin's source, the weekly improve run reads them, and what wins the blind test reaches every computer with the next plugin update. So the work you do at one job makes it better at the next, without taking anything from the first.
+7. **Your library** (every run, travels with you). Each project's memory stays with that project, because it belongs to whoever owns the product. But most of what makes the loop good isn't the product, and that goes into your own library, in a private repository, read by every run on every computer:
+   - **Decision cases:** the problem as it looked and as it really was, the options, who raised what, who decided and what they weighed, what was rejected, and what happened when it was measured.
+   - **How roles think:** "the CEO decides on speed to revenue and wants the number first", "the backend lead rejects anything without a rollback". By role, never by name, and about how they work only. At your next job the loop already knows how to brief a CEO like that, and adapts when the people differ.
+   - **Code craft and design craft:** techniques that passed review, bug classes with their real cause and fix, design solutions you picked or rejected and why. In words, never the code or screens.
+   - **Agents:** what each agent, skill and tool is best and weakest at, the brief that gets its best work, what to pair it with, and its record. An agent that's great at back end at one job is the first pick at the next.
+   - **Handoffs:** which agent asked which, and what unblocked the work.
+
+   Each run writes these to a notes file in the project while the detail is fresh, with names. That file stays out of git. Weekly, the loop turns them into library entries: names become roles, the product becomes its kind, numbers become words ("most of the drop recovered"), code becomes technique. The challenger agent then tries to identify the company or a person from the draft, and anything it can identify is generalized again or dropped. You read the whole change, and it goes to your library only after your yes. Patterns that keep appearing there become candidate changes to the plugin's core rules, which still need the blind test.
 
 ## Where it runs and what kicks it off
 
@@ -79,7 +86,7 @@ The brain lives in the repository (`.foreigners-pov/`), so another computer, acc
 
 On its own: read analytics and feedback, search the web, use tools you already signed in to, write in the brain, start read-only loops, edit its own project rules, make branches and worktrees, build, run tests, start a local preview, take screenshots, open draft pull requests if you allowed it at setup.
 
-Never: merge, deploy, push to your main branch, turn on flags, change live data or settings, spend past the budget, message anyone, accept terms, send lessons without your yes, or release a change to the plugin without your yes. Never reads key files (`.env`, keychains, credential stores) or copies keys from one place to another. If a tool isn't connected, it tells you the one command to connect it, and you sign in yourself.
+Never: merge, deploy, push to your main branch, turn on flags, change live data or settings, spend past the budget, message anyone, accept terms, add to your library without your yes, or release a change to the plugin without your yes. Never reads key files (`.env`, keychains, credential stores) or copies keys from one place to another. If a tool isn't connected, it tells you the one command to connect it, and you sign in yourself.
 
 ## Start
 

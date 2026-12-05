@@ -14,7 +14,7 @@ Commands: test `<cmd>` | type check `<cmd>` | lint `<cmd>` | dev `<cmd>` on port
 Flags: <system, or "config constant, off by default">
 Never touch: <paths or areas>
 Inbox: file | <GitHub issue, if they want replies from their phone>
-Share lessons: off | issue <owner/private-lessons-repo> | paste | Last shared: <date>
+Library: ~/.foreigners-pov/library/ | Share: off | repo <owner/private-lessons-repo> | paste | Last shared: <date>
 ```
 
 `loops/<name>.md`:
@@ -60,8 +60,8 @@ Budget: <share of the daily cap>
 ```
 # Toolbox (rebuilt per computer)
 
-| Tool | Job | Source | Runs | Passed | Avg score | Failures | Last used | Notes |
-|---|---|---|---|---|---|---|---|---|
+| Tool | Job | Source | Runs | Passed | Avg score | Failures | Last used | Best at | Weak at | Brief that works |
+|---|---|---|---|---|---|---|---|---|---|---|
 
 ## Gaps
 - <job>: <the one command or connector that adds it>
@@ -90,21 +90,70 @@ Budget: <share of the daily cap>
 - <date>: <situation>. The loop did: <what>. The person wanted: <what>.
 ```
 
-`lessons/<date>.md`:
+`lessons/pending.md` (in the project; names allowed here, it never leaves as is):
 ```
-# Lessons, <date> (general, no product details)
+# Pending lessons (since <date of last share>)
 
-## Loop rules that held
-- <rule in general terms>. Helped <n>, hurt <n>, over <n> weeks.
+## Decisions
+- <date>. Problem as it looked: <...>. As it really was: <...>. Options: <a, b, c>. Evidence: <...>. Raised by: <agent or name (role)>. Decided by: <name (role)>, because <...>. Rejected: <option, why>. Result: <after measuring, or pending>.
+
+## People
+- <name (role)>: <what they weighed, approved, vetoed, how they like to be briefed>
+
+## Code
+- Problem: <...>. Cause: <...>. Fix or technique: <in words>. Caught by: <test, evaluator, reviewer>.
+
+## Design
+- Problem: <...>. Solution: <...>. Picked or rejected by the person, because <...>. Result: <...>.
+
+## Agents and tools
+- <agent, skill or tool> on <job>: <did well>, <did badly>, brief that worked: <...>.
+
+## Handoffs
+- <agent> asked <agent> <what>; <what unblocked it>.
 
 ## Misses
-- Situation: <general>. The loop did: <what>. The person wanted: <what>.
-
-## Tools by kind
-- <kind of tool or skill>: <job>, passed <x> of <y>, <one-line note>.
-
-## How the person decides
-- <rule>. Seen <n> times.
-
-Checked against the "never travels" list: yes
+- Situation: <...>. The loop did: <...>. The person wanted: <...>.
 ```
+
+Library files (`~/.foreigners-pov/library/`, the person's private lessons repository; no names, numbers or product details):
+
+`decisions.md`:
+```
+# Decision cases
+
+## <kind of problem, e.g. "a required step hurts conversion on one platform">
+Situation: <the product's kind and the moment, in general terms>
+Problem as it looked / as it was: <...> / <...>
+Options: <...>
+Evidence and who raised it: <agent or role: what>
+Decided by: <role>, weighing <...>. Rejected: <option, why>
+Result: <direction and size in words>
+Lesson: <one line>. Seen at <n> jobs. Helped: <n> Hurt: <n>
+```
+
+`people.md`:
+```
+# How roles think
+
+## <role>, job <n>
+- Weighs: <...>. Approves when: <...>. Vetoes when: <...>
+- Brief them with: <...>
+```
+
+`craft-code.md` and `craft-design.md`:
+```
+# <Code | Design> craft
+
+- <technique or solution>. When: <the kind of problem>. Why it works: <...>. Evidence: <where it passed or won, in words>. Seen at <n> jobs. Helped: <n> Hurt: <n>
+```
+
+`agents.md`:
+```
+# Agents, skills and tools
+
+| Agent, skill or tool | Job | Best at | Weak at | Brief that works | Pair with | Runs | Passed | Avg score |
+|---|---|---|---|---|---|---|---|---|
+```
+
+`handoffs.md` and `misses.md`: one line per entry, in the shape of the pending file.

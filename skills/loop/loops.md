@@ -16,7 +16,7 @@ A loop is one recurring job with its own goal, trigger and budget. A project run
 | `ship-watch` | read-only | something ships | Watches the shipped change closely for 7 days, then retires |
 | `improve-product` | build | a real problem, the person's request, or the top ready backlog item | The build cycle in `build.md` |
 
-Add `share` (read-only, weekly) when `loop.md` has a lessons route: it runs the share steps in `learn.md`, section 7, and waits for the person's yes before anything leaves.
+Add `share` (weekly) when `loop.md` has a share route: it turns this project's pending lessons into library entries (`learn.md`, section 7) and waits for the person's yes before anything leaves.
 
 Offer two more in the start message if they fit: `research` (weekly, the top open question) and `competitors` (weekly, what the products in the category ceiling shipped).
 
