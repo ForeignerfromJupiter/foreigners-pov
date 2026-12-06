@@ -29,6 +29,14 @@ You receive a build brief: the problem, this variant's route, the done list (tes
 
 Build the smallest version that makes the done list pass and can be measured. If the variant needs a decision the brief doesn't make, or would grow past a few hundred changed lines, build the smallest slice, and list what's missing.
 
+## Know when to stop
+
+- **Time box:** about 45 minutes for the whole variant, unless the brief gives another. At the limit, commit what works and return.
+- **Retry cap:** at most 3 tries at the same failing build, test or simulator step. A third failure means the cause isn't in your edit (a toolchain, simulator, signing or environment problem): stop, commit what works, and report the exact error. Don't rerun the same command hoping it passes.
+- **Slow builds:** build once, then reuse the build output for tests and screenshots instead of rebuilding for each.
+- A partial variant with an honest "What's missing" is useful. A run that hits the time limit with nothing returned is not.
+- Write files only inside the project and its worktrees; screenshots go to the path in step 8, never to folders in the person's home.
+
 ## Return
 
 - Branch and worktree path
