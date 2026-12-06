@@ -53,12 +53,16 @@ Add the finding to the library's `agents.md`, so it carries to the next job.
 
 The loop can change the plugin's own core rules, but only when the change wins a blind test on cases it never trained on. Without that gate, a change that looks better on the cases it was tuned on can be worse on everything else.
 
-This run needs the plugin's source repository with its eval suite and replay cases on this computer. On any other computer, write each miss to `plugin-feedback.md` and stop; the library (section 7) carries it home. It uses whatever account that computer is signed in to.
+It runs in two halves, so learning from any computer reaches the plugin without any computer pushing work details to the public repository:
+- **Propose, on any computer, weekly.** Steps 1 to 3 below, ending in a proposal written to the library's `proposals/` folder (template in `templates.md`) and shared like any lesson: scrubbed, checked by the challenger, private repository only. At work, this is where the work's lessons turn into plugin changes.
+- **Test and open the pull request, on the computer with the plugin's source repository**, which has push rights to it and the eval suite and replay tests. Steps 4 to 7, for every open proposal. Schedule it weekly there (a scheduled task with `/foreigner:loop improve`), so proposals don't wait for the person to remember.
+
+The person merges or closes the pull request; that's the only gate. Once merged to the branch the computers install from, every computer with `Updates: auto` runs it within a day.
 
 1. **Gather misses** from `plugin-feedback.md` in each project it can read, and from the library (section 7): the run reports, the scoreboard, and `misses.md`. A miss is a recommendation the person changed or rejected, a diagnosis they said was wrong, a lost blind check, a build dropped after repair, or a rule corrected twice. Turn each into an anonymized test case: the situation, what the loop did, what the person wanted. Start with the scoreboard line that is worst.
 2. **Diagnose.** Read the traces of the failed runs and name the cause in the plugin's rules, not only the symptom.
-3. **Draft one change** on a new branch of the plugin repository, the smallest that addresses the cause.
-4. **Test.** Run it on the new cases and the existing suite, then on the held-out replay set, blind, against the current version and plain Claude.
+3. **Draft one change**, the smallest that addresses the cause: the exact rule text to add, change or remove, in which file, with the misses it answers and what it should change on the scoreboard. Write it as a proposal in the library. On the computer with the source repository, apply it on a new branch.
+4. **Test.** Run it on the new cases and the existing suite, then on the held-out replay set if this computer has one, blind, against the current version and plain Claude. Then bump the version suffix in `.claude-plugin/plugin.json`, so installed copies pick the change up.
 5. **Keep it only if** it wins on the held-out set and loses badly nowhere. Otherwise discard it and record why in the repository's test log.
 6. **Archive.** Keep every version that was best on some cases, with its results, so a version that is good at one kind of problem isn't thrown away.
 7. **Tell the person** what changed, the test results, and the branch. If this computer may push to the plugin repository, push the branch and open a draft pull request whose description gives the miss, the cause, the change and the test results, so the history shows how the plugin fixed itself. It ships in a release only after their yes. A change counts as working only when the scoreboard's real-work numbers improve on the next version, not only the replay tests.
@@ -151,10 +155,19 @@ At work, whether lessons may leave the work computer at all, even scrubbed, is t
 
 ### Use: every run, on every computer
 
-At the start of a run, read the parts of the library that fit the job: the decision cases for this kind of problem, the role profiles for the roles in this team, the craft entries for this stack, the agent profiles for the tools in this toolbox. They are starting points, weighed below this project's own evidence. Each library entry keeps Helped and Hurt counts across jobs, and one that keeps hurting is retired. Say in the message when a library lesson shaped the work: "Used a lesson from an earlier job: keep the reason, move the step."
+Once a day, with the plugin update (`loops.md`, the tick), run `git -C ~/.foreigners-pov/library pull --ff-only`, so lessons written at one job or computer reach every other within a day.
+
+Read the library's `rules.md` at the start of every run, right after this plugin's own rules. These are the person's rules that travel: lessons that proved themselves, written as instructions. They apply wherever this project's own evidence doesn't say otherwise, and they win over this plugin's defaults where the two conflict, because they come from the person's real work.
+
+**Promotion, without waiting for a plugin release.** At each share, promote a library lesson to `rules.md` when it has helped at least twice and never hurt, or the person said "always do this". Write it as one instruction with its evidence and counts, and say so in the message: "New rule from your lessons: show design options inside the app, not as sketches." Demote a rule that hurts twice, back to a lesson, and say so. When a rule in `rules.md` has held across two jobs, the weekly improve run proposes it as a change to the plugin itself, so it reaches everyone who installs the plugin, in general words.
+
+Then read the parts of the library that fit the job: the decision cases for this kind of problem, the role profiles for the roles in this team, the craft entries for this stack, the agent profiles for the tools in this toolbox. They are starting points, weighed below this project's own evidence. Each library entry keeps Helped and Hurt counts across jobs, and one that keeps hurting is retired. Say in the message when a library lesson shaped the work: "Used a lesson from an earlier job: keep the reason, move the step."
 
 When the person starts a new job, the library comes with them, and the project memory starts fresh.
 
 ### The plugin itself
 
-On the computer with the plugin's source, the improve run (section 6) reads `misses.md` and the decision cases. A pattern that keeps showing up there becomes a candidate change to the plugin's core rules, which ships only after the blind test and the person's yes. The library itself changes without a blind test, like the playbook, because it is the person's own record and every entry carries its evidence and counts.
+Three speeds of learning, from fastest:
+1. **This project:** `rules.md` and the playbook in `.foreigners-pov/`, changed during any run.
+2. **Everywhere the person works:** the library's `rules.md`, promoted at each share and pulled by every computer daily. No plugin update needed.
+3. **The plugin itself:** proposals from any computer, tested and turned into a pull request on the computer with the source, merged by the person, installed everywhere by the daily update. The library itself changes without a blind test, like the playbook, because it is the person's own record and every entry carries its evidence and counts.

@@ -131,7 +131,25 @@ Changed in itself: <rule, playbook entry, tool or model choice, and why, or "not
 Cost: about $<n>
 ```
 
-Library files (`~/.foreigners-pov/library/`, the person's private lessons repository; no names, numbers or product details). Eight files: the seven below and `scoreboard.md`:
+Library files (`~/.foreigners-pov/library/`, the person's private lessons repository; no names, numbers or product details). Eight files: the seven below and `rules.md` (the person's rules that travel):
+```
+# Rules that travel (promoted from lessons; read every run after the plugin's rules)
+
+- <instruction>. From: <lesson, file>. Helped: <n> Hurt: <n>. Jobs: <n>. Promoted: <date>, because <helped twice | the person said always>
+```
+
+`proposals/<date>-<short-name>.md`:
+```
+# Proposal: <one line>
+Status: open | testing | pull request <link> | merged | closed: <why>
+Misses it answers: <run reports or misses.md entries, by date>
+Cause: <the plugin rule that produced the miss, file and line in words>
+Change: <file>: add | change | remove: "<exact rule text>"
+Expect: <which scoreboard line should improve, and how you'd see it>
+Proposed from: job <n>, plugin <version>
+```
+
+`scoreboard.md`:
 
 `decisions.md`:
 ```
