@@ -33,18 +33,19 @@ From the arguments, or from what the person said:
 
 ## Start (once per project)
 
-1. **Toolbox.** Build `.foreigners-pov/toolbox.md` (see `learn.md`, Toolbox).
-2. **Brain.** If `state.md` has no one number and success criteria, run the `foreigners-pov` skill on what the product is and stop after its reply. A loop needs a target.
-3. **Watching.** If there is no `watch.md`, follow the watch skill's setup.
-4. **Settings.** Write `loop.md` from the template. Fill what you can find yourself: the test, type check, lint and dev commands from the project files, the default branch, whether a flag system exists. Ask at most 3 questions, each with a likely answer:
+1. **Learn the history first.** If the project already has work behind it, read it before anything else, read-only: the last two weeks of commits on the active branches (at most about 60), pull request reviews and their fixes, and the person's corrections in this session. Turn each correction that came up twice into a project rule or a playbook entry, each decision into `lessons/pending.md`, and write a run report (`retro`). Do the same when the loop is set up partway through a job: the work already done is the best evidence there is. Keep it under about $3; say what it learned in three lines.
+2. **Toolbox.** Build `.foreigners-pov/toolbox.md` (see `learn.md`, Toolbox).
+3. **Brain.** If `state.md` has no one number and success criteria, run the `foreigners-pov` skill on what the product is and stop after its reply. A loop needs a target.
+4. **Watching.** If there is no `watch.md`, follow the watch skill's setup.
+5. **Settings.** Write `loop.md` from the template. Fill what you can find yourself: the test, type check, lint and dev commands from the project files, the default branch, whether a flag system exists. Ask at most 3 questions, each with a likely answer:
    - the daily budget (likely: $20 a day, counted at API prices),
    - whether branches may be pushed and draft pull requests opened (likely: local branches only),
    - anything it must never touch (likely: payments, auth).
    Look for the person's library at `~/.foreigners-pov/library/`. If it's there, read it and say in one line what it brings (for example "12 decision cases and 6 agent profiles from earlier work"). If not, say in one line how to start one: a private repository cloned there. Set `Share: paste` unless the library can be pushed from this computer; if it can, offer `auto` in one line, so every run's report lands in their private repository. On a work computer, say in the same line that sending even scrubbed lessons off it is their call under their employer's rules. Offer `Blind check: on` in one line: once a week, one real task against plain Claude, judged by them (`learn.md`, section 7).
    If `.gitignore` doesn't cover `.claude/worktrees/` and `.foreigners-pov/lessons/`, offer to add them: builders work in the first, and the second holds the person's own working notes.
-5. **Loops.** Create the default loops in `.foreigners-pov/loops/` (see `loops.md`). The build loop needs the person's yes; ask in the same message as the settings.
-6. **Memory.** Write `playbook.md` (seeded from `decisions.md` and the ledger), an empty `rules.md`, `inbox.md` and `spend.md`.
-7. **Schedule.** Say how in two or three lines (see `loops.md`, Events): an hourly scheduled task in the Claude desktop app with the prompt `/foreigner:loop tick`, on Sonnet (see `models.md`), or a cloud scheduled task with `/schedule` for runs with the laptop closed, plus the alert and GitHub triggers if they want things to kick in the moment they happen.
+6. **Loops.** Create the default loops in `.foreigners-pov/loops/` (see `loops.md`). The build loop needs the person's yes; ask in the same message as the settings.
+7. **Memory.** Write `playbook.md` (seeded from `decisions.md` and the ledger), an empty `rules.md`, `inbox.md` and `spend.md`.
+8. **Schedule.** Say how in two or three lines (see `loops.md`, Events): an hourly scheduled task in the Claude desktop app with the prompt `/foreigner:loop tick`, on Sonnet (see `models.md`), or a cloud scheduled task with `/schedule` for runs with the laptop closed, plus the alert and GitHub triggers if they want things to kick in the moment they happen.
 
 ## The message
 
@@ -84,3 +85,5 @@ When the person answers:
 - **Quiet is fine.** Don't invent a problem to have something to build.
 - **Say what failed.** If a tool, agent, build or test fails, say which in one line and carry on with the rest.
 - **At most 3 questions per message**, each with a likely answer.
+- **Every point answered.** When the person sends several points at once, list them, and in the reply mark each one: done, not done and why, or a question. Never drop one silently.
+- **Never go quiet on long work.** For work with many screens, frames or files, finish and show one piece first, then the rest. In a session, give a one-line status every few minutes.

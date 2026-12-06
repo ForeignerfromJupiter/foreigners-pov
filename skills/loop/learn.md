@@ -142,7 +142,7 @@ Each share:
 1. Take the run reports and `pending.md` since the last share (date in `loop.md`).
 2. Rewrite each entry for the library: names to roles, product to its kind, numbers to words, code to technique.
 3. Check every line against "never travels" and the identifiability test. Ask the `challenger` agent to try to identify the company or a person from the draft; anything it can identify is generalized again or dropped.
-4. Merge into the library files by small edits: a new entry, or one more piece of evidence and a count on an existing one ("seen at 3 jobs"). Never rewrite a whole file. Update the scoreboard.
+4. Merge into the library files by small edits: a new entry, or one more piece of evidence and a count on an existing one ("seen at 3 jobs"). Never rewrite a whole file. Update this week's scoreboard row for this job, adding a row only when a new week starts.
 5. Before any push, check the repository is private: `gh repo view <owner/repo> --json visibility` must say `PRIVATE`. Anything else stops the push, and the message says why. Never push lessons to a public repository, the plugin's own included.
 6. Commit with a one-line message that says what happened ("improve-product: diagnosis confirmed, variant B picked as recommended, builder passed first time"), and push.
 7. Clear what was shared from `pending.md` and note the date.

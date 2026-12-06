@@ -14,7 +14,7 @@ For Claude, the steps. Do them in order, say in one line what each did, and stop
    - `claude plugin marketplace add ~/.foreigners-pov/plugin`
    - `claude plugin install foreigner@foreignerfromjupiter`
 
-   Tell the person to restart Claude Code once, so the plugin loads.
+   Tell the person to restart Claude Code once, so the plugin loads, and that a restart keeps this conversation: in a terminal, `claude --continue` picks it up; in the desktop app, reopen this session. After the restart, carry on from step 4 without waiting to be asked.
 
 4. **The library.** Ask the person for the full name of their private lessons repository, owner included. Don't guess it from the signed-in account: on a work computer the library belongs to their personal account, and the work account is only a collaborator on it. Never create a new lessons repository on a work account; the library has to stay the person's when they leave the job. Run `gh repo view <repo> --json visibility`. It must say `PRIVATE`; if it doesn't, stop and say why. Then run `gh repo clone <repo> ~/.foreigners-pov/library`, or `git -C ~/.foreigners-pov/library pull` if it's already there. If this account can't see the repository, say the person needs to accept the collaborator invite on GitHub first.
 
