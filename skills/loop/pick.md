@@ -12,6 +12,8 @@ Built:
 2. ...
 3. ...
 My pick: <n>, because <one line>.
+People already affected: <who> -> <what the pick does for them, built into it>
+How we'll know: <number> by <platform or group>, flag on against off; stop if <stop line>; decide on <date>
 Learned: <one line, only if a rule, a playbook entry, a tool choice or a result changed>
 Reply with 1, 2 or 3, "none", or what to change.
 ```

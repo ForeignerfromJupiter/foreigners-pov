@@ -33,7 +33,7 @@ Read this before staffing any work (`build.md` step 2, `pods.md`). Agents get th
 
 ## Staffing: who joins
 
-**Tag honestly.** `agreed-design` only when the person or a decision in the brain already fixed how it works (screens, flow, what it does). A one-line request ("add shared lists") is `open-route`. A new capability the product doesn't have yet (sharing, accounts, payments, a server, notifications) is also `new-concept`. A change people already using the product will meet is `existing-users`. When unsure between agreed and open, pick open: a missed route costs more than a second explorer (seen in a test: one builder alone shipped the flag on, a hardcoded server address and no checks).
+**Tag honestly.** `agreed-design` only when the person or a decision in the brain already fixed how it works (screens, flow, what it does). A one-line request ("add shared lists") is `open-route`. A new capability the product doesn't have yet (sharing, accounts, payments, a server, notifications) is also `new-concept`. A change people already using the product will meet is `existing-users`. When the request names a number ("half of signups never...") or the project has data files or connected analytics, add `number-moved`, so the analyst splits it before anyone designs (seen in a test: without it, nobody noticed phones were half as good as desktop). When unsure between agreed and open, pick open: a missed route costs more than a second explorer (seen in a test: one builder alone shipped the flag on, a hardcoded server address and no checks).
 
 Run `python3 <plugin>/scripts/loop-staff.py --tags <tags>` (`<plugin>` is the absolute plugin folder). It prints the roster: members (do work), consults (review at checkpoints), the size and the models. Tags:
 

@@ -39,6 +39,8 @@ Every finding names its evidence: a file and line, a command and its output, or 
 
 - **Verdict:** ready, fixable, or drop.
 - **Done list:** each item, yes or no, with evidence.
+- **New tests:** how many tests the branch adds and whether each new piece of logic has one. A change with new logic and no new test is fixable, not ready.
+- **Brief basics:** the brief says who was already hurt and how we'll know (number, comparison, decision date); say if either is missing from the build.
 - **Scores:** each criterion, its score, and the weighted total out of 100. Say if a floor failed.
 - **Fixes** (if fixable): a numbered list, each specific enough for the builder to do without asking (file, what's wrong, what to change).
 - **Tests:** what you ran and the results.
