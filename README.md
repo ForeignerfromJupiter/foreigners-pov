@@ -152,7 +152,7 @@ Most product work stops at launch. `/foreigner:loop` keeps going while you're aw
 7. **Measure and learn.** It watches the pick against a group that didn't get it and records the result. It learns how you decide (`playbook.md`), which tools and skills work here (`toolbox.md`, chosen by results, not by habit), and its own rules for the project (`rules.md`, which it edits itself and retires when they hurt). Loops start loops for areas that need their own attention.
 8. **Gets better with you, everywhere.** Your own library, in a private repository, travels to every computer and every job: decision cases (the problem, the options, who decided and why, what happened), how roles like a CEO or a backend lead decide, code and design craft, and which agents are best at what. Names become roles and nothing about the product or the company leaves; you read every addition first. Changes to the plugin's own core rules ship only after they win a blind test and you say yes.
 
-It uses the tools you've already connected in Claude, and tells you the one command to add a missing one. It never asks for or copies keys. To connect Mixpanel in Claude Code:
+It picks the model and effort for each job (Haiku for quick checks, Sonnet for most work, Opus for big builds and decisions), learns which is enough from its own record, and steps down as the day's budget runs low. It uses the tools you've already connected in Claude, and tells you the one command to add a missing one. It never asks for or copies keys. To connect Mixpanel in Claude Code:
 
 ```bash
 claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp

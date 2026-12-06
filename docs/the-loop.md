@@ -48,6 +48,8 @@ The conductor is the `loop` skill, in the main session, because only the main se
 | `accessibility-auditor` | Automated scan plus operating the page, WCAG 2.2 AA |
 | `challenger` | Confirms or rejects each finding before it reaches you |
 
+**It picks the model for each job.** A quick check runs on Haiku, a normal build on Sonnet, and a large build, a new concept or a decision about what ships on Opus, with effort set to match. It starts at the cheapest model that should manage, steps up a level when the work fails its checks, and steps down when its record shows a cheaper model does the job as well. When the day's budget is 70% used, everything that can step down does. The checker is never smaller than the model whose work it checks.
+
 **It picks its own tools.** It lists everything connected (analytics, design, docs, deploy, database, browser control, web search), the skills and agents installed, and the command-line tools signed in. For each job it picks by results in this project: how often a tool's work passed the evaluator, its average score, its failures. A tool with no record yet gets one low-risk job to try. Your picks count too, but they're one signal, not the main one.
 
 ## How it gets better

@@ -60,8 +60,8 @@ Budget: <share of the daily cap>
 ```
 # Toolbox (rebuilt per computer)
 
-| Tool | Job | Source | Runs | Passed | Avg score | Failures | Last used | Best at | Weak at | Brief that works |
-|---|---|---|---|---|---|---|---|---|---|---|
+| Tool | Job | Model and effort | Source | Runs | Passed | Avg score | Cost per run | Failures | Last used | Best at | Weak at | Brief that works |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 ## Gaps
 - <job>: <the one command or connector that adds it>
@@ -152,8 +152,8 @@ Lesson: <one line>. Seen at <n> jobs. Helped: <n> Hurt: <n>
 ```
 # Agents, skills and tools
 
-| Agent, skill or tool | Job | Best at | Weak at | Brief that works | Pair with | Runs | Passed | Avg score |
-|---|---|---|---|---|---|---|---|---|
+| Agent, skill or tool | Job | Model and effort that was enough | Best at | Weak at | Brief that works | Pair with | Runs | Passed | Avg score |
+|---|---|---|---|---|---|---|---|---|---|
 ```
 
 `handoffs.md` and `misses.md`: one line per entry, in the shape of the pending file.

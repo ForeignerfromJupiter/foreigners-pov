@@ -47,7 +47,7 @@ The loop decides which tools, skills and agents to use for each job. The person'
 - if the technique would help on computers where it isn't installed, propose a `skill-study` loop (read-only): it studies what the tool does well, drafts an agent or brief of our own that uses the technique, and tests it against the current one on the next real jobs. The new agent joins the loop only if it wins, and only after the person's yes.
 Add the finding to the library's `agents.md`, so it carries to the next job.
 
-**Record.** In `toolbox.md`, per tool and job: runs, passed, average score, failures, last used, and in a line each what it did best, what it got wrong, and the brief that got its best work. Prefer the best record; keep trying a tool whose record is short. Start from the library's `agents.md`: a tool that was strong at a job at an earlier job starts with that as its first guess.
+**Record.** In `toolbox.md`, per tool, job and model: runs, passed, average score, failures, last used, and in a line each what it did best, what it got wrong, and the brief that got its best work. Prefer the best record; keep trying a tool whose record is short. Start from the library's `agents.md`: a tool that was strong at a job at an earlier job starts with that as its first guess.
 
 ## 6. The plugin itself (the `improve` run, weekly at most)
 

@@ -32,7 +32,7 @@ Keep at most the number in `loop.md` (default 8). Retire a loop that hasn't fire
 
 What a scheduled or event-triggered run does. It must be cheap when nothing happened.
 
-1. Start the `sentry` agent with the time of the last tick (the last line of `spend.md`) and any alert payload.
+1. Start the `sentry` agent on Haiku with the time of the last tick (the last line of `spend.md`) and any alert payload.
 2. **Nothing fired:** append one line to `spend.md`. If the person is in the session, say "Quiet: <the one number> <value>, normal <range>." Otherwise say nothing. Stop.
 3. **Something fired:** match each fired trigger to its loop. Run them in this order: an answered inbox entry (the pick flow), something broke, an experiment is due, something shipped, a loop that's due. Read-only loops can run in parallel. At most one build cycle per tick; queue the rest in their loop files.
 4. Update each loop that ran: a line under "Last runs", its next due time, and its baton.
@@ -41,7 +41,7 @@ What a scheduled or event-triggered run does. It must be cheap when nothing happ
 
 `spend.md` has one line per run: date and time, loop, run type, estimated cost. Claude Code doesn't tell a skill its exact cost, so estimate: a quiet tick about $0.20, a read-only loop run $0.50 to $2, a build cycle about $3 per variant built. If a headless run reports its cost, use that number instead.
 
-Before any build cycle, add today's lines. If the cycle would take the day past the cap in `loop.md`, don't start it: put it at the top of the inbox as waiting for budget, and say so in one line. The estimates are at API prices. On a subscription plan they come out of the plan's usage, not as charges.
+Before any build cycle, add today's lines. Past 70% of the cap, agents step down a model level (`models.md`). If the cycle would take the day past the cap in `loop.md`, don't start it: put it at the top of the inbox as waiting for budget, and say so in one line. The estimates are at API prices. On a subscription plan they come out of the plan's usage, not as charges.
 
 ## Stopping and circuit breakers
 
