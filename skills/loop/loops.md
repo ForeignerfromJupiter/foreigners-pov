@@ -39,7 +39,7 @@ What a scheduled or event-triggered run does. It must be cheap when nothing happ
 
 ## Budget
 
-`spend.md` has one line per run: date and time, loop, run type, estimated cost. Claude Code doesn't tell a skill its exact cost, so estimate: a quiet tick about $0.20, a read-only loop run $0.50 to $2, a build cycle about $3 per variant built. If a headless run reports its cost, use that number instead.
+`spend.md` has one line per run: date and time, loop, run type, estimated cost. Claude Code doesn't tell a skill its exact cost, so estimate: a quiet tick about $0.20, a read-only loop run $0.50 to $2, a build cycle about $3 per variant built. If a headless run reports its cost, use that number instead. These estimates hold for a fresh run. A run inside a long session re-reads that session and can cost several times more, so scheduled runs should always start a new session, and a tick run inside a long conversation should say its estimate may be low.
 
 Before any build cycle, add today's lines. Past 70% of the cap, agents step down a model level (`models.md`). If the cycle would take the day past the cap in `loop.md`, don't start it: put it at the top of the inbox as waiting for budget, and say so in one line. The estimates are at API prices. On a subscription plan they come out of the plan's usage, not as charges.
 
