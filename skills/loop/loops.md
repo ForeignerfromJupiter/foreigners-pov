@@ -16,7 +16,7 @@ A loop is one recurring job with its own goal, trigger and budget. A project run
 | `ship-watch` | read-only | something ships | Watches the shipped change closely for 7 days, then retires |
 | `improve-product` | build | a real problem, the person's request, or the top ready backlog item | The build cycle in `build.md` |
 
-Add `share` (weekly) when `loop.md` has a share route: it turns this project's pending lessons into library entries (`learn.md`, section 7) and waits for the person's yes before anything leaves.
+Add `share` when `loop.md` has a share route other than `paste`: it turns this project's run reports and pending lessons into library entries and updates the scoreboard (`learn.md`, section 7). With `auto` it runs after every run that did work, with `review` weekly after the person's yes. Add `blind-check` (weekly, read-only plus one agent run) when `loop.md` says `Blind check: on`.
 
 Offer two more in the start message if they fit: `research` (weekly, the top open question) and `competitors` (weekly, what the products in the category ceiling shipped).
 

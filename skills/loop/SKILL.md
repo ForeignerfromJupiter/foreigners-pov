@@ -29,7 +29,7 @@ From the arguments, or from what the person said:
 - **pick**: the person answered a loop message ("2", "go with B", "none", "2 but shorter copy"). Below.
 - **status**: the loops and their state, what's waiting for the person, experiments running, spend today, and what was learned lately, on one screen.
 - **improve**: the weekly self-improvement run. `learn.md`.
-- **share**: move this project's pending lessons into the person's library, scrubbed of names and product details, after they read them. `learn.md`, section 7.
+- **share**: move this project's run reports and pending lessons into the person's library, scrubbed of names and product details, by the route in `loop.md`. `learn.md`, section 7.
 
 ## Start (once per project)
 
@@ -40,7 +40,7 @@ From the arguments, or from what the person said:
    - the daily budget (likely: $20 a day, counted at API prices),
    - whether branches may be pushed and draft pull requests opened (likely: local branches only),
    - anything it must never touch (likely: payments, auth).
-   Look for the person's library at `~/.foreigners-pov/library/`. If it's there, read it and say in one line what it brings (for example "12 decision cases and 6 agent profiles from earlier work"). If not, say in one line how to start one: a private repository cloned there. Set `Share: paste` unless the library can be pushed from this computer (`learn.md`, section 7).
+   Look for the person's library at `~/.foreigners-pov/library/`. If it's there, read it and say in one line what it brings (for example "12 decision cases and 6 agent profiles from earlier work"). If not, say in one line how to start one: a private repository cloned there. Set `Share: paste` unless the library can be pushed from this computer; if it can, offer `auto` in one line, so every run's report lands in their private repository. On a work computer, say in the same line that sending even scrubbed lessons off it is their call under their employer's rules. Offer `Blind check: on` in one line: once a week, one real task against plain Claude, judged by them (`learn.md`, section 7).
    If `.gitignore` doesn't cover `.claude/worktrees/` and `.foreigners-pov/lessons/`, offer to add them: builders work in the first, and the second holds the person's own working notes.
 5. **Loops.** Create the default loops in `.foreigners-pov/loops/` (see `loops.md`). The build loop needs the person's yes; ask in the same message as the settings.
 6. **Memory.** Write `playbook.md` (seeded from `decisions.md` and the ledger), an empty `rules.md`, `inbox.md` and `spend.md`.
@@ -71,7 +71,7 @@ When the person answers:
 2. **Prepare shipping.** Add the experiment row to `watch.md`: branch, flag, who gets it, the holdout, decision date, stop line. If `loop.md` allows draft pull requests, open one for the picked branch and give the link. Then say exactly what the person does to ship: merge, turn the flag on for the share. You don't ship. Create or update the `ship-watch` loop for it.
 3. **A change request** ("2 but shorter copy"): send the picked branch's builder back with the change, check it again, and reply with the updated variant only.
 4. **"None":** ask the one question that would most change the variants. Log the rejected routes and the reason in the ledger, so they don't come back.
-5. **Learn** (see `learn.md`): add the decision to `lessons/pending.md` with the options, who shaped it and why. Say what you learned in one line.
+5. **Learn** (see `learn.md`): add the decision to `lessons/pending.md` with the options, who shaped it and why, and fill in the "Person" line of the run report. With `Share: auto`, share now. Say what you learned in one line.
 
 ## Rules
 

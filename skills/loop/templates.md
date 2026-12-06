@@ -14,7 +14,8 @@ Commands: test `<cmd>` | type check `<cmd>` | lint `<cmd>` | dev `<cmd>` on port
 Flags: <system, or "config constant, off by default">
 Never touch: <paths or areas>
 Inbox: file | <GitHub issue, if they want replies from their phone>
-Library: ~/.foreigners-pov/library/ | Share: off | repo <owner/private-lessons-repo> | paste | Last shared: <date>
+Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
+Blind check: off | on (weekly, one real task against plain Claude)
 ```
 
 `loops/<name>.md`:
@@ -116,7 +117,20 @@ Budget: <share of the daily cap>
 - Situation: <...>. The loop did: <...>. The person wanted: <...>.
 ```
 
-Library files (`~/.foreigners-pov/library/`, the person's private lessons repository; no names, numbers or product details):
+`lessons/runs/<date>-<loop>.md` (scrubbed: roles, kinds, words; no names, numbers, code or paths):
+```
+# Run: <loop>, <date>
+Plugin: <version> (<commit, if a git checkout>) | Job: <job n> | Why it fired: <trigger>
+Did: <one or two lines>
+Agents: <agent>: <model, effort>, about $<n>, <passed / fixable / failed>; ...
+Recommended: <what and why, one line>
+Person: took it | changed it: <how> | picked another: <which, why> | none | no answer yet
+Went wrong: <failed check, rejected finding, cut-off step, misfired rule, or "nothing">
+Changed in itself: <rule, playbook entry, tool or model choice, and why, or "nothing">
+Cost: about $<n>
+```
+
+Library files (`~/.foreigners-pov/library/`, the person's private lessons repository; no names, numbers or product details). Eight files: the seven below and `scoreboard.md`:
 
 `decisions.md`:
 ```
@@ -154,6 +168,14 @@ Lesson: <one line>. Seen at <n> jobs. Helped: <n> Hurt: <n>
 
 | Agent, skill or tool | Job | Model and effort that was enough | Best at | Weak at | Brief that works | Pair with | Runs | Passed | Avg score |
 |---|---|---|---|---|---|---|---|---|---|
+```
+
+`scoreboard.md`:
+```
+# Is the loop earning its cost?
+
+| Week | Job | Plugin | Runs | Taken / changed / rejected | Diagnoses right / wrong | Builds first time / repaired / dropped | Catches | Blind checks won / tied / lost | Spend | Spend per thing used |
+|---|---|---|---|---|---|---|---|---|---|---|
 ```
 
 `handoffs.md` and `misses.md`: one line per entry, in the shape of the pending file.

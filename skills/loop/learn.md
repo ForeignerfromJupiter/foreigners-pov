@@ -55,13 +55,13 @@ The loop can change the plugin's own core rules, but only when the change wins a
 
 This run needs the plugin's source repository with its eval suite and replay cases on this computer. On any other computer, write each miss to `plugin-feedback.md` and stop; the library (section 7) carries it home. It uses whatever account that computer is signed in to.
 
-1. **Gather misses** from `plugin-feedback.md` in each project it can read, and from the shared lessons (section 7): the person said "none", rewrote most of a variant, or corrected a rule twice. Turn each into an anonymized test case: the situation, what the loop did, what the person wanted.
+1. **Gather misses** from `plugin-feedback.md` in each project it can read, and from the library (section 7): the run reports, the scoreboard, and `misses.md`. A miss is a recommendation the person changed or rejected, a diagnosis they said was wrong, a lost blind check, a build dropped after repair, or a rule corrected twice. Turn each into an anonymized test case: the situation, what the loop did, what the person wanted. Start with the scoreboard line that is worst.
 2. **Diagnose.** Read the traces of the failed runs and name the cause in the plugin's rules, not only the symptom.
 3. **Draft one change** on a new branch of the plugin repository, the smallest that addresses the cause.
 4. **Test.** Run it on the new cases and the existing suite, then on the held-out replay set, blind, against the current version and plain Claude.
 5. **Keep it only if** it wins on the held-out set and loses badly nowhere. Otherwise discard it and record why in the repository's test log.
 6. **Archive.** Keep every version that was best on some cases, with its results, so a version that is good at one kind of problem isn't thrown away.
-7. **Tell the person** what changed, the test results, and the branch. It ships in a release only after their yes.
+7. **Tell the person** what changed, the test results, and the branch. If this computer may push to the plugin repository, push the branch and open a draft pull request whose description gives the miss, the cause, the change and the test results, so the history shows how the plugin fixed itself. It ships in a release only after their yes. A change counts as working only when the scoreboard's real-work numbers improve on the next version, not only the replay tests.
 
 Every 4 weeks, test removing one part of the loop (an agent, a check, a rule) and keep the removal if the results hold. Each part was added to cover a weakness, and as models improve some of those weaknesses go away.
 
@@ -104,17 +104,50 @@ Record especially:
 - every finding that was fixed, as problem, cause and fix;
 - which agent, skill or tool did a job well or badly, and with what brief.
 
-### Share: weekly, after the person's yes
+### Run report: every run that did work
 
-1. Take `pending.md` since the last share (date in `loop.md`).
+The person should always be able to see what the loop ran, what it got right and wrong, and how it changed itself. At the end of every run that did work (not a quiet tick), write `.foreigners-pov/lessons/runs/<date>-<loop>.md` from the template, scrubbed like the library:
+- the plugin version (from `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`, plus its commit if the plugin is a git checkout), so results can be tied to the version that produced them;
+- which loop ran and why it fired;
+- each agent with its model, effort and rough cost, and how it did;
+- what the loop recommended and why;
+- what the person did: took it as is, changed it, picked another, said none, or no answer yet;
+- what went wrong: a failed check, a finding the challenger rejected, a step that was cut off, a rule that misfired;
+- what the loop changed in itself (a project rule, a playbook entry, a tool or model choice) and why.
+
+### The scoreboard: is the loop earning its cost?
+
+Keep `scoreboard.md` in the library: one row per week, per job ("job 1", "job 2") and plugin version. Count from the run reports:
+- recommendations taken as is, changed, or rejected;
+- diagnoses the person confirmed right or wrong;
+- builds that passed their checks first time, after repair, or were dropped;
+- catches the person marked "I'd have missed that";
+- blind checks against plain Claude: won, tied, lost (below);
+- spend, and spend per thing the person actually used (shipped, decided on, or kept).
+
+Give the week's row in one line in the Monday message. After 4 weeks of real use, if recommendations are mostly changed or rejected, or the blind checks don't clearly favour the loop, say so plainly and suggest pausing the build loops. The person shouldn't pay for a loop that isn't earning it.
+
+### Blind check against plain Claude: weekly, when switched on
+
+The real test of the loop is the person's own work, judged by the person. Once a week, take one real task the loop did that week: a diagnosis, a decision, or a build brief. Give the same task, files and code to a `general-purpose` agent briefed with only the task, told not to use this plugin's skills or read `.foreigners-pov/` or the library. Show the person both answers as A and B, in random order, without saying which is which, and ask which they'd use. Record won, tied or lost in the scoreboard. It costs one extra agent run a week, so it runs only when `loop.md` says `Blind check: on`.
+
+### Share: how lessons and reports leave the project
+
+The route is in `loop.md`:
+- `auto <owner/repo>`: after every run that did work, push the run report and the library edits to the person's private lessons repository, so they can follow the loop on GitHub, phone included.
+- `review <owner/repo>`: the same, once a week, after the person reads the whole change and says yes.
+- `paste`: write the change to `.foreigners-pov/lessons/<date>.md` for the person to carry over.
+
+Each share:
+1. Take the run reports and `pending.md` since the last share (date in `loop.md`).
 2. Rewrite each entry for the library: names to roles, product to its kind, numbers to words, code to technique.
 3. Check every line against "never travels" and the identifiability test. Ask the `challenger` agent to try to identify the company or a person from the draft; anything it can identify is generalized again or dropped.
-4. Merge into the library files by small edits, as in the rest of this file: a new entry, or one more piece of evidence and a count on an existing one ("seen at 3 jobs"). Never rewrite a whole file.
-5. Show the person the whole change, and send it only after their yes, by the route in `loop.md`:
-   - `repo <owner/private-lessons-repo>`: commit to the library and push, if this computer may push there;
-   - `paste`: write the change to `.foreigners-pov/lessons/<date>.md` for the person to carry over.
-   Never to a public repository.
-6. Clear what was shared from `pending.md` and note the date.
+4. Merge into the library files by small edits: a new entry, or one more piece of evidence and a count on an existing one ("seen at 3 jobs"). Never rewrite a whole file. Update the scoreboard.
+5. Before any push, check the repository is private: `gh repo view <owner/repo> --json visibility` must say `PRIVATE`. Anything else stops the push, and the message says why. Never push lessons to a public repository, the plugin's own included.
+6. Commit with a one-line message that says what happened ("improve-product: diagnosis confirmed, variant B picked as recommended, builder passed first time"), and push.
+7. Clear what was shared from `pending.md` and note the date.
+
+At work, whether lessons may leave the work computer at all, even scrubbed, is the person's call under their employer's rules. Ask once at start, and default to `paste` until they answer. The clean route, if allowed, is a work GitHub account added as a collaborator on the private lessons repository: the work computer never signs in to the personal account, and nothing reaches the public plugin repository.
 
 ### Use: every run, on every computer
 
