@@ -35,7 +35,7 @@ Other models in the session (Fable, for example, or a newer release) start with 
 
 - **Step up** one level (Haiku to Sonnet, Sonnet to Opus, medium to high effort) when the work comes back fixable or failed, or the challenger rejects most of its findings. The repair round always runs one level above the first try.
 - **Step down** for a job when the cheaper model's record matches: over at least 5 runs of that job here, it passed the evaluator as often and scored within half a point of the bigger model. Try it on one run in three until the record is long enough.
-- **Budget.** When today's spend passes 70% of the cap in `loop.md`, step down one level for every job except the floors above, and say so in one line. At 100%, only the sentry runs.
+- **Budget.** Past 70% of the API limit in `loop.md`, or within 10 points of a plan limit, step down one level for every job except the floors above, and say so in one line. At a limit, the loop stops and asks (`tick.md`, step 3).
 
 ## Record
 

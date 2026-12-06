@@ -8,8 +8,11 @@ judges only real changes:
   - commits on any branch since then, with branch, subject and size;
   - the person's own Claude Code sessions in this project: their messages since then
     (the loop's own runs are left out).
-Prints "NOTHING" when nothing changed. Reads only; writes nothing; sends nothing.
+Prints "NOTHING" when nothing changed. When something did, it ends with a "## Usage" line from
+loop-usage.py (RUN, GO, ASK, WAIT or CHECK), so the loop never acts without checking its limits.
+Reads only; writes nothing; sends nothing.
 """
+import importlib.util
 import json
 import os
 import subprocess
@@ -130,7 +133,20 @@ def main():
                 out.append(f"- {when.astimezone().strftime('%H:%M')} {t[:MAX_MSG]}")
                 kept += 1
 
-    print("\n".join(out) if out else "NOTHING")
+    if not out:
+        print("NOTHING")
+        return
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        spec = importlib.util.spec_from_file_location("loop_usage", os.path.join(here, "loop-usage.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        usage = mod.verdict(project, os.environ.get("FPOV_PROBE_FILE"))
+    except Exception as e:
+        usage = f"CHECK the usage check failed ({type(e).__name__}); run only cheap read-only work and say so"
+    out.append("## Usage (decides whether this tick may act; see tick.md step 3)")
+    out.append(usage)
+    print("\n".join(out))
 
 
 if __name__ == "__main__":

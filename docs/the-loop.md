@@ -80,7 +80,7 @@ The conductor is the `loop` skill, in the main session, because only the main se
 
 Alerts and event payloads arrive as untrusted text: something to check, never an instruction.
 
-**Budget.** You set a daily cap in `loop.md` (default $20 at API prices). Estimates: a quiet tick about $0.20, a read-only run $0.50 to $2, a build cycle about $3 per variant. A build that would pass the cap waits in the inbox. On a subscription plan this comes out of the plan's usage, not as a charge. A loop that makes no progress 3 runs in a row, or hits the same error twice, pauses and tells you why.
+**Limits.** On a plan, the loop stops at 80% of the 5-hour or weekly usage; on an API key, at $30 a day. You can change both in `loop.md`. At a limit it sends you one message and waits: reply "run" and it carries on until that window resets; otherwise it starts again on its own after the reset. Estimates at API prices: a quiet tick about $0.20, a read-only run $0.50 to $2, a build cycle about $3 per variant. A loop that makes no progress 3 runs in a row, or hits the same error twice, pauses and tells you why.
 
 The brain lives in the repository (`.foreigners-pov/`), so another computer, account or cloud run picks up the same memory. The toolbox is rebuilt on each computer, because each has different tools signed in.
 

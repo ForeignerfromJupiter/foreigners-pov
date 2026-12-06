@@ -40,6 +40,20 @@
 - Undo when the action is reversible and common (archive, delete a draft). Faster and less nagging.
 - Confirm when it's irreversible, costly, or affects other people (delete account, send to all, pay).
 
+**Radio list vs selectable cards**
+- Radio list when the options are short labels and the form is long or dense.
+- Selectable cards (one choice; each option a box holding its own title, detail, price or picture; the whole box is the tap target) when there are 2 to 4 options and people need the detail to choose: plans, delivery speeds, room types. The selected card shows it by more than colour (a thicker border and a check). Underneath, it is still one choice: arrow keys move between cards, and a screen reader announces "1 of 3, selected", as with radio buttons.
+
+## Another way
+
+Before settling on a component, or when improving one that exists, name at least one other way that changes how the person does the task, not only how it looks:
+- **Another control:** a radio list as selectable cards; a dropdown as a segmented control or chips; a number field as a stepper or slider; a date field as quick picks ("Tonight", "This weekend") plus a calendar.
+- **Another layout:** a list as cards or a grid; a long page as tabs; a table as rows that expand.
+- **Another flow:** three steps as one screen, or one crowded screen as steps; a form filled in for them from what's known; a modal as an inline edit; a settings page as a sensible default with undo.
+- **No step at all:** a choice most people never change, made for them and editable later.
+
+Give each with what changes for the user, the trade-off (more space, more taps, harder to compare, harder to build), and when it would win. Compare it against the current design on the success criteria; if the current one still wins, say why in one line and keep it.
+
 ## States every design needs
 
 Check each screen for: empty (first use and after clearing), loading (and slow loading), error (with recovery), partial (some data failed), first use (no history yet), permission denied (camera, location, notifications, role). List the missing ones.

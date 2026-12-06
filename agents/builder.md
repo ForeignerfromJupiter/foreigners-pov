@@ -47,4 +47,5 @@ Build the smallest version that makes the done list pass and can be measured. If
 - Screenshots: paths, or why there are none
 - What's missing, unsure, or looked wrong in the brief or the tests
 - Lines changed (from `git diff --stat`)
+- **Another way:** for UI work, one different control, layout or flow you saw while building that might serve the brief better (`${CLAUDE_PLUGIN_ROOT}/skills/foreigners-pov/modules/component-weighing.md`, "Another way"), with the trade-off in one line. Don't build it. Or "none".
 - **One improvement beyond the brief:** something you noticed in the code you touched that would make the app faster, simpler or more reliable (work on the main thread, repeated network calls or queries, a missing index, a large image or bundle, missing retry or offline handling, duplicated logic). Say what, where, the likely gain, and the size of the change. Measure it if it was cheap to, otherwise mark it as a guess. Don't make the change: the conductor decides. Or "none".

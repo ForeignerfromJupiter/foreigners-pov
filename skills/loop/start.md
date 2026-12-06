@@ -13,7 +13,7 @@ Start light. The whole start should cost under about $2 and take minutes, not an
 3. **Brain.** If `state.md` has no one number and success criteria, run the `foreigners-pov` skill on what the product is and stop after its reply. A loop needs a target.
 4. **Watching.** Live mode only: if there is no `watch.md`, follow the watch skill's setup. In prototype mode skip it, and say in one line that watching starts when real users do.
 5. **Settings.** Write `loop.md` from the template. Fill what you can find yourself: the test, type check, lint and dev commands from the project files, the default branch, whether a flag system exists. Ask at most 3 questions, each with a likely answer, picked from these by which answer is least obvious; use the likely answer for the rest and say so in one line:
-   - the daily budget (likely: $20 a day, counted at API prices),
+   - the limits (likely: stop and ask at 80% of the plan's 5-hour and weekly usage, or at $30 a day on an API key),
    - whether branches may be pushed and draft pull requests opened (likely: local branches only),
    - anything it must never touch (likely: payments, auth),
    - how to reach them, from the channels found (`reach.md`; likely: the work chat as a direct message, then a push notification, then email).

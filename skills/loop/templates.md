@@ -7,7 +7,8 @@ Files the loop keeps in `.foreigners-pov/`. Copy the shape; fill only what you k
 # Loop settings
 
 Product: <name> | Default branch: <main> | Code here: yes/no
-Tick: hourly | Daily budget: $<20> at API prices | Most loops: 8
+Tick: hourly | Most loops: 8
+Limits: plan 5-hour 80% | plan weekly 80% | API $30 a day (the loop stops and asks at these)
 Build: yes/no | Most variants: 3 | Most builders at once: 3
 Push branches: no | Draft pull requests: no | Preview deploys: no
 Commands: test `<cmd>` | type check `<cmd>` | lint `<cmd>` | dev `<cmd>` on port <n>
@@ -31,7 +32,7 @@ Goal: <the number or question it serves>
 Trigger: <every tick | weekly Monday | on release | when <number> leaves its range | on alert "<name>">
 Next due: <date and time>
 Done when: <criteria, each with passes: yes/no, or "ongoing">
-Budget: <share of the daily cap>
+Budget: <share of the limits>
 
 ## Baton
 <3 lines: in progress, try next, failed and why>

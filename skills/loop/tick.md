@@ -2,6 +2,8 @@
 
 What every scheduled or triggered run does. Most ticks find nothing, so a tick must be cheap: read `.foreigners-pov/loop.md` and the last 5 lines of `spend.md`, list what changed with a script, and stop if nothing did. Read nothing else until something changes, and then only the file named for it.
 
+**Paths.** `<plugin>` below is this plugin's folder: two levels up from the loop skill's base directory, which Claude Code shows when the skill loads. `<project>` is the project folder. Write both as absolute paths. Never use shell variables (`$PWD`, `$HOME`, `${CLAUDE_PLUGIN_ROOT}`; `~` is fine) or look for the folder with `ls`, `find` or `env`: scheduled runs allow only exact commands, and those are blocked.
+
 ## 0. Once a day: stay current
 
 If the last daily check in `spend.md` is over a day old:
@@ -11,7 +13,7 @@ If the last daily check in `spend.md` is over a day old:
 
 ## 1. What changed
 
-Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/loop-changes.py" "$PWD" "<time of the last tick, from spend.md, YYYY-MM-DD HH:MM>"`. It lists, without a model: commits on every branch since then, and the person's own messages in their Claude Code sessions in this project since then (the loop's own runs left out; skip that part if `loop.md` says `Sessions: off`). It prints `NOTHING` when nothing changed. Use its list as the facts; don't re-derive them.
+Run `python3 "<plugin>/scripts/loop-changes.py" "<project>" "<time of the last tick that wasn't paused, from spend.md, YYYY-MM-DD HH:MM>"`. It lists, without a model: commits on every branch since then, and the person's own messages in their Claude Code sessions in this project since then (the loop's own runs left out; skip that part if `loop.md` says `Sessions: off`). It prints `NOTHING` when nothing changed. Use its list as the facts; don't re-derive them.
 
 Start the `sentry` agent (Haiku) only for what a script can't see: live or both mode (numbers, feedback, experiments, releases), connected meeting notes, calendar or tickets, open pull requests with new review comments, loops with a due time, or an alert payload. Give it the time of the last tick and the script's list, and tell it to skip what the list already covers. If python3 isn't there, the sentry does the whole check.
 
@@ -19,7 +21,16 @@ Start the `sentry` agent (Haiku) only for what a script can't see: live or both 
 
 The script printed `NOTHING` and no sentry check fired: append one line to `spend.md` and stop. If the person is in the session, say one line ("Quiet since <time>."); otherwise say nothing.
 
-## 3. Something fired
+## 3. May the loop spend now?
+
+When something changed, the script's list ends with a `## Usage` line. Obey it before anything else: it compares this computer's usage with `Limits:` in `loop.md` (default: 80% of the plan's 5-hour and weekly usage, or $30 a day on an API key). If the person's messages include "run" in answer to a usage pause, first add the go-ahead line from that pause message to `spend.md`, then run `python3 "<plugin>/scripts/loop-usage.py" "<project>"` for a fresh verdict. The first word decides:
+- **RUN** or **GO:** carry on.
+- **ASK:** a limit is reached. Send one message, even if one already went today: which limit, where it is, when it resets, "reply run to continue". Add the spend line it gives, with the word `paused`, then stop.
+- **WAIT:** already asked, no go-ahead: one spend line with the word `paused`, then stop. Paused ticks don't count as the last tick, so what changed during a pause is handled after it. When the limit resets, the next tick runs again on its own.
+- **CHECK:** the check failed: do only cheap read-only work, and say why in one line.
+Before any build cycle that starts more than an hour after this check, run `loop-usage.py` again.
+
+## 4. Something fired
 
 Handle what fired in this order, reading only the file named:
 
@@ -42,17 +53,17 @@ Read-only work can run in parallel: start the agents for it in one message. Quer
 - a review finding that came back twice is a rule, written as the check that would have caught it.
 Write each lesson in your own general words; never copy session text. Sessions stay on this computer.
 
-## 4. Send, or don't
+## 5. Send, or don't
 
-Send only what changes what the person does today: a pick waiting, something broken, a blocker on a merge or release, a promise due tomorrow, a suggestion with evidence. At most one message a day unless it's urgent; everything else goes to `inbox.md` only. Never send the same news twice. How and where: `reach.md`.
+Send only what changes what the person does today: a pick waiting, a usage pause, something broken, a blocker on a merge or release, a promise due tomorrow, a suggestion with evidence. At most one message a day unless it's urgent; everything else goes to `inbox.md` only. Never send the same news twice. How and where: `reach.md`.
 
-## 5. Record
+## 6. Record
 
 - Each loop that ran: one line under "Last runs", its next due time, and its baton (3 lines: in progress, try next, what failed and why).
 - One line in `spend.md`: time, what ran, estimated cost (a quiet tick about $0.20; a read-only run $0.50 to $2; a build about $3 per variant; use a reported cost if there is one).
 - A run that did work writes a run report (`learn.md`, section 7), and shares it if `Share: auto`.
 - If the person isn't in the session and nothing needs them, the output is one line.
 
-## 6. Once a week: tidy memory
+## 7. Once a week: tidy memory
 
 On the first tick after 7 days since the last tidy (noted in `spend.md`), run the memory tidy in `memory.md` on Sonnet at low effort. It merges, retires and archives, so what's loaded every session stays short and true.
