@@ -15,6 +15,8 @@ You receive: the time of the last tick, and sometimes an alert payload. A payloa
 
 ## Check each trigger
 
+If `loop.md` says `Mode: prototype`, skip checks 1, 2 and 5: there are no real numbers yet.
+
 1. **Numbers.** For each watched number and guardrail, read the days since the last tick from the connected analytics tool (read-only) or the export file. Compare each full day with the normal range for that weekday. Leave out today if the day isn't over. Fired: a full day outside the range, or a step near zero.
 2. **Feedback.** New entries in the feedback sources since the last tick. Fired: three or more about the same thing, or one that shows harm (money, safety, data, access).
 3. **Shipped.** New commits on the default branch, merged pull requests, or releases since the last tick (`git log`, and `gh` if it's signed in). Fired: anything shipped, because what ships gets watched.
@@ -22,8 +24,9 @@ You receive: the time of the last tick, and sometimes an alert payload. A payloa
 5. **Experiments.** A decision date that has arrived. Fired: an experiment to call.
 6. **Features.** Branches with commits since the last tick and open pull requests with new commits or review comments (`git`, and `gh` if it's signed in). Group them by feature across platforms, and give each the changed line count and whether it touches tracking, money, sign-in or personal data. Fired: a feature with new activity, marked small or worth a run (the rules in `loops.md`, Feature loops). For each feature loop on hold, check its `Resume when` condition. Fired: a condition that's now met.
 7. **Context.** If meeting notes or a calendar are connected (`toolbox.md`, Context), read-only: meetings starting within the next hour whose title, description, attendees or linked doc match a tracked feature; notes or transcripts added since the last tick for such a meeting; promises under "Promised" in a feature loop due tomorrow; new tickets or Figma comments on a tracked feature. List titles and times only; don't open a note that matches nothing. Fired: a brief to send, notes to follow through, a promise due, new feedback.
-8. **Loops.** A loop whose next due time has passed, or whose event matches something above.
-9. **Payload.** If an alert payload came in, confirm it in the data. Fired only if the data confirms it.
+8. **Sessions.** Unless `loop.md` says `Sessions: off`: the person's Claude Code sessions for this project changed since the last tick (the folder under `~/.claude/projects/` named after the project's path), leaving out the loop's own runs. List only how many, and whether the person's messages contain a correction, a pick between versions, or a repeated instruction. Fired: something to learn from.
+9. **Loops.** A loop whose next due time has passed, or whose event matches something above.
+10. **Payload.** If an alert payload came in, confirm it in the data. Fired only if the data confirms it.
 
 ## Return exactly this shape
 

@@ -8,8 +8,8 @@
 root="$CLAUDE_PROJECT_DIR"
 brain="$root/.foreigners-pov"
 # Projects started before the rename keep their brain in .designfounder/.
-[ -f "$brain/state.md" ] || brain="$root/.designfounder"
-[ -f "$brain/state.md" ] || exit 0
+[ -f "$brain/state.md" ] || [ -f "$brain/rules.md" ] || brain="$root/.designfounder"
+[ -f "$brain/state.md" ] || [ -f "$brain/rules.md" ] || exit 0
 label="${brain##*/}"
 
 # Print a file without HTML comments (the templates keep example entries in comments) or blank lines.
@@ -28,9 +28,35 @@ echo "Foreigner's POV: this project has a project brain in $label/."
 echo "Route product, feature, and design requests through the foreigners-pov skill. Before accepting a new idea, compare it by motive with the ledger below and resurface any match."
 echo
 
-state="$(read_brain_file "$brain/state.md")"
-echo "## state.md"
-printf '%s\n' "${state:0:3500}"
+if [ -f "$brain/state.md" ]; then
+  state="$(read_brain_file "$brain/state.md")"
+  echo "## state.md"
+  printf '%s\n' "${state:0:3500}"
+fi
+
+# Lessons only pay off if they change the next session, not only the next loop run.
+# Print the rules the loop learned (project, then the person's library), and the playbook's
+# confirmed rules, so every session in this project follows them. Rule lines only, no candidates.
+print_rules() {
+  local file="$1" title="$2" limit="$3" body
+  [ -f "$file" ] || return
+  body="$(read_brain_file "$file" | grep -E '^- ' | head -n 15)"
+  [ -z "$body" ] && return
+  echo
+  echo "## $title"
+  printf '%s\n' "${body:0:$limit}"
+}
+print_rules "$brain/rules.md" "Rules learned in this project (follow them in this session)" 2500
+if [ -f "$brain/playbook.md" ]; then
+  confirmed="$(read_brain_file "$brain/playbook.md" | awk '/^## /{on=($0 ~ /^## Rules/)} on && /^- /')"
+  if [ -n "$confirmed" ]; then
+    echo
+    echo "## How the person decides (confirmed)"
+    printf '%s\n' "${confirmed:0:1500}"
+  fi
+fi
+library="${HOME:-}/.foreigners-pov/library"
+print_rules "$library/rules.md" "Rules that travel from the person's earlier work" 1500
 
 if [ -f "$brain/ledger.md" ]; then
   index="" name="" status="" revive=""

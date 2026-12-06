@@ -17,7 +17,16 @@ Only the person, on the channels in `Reach:`: a direct message to themselves, an
 
 At work, use the work's own channels (the work chat, the work email) for anything about the work. Nothing about the work goes to a personal email, a personal chat or a personal device unless the person says their employer allows it, the same rule as lessons (`learn.md`, section 7).
 
-## Which channel, and when
+## When to send, and when not to
+
+The loop is useful only if the person still reads its messages next month. So:
+- **Send only what changes what they do today:** a pick that's waiting, something that broke, a blocker on a merge or a release, a promise due tomorrow, a suggestion with evidence. Everything else goes to `inbox.md` only.
+- **One message a day at most**, unless something is urgent. Gather the rest into it, or into the daily brief.
+- **Never repeat news.** A message already sent is not sent again with new wording; add one line to the waiting one.
+- **Learn from silence.** If the person ignores a kind of message twice (a weekly digest, a suggestion type), stop sending that kind unasked, and say so once. If they act on a kind quickly, it's worth sending.
+- **Nothing to say, nothing sent.** A quiet day is a good day.
+
+## Which channel
 
 - **Needs the person now** (something broke, a decision blocks a feature, a review blocks a merge before a release): the first channel in `Reach`, plus a push notification.
 - **Ready to look at** (variants to pick, a suggestion, a feature resumed): the first channel only.

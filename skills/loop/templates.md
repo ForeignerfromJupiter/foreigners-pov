@@ -14,6 +14,8 @@ Commands: test `<cmd>` | type check `<cmd>` | lint `<cmd>` | dev `<cmd>` on port
 Flags: <system, or "config constant, off by default">
 Never touch: <paths or areas>
 Reach: <channels in order, e.g. Slack direct message, push notification, email, inbox> | Design file: <link, or "new in my drafts">
+Mode: prototype | live | both (per feature)
+Sessions: on (read the person's Claude Code sessions in this project for corrections and picks) | off
 Context: <sources read, e.g. Granola, Google Calendar, Linear> | Brief: daily before the first meeting | off
 Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
 Blind check: off | on (weekly, one real task against plain Claude)

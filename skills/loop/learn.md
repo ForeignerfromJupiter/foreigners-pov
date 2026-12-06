@@ -133,11 +133,17 @@ Keep `scoreboard.md` in the library: one row per week, per job ("job 1", "job 2"
 - blind checks against plain Claude: won, tied, lost (below);
 - spend, and spend per thing the person actually used (shipped, decided on, or kept).
 
-Give the week's row in one line in the Monday message. After 4 weeks of real use, if recommendations are mostly changed or rejected, or the blind checks don't clearly favour the loop, say so plainly and suggest pausing the build loops. The person shouldn't pay for a loop that isn't earning it.
+Also count, from the person's sessions and the reviews, the signs that matter most:
+- **repeat mistakes:** a mistake that already has a rule happening again (it should fall to zero);
+- **first-pass review findings:** must-fix items the team's reviewer finds on the first pass, per pull request (should fall as the rules cover what it keeps catching);
+- **review rounds per pull request**, and **corrections per session**;
+- **the back-test:** of last period's must-fix findings, how many the current rules would have caught.
+
+**Judge it in 10 days, not months.** Day 1: the back-test. Days 1 to 10: the counts above, and two blind checks in the first week (the person can also say "blind check" on any task to run one). On day 10, give a plain verdict: keep, narrow (which loops to pause), or stop. Keep only if repeat mistakes are falling and it wins or ties the blind checks for less than it costs. Then check again every two weeks. The person shouldn't pay for a loop that isn't earning it.
 
 ### Blind check against plain Claude: weekly, when switched on
 
-The real test of the loop is the person's own work, judged by the person. Once a week, take one real task the loop did that week: a diagnosis, a decision, or a build brief. Give the same task, files and code to a `general-purpose` agent briefed with only the task, told not to use this plugin's skills or read `.foreigners-pov/` or the library. Show the person both answers as A and B, in random order, without saying which is which, and ask which they'd use. Record won, tied or lost in the scoreboard. It costs one extra agent run a week, so it runs only when `loop.md` says `Blind check: on`.
+The real test of the loop is the person's own work, judged by the person. Once a week (twice in the first week, and whenever the person says "blind check"), take one real task the loop did: a diagnosis, a decision, or a build brief. Give the same task, files and code to a `general-purpose` agent briefed with only the task, told not to use this plugin's skills or read `.foreigners-pov/` or the library. Show the person both answers as A and B, in random order, without saying which is which, and ask which they'd use. Record won, tied or lost in the scoreboard. It costs one extra agent run a week, so it runs only when `loop.md` says `Blind check: on`.
 
 ### Share: how lessons and reports leave the project
 

@@ -19,6 +19,22 @@ A loop is one recurring job with its own goal, trigger and budget. A project run
 | `meetings` | read-only | a meeting about a tracked feature starts within the hour, or its notes appear | The brief before and the follow-through after (`context.md`), when meeting notes or a calendar are connected |
 | `suggest` | read-only | every 2 to 3 days, and when a feature finishes | What to build or fix next, and what would make the person's own work faster (below) |
 
+## Which loops for which project
+
+Run only what has something to work on. An idle loop costs a tick and adds noise.
+
+| Mode | Loops |
+|---|---|
+| Prototype | feature loops (review, parity, measurement, feedback points), `suggest`, `share`, `blind-check`, `improve`, and `improve-product` only for problems with a measurable result |
+| Live | all the defaults above, plus feature loops |
+| Both | the live set for the live app; each prototype feature loop runs in prototype mode |
+
+**The build loop takes problems with a measurable answer:** a bug, a slow or janky screen, start-up time, memory, a parity gap between iOS and Android, a failing check, a review finding that keeps returning. These suit side-by-side builds, a done list, a review gate and a measurement.
+
+**Design and taste rounds stay the person's.** When the person is iterating on how something looks (colours, type, a header, a pill) in quick bursts and judging on the phone, the loop stays out of the way: no briefs, no variants, no messages. It only records the picks and the reasons from the session (`SKILL.md`, "Learning from the person's sessions"), so the playbook learns their taste. It builds visual variants only when asked.
+
+**Each run picks its agents.** Start only the agents the job needs, on the smallest model that does it well (`models.md`). A review of a 40-line change needs one reviewer, not a war room. A loop whose last 3 runs produced nothing the person used pauses itself and says so in one line.
+
 Add `share` when `loop.md` has a share route other than `paste`: it turns this project's run reports and pending lessons into library entries and updates the scoreboard (`learn.md`, section 7). With `auto` it runs after every run that did work, with `review` weekly after the person's yes. Add `blind-check` (weekly, read-only plus one agent run) when `loop.md` says `Blind check: on`.
 
 Offer two more in the start message if they fit: `research` (weekly, the top open question) and `competitors` (weekly, what the products in the category ceiling shipped).
