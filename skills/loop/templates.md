@@ -13,7 +13,7 @@ Push branches: no | Draft pull requests: no | Preview deploys: no
 Commands: test `<cmd>` | type check `<cmd>` | lint `<cmd>` | dev `<cmd>` on port <n>
 Flags: <system, or "config constant, off by default">
 Never touch: <paths or areas>
-Inbox: file | <GitHub issue, if they want replies from their phone>
+Reach: <channels in order, e.g. Slack direct message, push notification, email, inbox> | Design file: <link, or "new in my drafts">
 Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
 Blind check: off | on (weekly, one real task against plain Claude)
 Updates: auto (daily, from the loop branch) | ask

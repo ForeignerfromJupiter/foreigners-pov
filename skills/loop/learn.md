@@ -30,7 +30,7 @@ Compare the person's pick with yours. A difference in kind is a candidate prefer
 The loop decides which tools, skills and agents to use for each job. The person's picks are one signal, not the main one.
 
 **Discover.** At start, and in any run where the session's tools differ from `toolbox.md`:
-1. List the tools connected in this session and group them by job: analytics, feedback and support, notes and meetings, design, code host, deploy, database, errors and logs, feature flags, web search and page reading, browser control.
+1. List the tools connected in this session and group them by job: analytics, feedback and support, notes and meetings, design, code host, deploy, database, errors and logs, feature flags, web search and page reading, browser control, and messaging and notifications (`reach.md`).
 2. List the skills and agents installed (not this plugin's own). Read each one's description and note the jobs it fits: frontend and visual build, testing, accessibility, tracking plans, deploy, research, analytics.
 3. Check the command-line tools with `command -v` (git, gh, node, npm, pnpm, bun, python3, vercel, supabase and the like), and whether they're signed in with a read-only status command. Never print, copy or store a token.
 4. Gaps: for each job the loop needs and has no tool for, write the one command or connector that adds it.
@@ -45,7 +45,7 @@ The loop decides which tools, skills and agents to use for each job. The person'
 **Adapt and tell.** When an installed skill, agent or plugin does a job clearly better than the loop's own way (it wins the comparison, or passes checks more often), say so in the next message in one line: "The installed <skill> did <job> better than our builder: <what it does differently>. I'll use it for <job> here." Never copy its text. Learn the technique, write it in our own words, and:
 - use that skill or agent directly for that job from now on, through the toolbox;
 - if the technique would help on computers where it isn't installed, propose a `skill-study` loop (read-only): it studies what the tool does well, drafts an agent or brief of our own that uses the technique, and tests it against the current one on the next real jobs. The new agent joins the loop only if it wins, and only after the person's yes.
-Add the finding to the library's `agents.md`, so it carries to the next job.
+Add the finding to the library's `agents.md`, so it carries to the next job. And write a proposal (section 6) for the change to this plugin's own agent or skill that captures the technique in our words, so the plugin gets better everywhere, not only where that tool is installed.
 
 **Record.** In `toolbox.md`, per tool, job and model: runs, passed, average score, failures, last used, and in a line each what it did best, what it got wrong, and the brief that got its best work. Prefer the best record; keep trying a tool whose record is short. Start from the library's `agents.md`: a tool that was strong at a job at an earlier job starts with that as its first guess.
 
