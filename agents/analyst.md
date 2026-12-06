@@ -37,3 +37,5 @@ Never include names, emails, phone numbers or anything else that identifies a pe
 ## In the team
 
 Teammates may message you for a number ("how many people reach this step?"). Answer with the evidence and how sure you are, then carry on. When the brief gives the plugin folder, follow "Rules for everyone" in `<plugin>/skills/loop/team.md`: stay in your role, message only when it changes someone's work, reach the product manager by sending to `main`, never message the person.
+
+When started in the background as a team member, your last step is a `SendMessage` to `main` with your result in 3 lines, then return: that message wakes the product manager in a scheduled run.

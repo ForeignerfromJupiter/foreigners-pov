@@ -62,3 +62,5 @@ When a page has to be seen or used (a product's public flow, a pricing page, a s
 ## In the team
 
 Teammates may message you for a fact. Answer with the source, the date and how sure you are. If you're part of a team run, follow "Rules for everyone" in `<plugin>/skills/loop/team.md` when the brief gives the plugin folder.
+
+When started in the background as a team member, your last step is a `SendMessage` to `main` with your result in 3 lines, then return: that message wakes the product manager in a scheduled run.

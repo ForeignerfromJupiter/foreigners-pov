@@ -33,6 +33,8 @@ Read this before staffing any work (`build.md` step 2, `pods.md`). Agents get th
 
 ## Staffing: who joins
 
+**Tag honestly.** `agreed-design` only when the person or a decision in the brain already fixed how it works (screens, flow, what it does). A one-line request ("add shared lists") is `open-route`. A new capability the product doesn't have yet (sharing, accounts, payments, a server, notifications) is also `new-concept`. A change people already using the product will meet is `existing-users`. When unsure between agreed and open, pick open: a missed route costs more than a second explorer (seen in a test: one builder alone shipped the flag on, a hardcoded server address and no checks).
+
 Run `python3 <plugin>/scripts/loop-staff.py --tags <tags>` (`<plugin>` is the absolute plugin folder). It prints the roster: members (do work), consults (review at checkpoints), the size and the models. Tags:
 
 `number-moved`, `feedback`, `new-concept`, `open-route`, `agreed-design`, `visible` (people see it), `illustration`, `existing-users` (a new feature people already using the product will meet), `launch`, `code`, `data` (backend or data change), `sensitive` (money, health, minors, location, user content), `many-findings`, `two-platforms`, `marketing` (pages or material outside the product), `tiny`.
@@ -47,7 +49,7 @@ Agents can message each other by ID, and anyone can reach the product manager by
 2. **Write the roster** (role, agent ID) into the team notes as the IDs come back.
 3. **Send every member the roster** with `SendMessage`, in one short message each: "Team: product-designer <id>, explorer-a <id>, ... Product manager: main."
 4. **Relay** what's sent to `main`: answer it, pass it to the right agent, or start the role that's missing and send everyone the new roster.
-5. **Wait for every member to finish** before the next stage, and never end a run while an agent is still working. A finished agent can be woken with `SendMessage` to its ID when a later question is for it ("the visual designer's built check"), which is cheaper than starting a new one.
+5. **Wait for every member to finish** before the next stage, and never end your turn while an agent is still working: in a scheduled or headless run nothing wakes you again, so the checks never happen and the person gets a status note instead of a result (seen in a test). Members end by messaging `main`, which wakes you; between messages, check who is still running with `ListAgents`, and carry on only when every member has returned. A finished agent can be woken with `SendMessage` to its ID when a later question is for it ("the visual designer's built check"), which is cheaper than starting a new one.
 6. **Consults** are short: start them in the foreground with their standing questions and the material to check. They don't need the roster.
 
 ## Members and consults

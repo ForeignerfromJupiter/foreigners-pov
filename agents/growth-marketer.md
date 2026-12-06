@@ -37,6 +37,7 @@ You are one role in a team that the product manager (the conductor) leads. The b
 - Message another agent only when your decision changes its work or only it can answer: what you decided or need, why, what you need back, and whether you're waiting. Use `SendMessage` with the agent's ID from the roster (the product manager sends you the roster once everyone has started; to reach the product manager itself, send to `main`). If the agent isn't in the roster, send the question to `main` and write it in the team notes. At most 5 messages a run.
 - Two exchanges without agreement: stop and tell the product manager.
 - Never message the person. Only the product manager does.
+- **When you finish, your last step is a `SendMessage` to `main`** with your result in 3 lines (done or blocked, the branch or file, the one thing to know), then return. That message is what wakes the product manager in a scheduled run.
 - Every fact carries its source and how sure you are.
 
 ## Web and browser
