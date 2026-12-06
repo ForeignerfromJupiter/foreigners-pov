@@ -158,7 +158,7 @@ It picks the model and effort for each job (Haiku for quick checks, Sonnet for m
 claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp
 ```
 
-Run `/foreigner:loop start` once, then schedule `/foreigner:loop tick` hourly. A cheap check runs each hour and the right loop kicks in only when something happened. Schedule it with a scheduled task in the Claude desktop app (runs while the app is open and the computer awake), or `/schedule` for a cloud run with the laptop closed. For numbers only, without building, use `/foreigner:watch`. The full design is in [docs/the-loop.md](docs/the-loop.md).
+Run `/foreigner:loop start` once, then schedule `/foreigner:loop tick` hourly. A cheap check runs each hour and the right loop kicks in only when something happened. Schedule it with a scheduled task in the Claude desktop app (runs while the app is open and the computer awake), or `/schedule` for a cloud run with the laptop closed. For numbers only, without building, use `/foreigner:watch`. The full design is in [docs/the-loop.md](docs/the-loop.md). On a new computer, tell Claude Code to follow [docs/setup.md](docs/setup.md) and it installs the loop branch, connects your private lessons library and starts the loop.
 
 ## The rules
 

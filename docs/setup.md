@@ -1,0 +1,27 @@
+# Set up the loop on a new computer
+
+For the person: open Claude Code in the project you want the loop to work on and say:
+
+> Set up Foreigner's POV from https://github.com/ForeignerfromJupiter/foreigners-pov, branch `loop`, by following docs/setup.md, then start the loop here.
+
+For Claude, the steps. Do them in order, say in one line what each did, and stop at any step that needs the person.
+
+1. **GitHub sign-in.** Run `gh auth status`. If no account is signed in, ask the person to run `gh auth login` themselves. Never handle a token or a password. Note which account it is: on a work computer it should be their work account.
+
+2. **Get the plugin.** If `~/.foreigners-pov/plugin` exists, run `git -C ~/.foreigners-pov/plugin pull`. Otherwise run `git clone -b loop https://github.com/ForeignerfromJupiter/foreigners-pov ~/.foreigners-pov/plugin`.
+
+3. **Install it.** Run `claude plugin marketplace list`. If `foreignerfromjupiter` is listed with a GitHub source, it's the released version. Tell the person it will be swapped for the loop branch, then run `claude plugin marketplace remove foreignerfromjupiter`. Then run:
+   - `claude plugin marketplace add ~/.foreigners-pov/plugin`
+   - `claude plugin install foreigner@foreignerfromjupiter`
+
+   Tell the person to restart Claude Code once, so the plugin loads.
+
+4. **The library.** Ask the person for their private lessons repository (for example `<their GitHub name>/foreigners-pov-lessons`). Run `gh repo view <repo> --json visibility`. It must say `PRIVATE`; if it doesn't, stop and say why. Then run `gh repo clone <repo> ~/.foreigners-pov/library`, or `git -C ~/.foreigners-pov/library pull` if it's already there. If this account can't see the repository, say the person needs to accept the collaborator invite on GitHub first.
+
+5. **Work rules.** On a work computer, ask once: "May scrubbed lessons (roles instead of names, words instead of numbers, no code) leave this computer for your private repository, under your employer's rules?" If yes, `Share: auto <repo>`. If not sure, `Share: paste`, and nothing leaves.
+
+6. **Start.** Run `/foreigner:loop start` in this project. It sets up the brain, watching, the loops, the budget and the schedule, and asks at most 3 questions. Turn on `Blind check: on` if the person agrees: once a week, one real task against plain Claude, judged by them.
+
+7. **Updates.** When the person says to update, run `git -C ~/.foreigners-pov/plugin pull` and `claude plugin marketplace update foreignerfromjupiter`, then ask them to restart Claude Code. Never update on your own: the person decides which version runs.
+
+What the loop never does, on any computer: push to the plugin's public repository, read key files, ship, merge, or message anyone. See [the-loop.md](the-loop.md).
