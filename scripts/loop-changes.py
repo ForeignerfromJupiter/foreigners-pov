@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Foreigner's POV loop: what changed since the last tick, without a model.
+
+Usage: loop-changes.py <project_dir> "<YYYY-MM-DD HH:MM>"   (local time of the last tick)
+
+Prints only what changed, so a quiet tick costs almost nothing and the loop's model
+judges only real changes:
+  - commits on any branch since then, with branch, subject and size;
+  - the person's own Claude Code sessions in this project: their messages since then
+    (the loop's own runs are left out).
+Prints "NOTHING" when nothing changed. Reads only; writes nothing; sends nothing.
+"""
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+MAX_MSG = 400      # characters kept per message
+MAX_MSGS = 40      # messages kept per run
+
+
+def git(project, *args):
+    try:
+        return subprocess.run(["git", "-C", project, *args], capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return ""
+
+
+def commits_since(project, since_local):
+    out = git(project, "log", "--all", f"--since={since_local}", "--date=format:%Y-%m-%d %H:%M",
+              "--format=%h|%ad|%s|%D", "--shortstat")
+    lines, current = [], None
+    for raw in out.splitlines():
+        raw = raw.strip()
+        if not raw:
+            continue
+        if "|" in raw and not raw.startswith(("1 file", " ")) and raw.count("|") >= 3:
+            h, date, subject, refs = raw.split("|", 3)
+            current = f"{h} {date} {subject}" + (f" [{refs}]" if refs else "")
+            lines.append(current)
+        elif "changed" in raw and lines:
+            lines[-1] += f" ({raw})"
+    return lines
+
+
+def text_of(content):
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = [b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text"]
+        return " ".join(p for p in parts if p)
+    return ""
+
+
+def is_loop_run(first_user_text):
+    t = first_user_text.lstrip()
+    return t.startswith("/foreigner:loop") or "<command-name>/foreigner:loop" in t or "foreigner:loop" in t[:200]
+
+
+def sessions_since(project, since_utc):
+    slug = os.path.realpath(project).replace("/", "-")
+    folder = os.path.join(os.path.expanduser("~"), ".claude", "projects", slug)
+    if not os.path.isdir(folder):
+        return []
+    found = []
+    for name in os.listdir(folder):
+        path = os.path.join(folder, name)
+        if not name.endswith(".jsonl") or os.path.getmtime(path) < since_utc.timestamp():
+            continue
+        first_user, msgs = None, []
+        try:
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    try:
+                        d = json.loads(line)
+                    except ValueError:
+                        continue
+                    if d.get("type") != "user" or d.get("isMeta"):
+                        continue
+                    content = (d.get("message") or {}).get("content")
+                    # Tool results come back as user entries; they aren't the person's words.
+                    if isinstance(content, list) and any(isinstance(b, dict) and b.get("type") == "tool_result" for b in content):
+                        continue
+                    t = text_of(content).strip()
+                    if not t:
+                        continue
+                    if first_user is None:
+                        first_user = t
+                    ts = d.get("timestamp", "")
+                    try:
+                        when = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                    except ValueError:
+                        continue
+                    if when > since_utc:
+                        msgs.append((when, t))
+        except OSError:
+            continue
+        if first_user is not None and is_loop_run(first_user):
+            continue
+        if msgs:
+            found.append((name, msgs))
+    return found
+
+
+def main():
+    if len(sys.argv) != 3:
+        print(__doc__)
+        sys.exit(2)
+    project, since_text = sys.argv[1], sys.argv[2]
+    since_local = datetime.strptime(since_text.strip(), "%Y-%m-%d %H:%M").astimezone()
+    since_utc = since_local.astimezone(timezone.utc)
+
+    out = []
+    commits = commits_since(project, since_local.strftime("%Y-%m-%d %H:%M"))
+    if commits:
+        out.append("## Commits")
+        out += [f"- {c}" for c in commits[:30]]
+
+    sessions = sessions_since(project, since_utc)
+    if sessions:
+        out.append("## The person's sessions (their messages since the last tick)")
+        kept = 0
+        for name, msgs in sessions:
+            out.append(f"Session {name[:8]}:")
+            for when, t in msgs:
+                if kept >= MAX_MSGS:
+                    break
+                t = " ".join(t.split())
+                out.append(f"- {when.astimezone().strftime('%H:%M')} {t[:MAX_MSG]}")
+                kept += 1
+
+    print("\n".join(out) if out else "NOTHING")
+
+
+if __name__ == "__main__":
+    main()
