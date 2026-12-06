@@ -31,7 +31,7 @@ Run only what has something to work on. An idle loop costs a tick and adds noise
 
 **The build loop takes problems with a measurable answer:** a bug, a slow or janky screen, start-up time, memory, a parity gap between iOS and Android, a failing check, a review finding that keeps returning. These suit side-by-side builds, a done list, a review gate and a measurement.
 
-**Design and taste rounds stay the person's.** When the person is iterating on how something looks (colours, type, a header, a pill) in quick bursts and judging on the phone, the loop stays out of the way: no briefs, no variants, no messages. It only records the picks and the reasons from the session (`SKILL.md`, "Learning from the person's sessions"), so the playbook learns their taste. It builds visual variants only when asked.
+**Design and taste rounds stay the person's.** When the person is iterating on how something looks (colours, type, a header, a pill) in quick bursts and judging on the phone, the loop stays out of the way: no briefs, no variants, no messages. It only records the picks and the reasons from the session (`tick.md`, "Learning from the person's sessions"), so the playbook learns their taste. It builds visual variants only when asked.
 
 **Each run picks its agents.** Start only the agents the job needs, on the smallest model that does it well (`models.md`). A review of a 40-line change needs one reviewer, not a war room. A loop whose last 3 runs produced nothing the person used pauses itself and says so in one line.
 
@@ -89,13 +89,7 @@ The person picks. A pick becomes a feature loop or a backlog item; a "no" is log
 
 ## The tick
 
-What a scheduled or event-triggered run does. It must be cheap when nothing happened.
-
-0. **Keep the library and the plugin current, once a day.** If the last check in `spend.md` is over a day old: run `git -C ~/.foreigners-pov/library pull --ff-only`, so rules and lessons from other jobs and computers arrive. Then, if `loop.md` says `Updates: auto` and the plugin was installed from `~/.foreigners-pov/plugin` (`docs/setup.md`), run `git -C ~/.foreigners-pov/plugin pull --ff-only`. If new plugin commits came in, run `claude plugin marketplace update foreignerfromjupiter` and `claude plugin update foreigner@foreignerfromjupiter`, then add one inbox line: the new version and the commit subjects, in plain words. The new version runs from the next tick, because each scheduled tick is a fresh session; an open session keeps the old one until it restarts. If the pull isn't a clean fast-forward, or the branch history was rewritten, don't update: say so in one line and carry on with the version already installed. Never update from any other repository or branch.
-1. Start the `sentry` agent on Haiku with the time of the last tick (the last line of `spend.md`) and any alert payload.
-2. **Nothing fired:** append one line to `spend.md`. If the person is in the session, say "Quiet: <the one number> <value>, normal <range>." Otherwise say nothing. Stop.
-3. **Something fired:** match each fired trigger to its loop. Run them in this order: an answered inbox entry (the pick flow), something broke, an experiment is due, something shipped, a loop that's due. Read-only loops can run in parallel. At most one build cycle per tick; queue the rest in their loop files.
-4. Update each loop that ran: a line under "Last runs", its next due time, and its baton.
+What a scheduled or triggered run does is in `tick.md`, kept short so a quiet tick stays cheap.
 
 ## Budget
 

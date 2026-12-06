@@ -1,0 +1,28 @@
+# The message, and the pick
+
+## The message
+
+One screen, whatever the run found. In this order:
+
+```
+**<the problem in one line, with size and since when>**
+Why now: <2 to 4 lines of evidence, and what was ruled out>
+Built:
+1. <name>: <what changed>. Branch `<name>`. Checks: <done list x of y, tests, accessibility, evaluator score>. Preview: <screenshot path or how to run it>. Moves <number> by about <guess>. Risk: <one line>
+2. ...
+3. ...
+My pick: <n>, because <one line>.
+Learned: <one line, only if a rule, a playbook entry, a tool choice or a result changed>
+Reply with 1, 2 or 3, "none", or what to change.
+```
+
+A run with nothing to show sends one or two lines (numbers against normal) or nothing at all when the person isn't in the session. When the person isn't in the session, send the short form through the channels in `Reach:`, with the visuals (`reach.md`). Everything goes to `inbox.md` too, newest first.
+
+## Pick
+
+When the person answers:
+1. **Record** the pick, and the variants not picked with why, in `decisions.md`. Mark the inbox entry answered.
+2. **Prepare shipping.** Add the experiment row to `watch.md`: branch, flag, who gets it, the holdout, decision date, stop line. If `loop.md` allows draft pull requests, open one for the picked branch and give the link. Then say exactly what the person does to ship: merge, turn the flag on for the share. You don't ship. Create or update the `ship-watch` loop for it.
+3. **A change request** ("2 but shorter copy"): send the picked branch's builder back with the change, check it again, and reply with the updated variant only.
+4. **"None":** ask the one question that would most change the variants. Log the rejected routes and the reason in the ledger, so they don't come back.
+5. **Learn** (see `learn.md`): add the decision to `lessons/pending.md` with the options, who shaped it and why, and fill in the "Person" line of the run report. With `Share: auto`, share now. Say what you learned in one line.
