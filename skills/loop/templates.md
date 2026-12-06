@@ -37,6 +37,25 @@ Budget: <share of the daily cap>
 - <date>: <what happened>. Cost about $<n>.
 ```
 
+`loops/feature-<name>.md`:
+```
+# Feature: <name>
+
+Platforms: iOS <branch, PR> | Android <branch, PR> | web <...>
+Status: active | on hold | shipped
+Waiting for: <what, from which role, or "nothing">
+Resume when: <a check the sentry can do for free>
+Measures: <the event or number this feature should move, and the guardrail>
+Done list: <behaviours, per platform, each with passes: yes/no>
+Open feedback: <each point: done | not done, why | asked>
+
+## Baton
+<3 lines: in progress, try next, failed and why>
+
+## Last runs
+- <date>: <small, skipped | what ran, what it found>. Cost about $<n>.
+```
+
 `rules.md`:
 ```
 # How the loop works in this project (it edits this itself)

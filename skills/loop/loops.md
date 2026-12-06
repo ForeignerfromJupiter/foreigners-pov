@@ -14,8 +14,9 @@ A loop is one recurring job with its own goal, trigger and budget. A project run
 | `watch` | read-only | every tick | The watched numbers and feedback, through the sentry |
 | `experiments` | read-only | a decision date arrives | Calls the result with the `analyst` agent, writes it to the brain |
 | `ship-watch` | read-only | something ships | Watches the shipped change closely for 7 days, then retires |
-| `improve` | read-only | weekly | Turns this week's misses into plugin proposals in the library; on the computer with the plugin's source, tests them and opens pull requests (`learn.md`, section 6) |
+| `improve` | read-only | every 2 to 3 days | Turns the latest misses into plugin proposals in the library; on the computer with the plugin's source, tests them and opens pull requests (`learn.md`, section 6) |
 | `improve-product` | build | a real problem, the person's request, or the top ready backlog item | The build cycle in `build.md` |
+| `suggest` | read-only | every 2 to 3 days, and when a feature finishes | What to build or fix next, and what would make the person's own work faster (below) |
 
 Add `share` when `loop.md` has a share route other than `paste`: it turns this project's run reports and pending lessons into library entries and updates the scoreboard (`learn.md`, section 7). With `auto` it runs after every run that did work, with `review` weekly after the person's yes. Add `blind-check` (weekly, read-only plus one agent run) when `loop.md` says `Blind check: on`.
 
@@ -27,7 +28,40 @@ When a run finds an area that needs its own attention (a funnel step that keeps 
 - read-only: create it now and say so in one line in the next message;
 - build: propose it in the next message and create it after a yes.
 
-Keep at most the number in `loop.md` (default 8). Retire a loop that hasn't fired in 4 weeks, or merge it into another, and say so.
+Keep at most the number in `loop.md` (default 8). Feature loops on hold don't count, because they cost nothing until they resume. Retire a loop that hasn't fired in 4 weeks, or merge it into another, and say so.
+
+## Feature loops: one per feature in progress
+
+The person often builds several features at once, each on more than one platform. Each feature gets its own loop, so one feature's work never mixes with another's, a stuck feature doesn't hold up the rest, and each costs only what it needs.
+
+**Finding them.** The sentry lists active work every tick: branches with new commits, open pull requests and their new review comments, and features the person named in the session. Group by feature, not by platform: the iOS branch and the Android branch of the same feature are one loop with two platforms. A new feature with real activity gets `loops/feature-<name>.md` (template in `templates.md`), created without asking, because it starts read-only; say so in one line.
+
+**Size the change before running anything.** For each feature with new activity since its last run:
+- **Small:** copy, a style tweak, a fix with a known cause, under about 50 changed lines, nothing new tracked. Don't run. Add one line under "Last runs" and move on.
+- **Worth a run:** a new screen or flow, new data or tracking, anything touching money, sign-in or personal data, a port from one platform to the other, a review that asked for changes, or a release coming up. Run only the jobs below that fit, each on the smallest model that does it well (`models.md`).
+
+**Jobs a feature loop does**, only the ones that fit:
+- **Review** the new commits, with the team's own reviewer agent if the project has one, otherwise the `evaluator`. Review the fix of a review finding as hard as the original code.
+- **Parity:** when one platform is ahead, list what the other is missing against the feature's done list: behaviour (gestures, states, motion, haptics, errors), not only looks, and the tracking events, named the same on both.
+- **Feedback points:** track every point of the person's or a reviewer's latest feedback on this feature as done, not done and why, or asked.
+- **Tracking:** check the events the feature needs exist, fire where they should, and match the success measure.
+- **Build** variants only when the person asks, or the feature has an open problem and the loop's build yes covers it.
+
+**On hold.** When the next step needs something that isn't there (a design, an API, a remote setting, a decision, access, a test device), set `Status: on hold`, `Waiting for: <what, from which role>` and `Resume when: <something the sentry can check for free: a branch or file appears, a pull request merges, a comment answers, a date passes>`. The sentry checks that condition every tick. When it's met, the loop resumes and says so in one line. A feature on hold costs nothing.
+
+**Sharing the budget.** Read-only feature runs can run in parallel. Builds share the build budget: at most one build cycle per tick across all features. Order: something broke, a review blocks a merge, a release is near, then the rest. When one feature waits for another, say which and why in one line.
+
+**Done.** When the feature ships, its loop hands over to `ship-watch` and retires, and its lessons go to the library.
+
+## Suggest: what to build next, and how to work faster
+
+Every 2 to 3 days, and when a feature finishes, the `suggest` loop reads what's tracked (the one number, the watched numbers, each feature's success measure), feedback, review comments, the backlog, the feature loops' batons and the library. It suggests at most 3 things, each with why now, the evidence, rough size, what it should move, and which loop would run it. At least one is about the product; one can be about the person's own way of working, when the evidence shows it:
+- a review comment that keeps coming back, turned into a check that runs before review;
+- feedback points that keep getting dropped or redone;
+- a step the person keeps doing by hand that the loop could take over;
+- a feature that keeps going on hold for the same missing thing, and who could unblock it.
+
+The person picks. A pick becomes a feature loop or a backlog item; a "no" is logged with its reason so it doesn't come back.
 
 ## The tick
 

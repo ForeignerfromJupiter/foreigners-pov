@@ -20,8 +20,9 @@ You receive: the time of the last tick, and sometimes an alert payload. A payloa
 3. **Shipped.** New commits on the default branch, merged pull requests, or releases since the last tick (`git log`, and `gh` if it's signed in). Fired: anything shipped, because what ships gets watched.
 4. **Inbox.** An entry marked answered since the last tick, or a reply the person left in the session. Fired: a pick to act on.
 5. **Experiments.** A decision date that has arrived. Fired: an experiment to call.
-6. **Loops.** A loop whose next due time has passed, or whose event matches something above.
-7. **Payload.** If an alert payload came in, confirm it in the data. Fired only if the data confirms it.
+6. **Features.** Branches with commits since the last tick and open pull requests with new commits or review comments (`git`, and `gh` if it's signed in). Group them by feature across platforms, and give each the changed line count and whether it touches tracking, money, sign-in or personal data. Fired: a feature with new activity, marked small or worth a run (the rules in `loops.md`, Feature loops). For each feature loop on hold, check its `Resume when` condition. Fired: a condition that's now met.
+7. **Loops.** A loop whose next due time has passed, or whose event matches something above.
+8. **Payload.** If an alert payload came in, confirm it in the data. Fired only if the data confirms it.
 
 ## Return exactly this shape
 

@@ -49,13 +49,13 @@ Add the finding to the library's `agents.md`, so it carries to the next job.
 
 **Record.** In `toolbox.md`, per tool, job and model: runs, passed, average score, failures, last used, and in a line each what it did best, what it got wrong, and the brief that got its best work. Prefer the best record; keep trying a tool whose record is short. Start from the library's `agents.md`: a tool that was strong at a job at an earlier job starts with that as its first guess.
 
-## 6. The plugin itself (the `improve` run, weekly at most)
+## 6. The plugin itself (the `improve` run, every 2 to 3 days)
 
 The loop can change the plugin's own core rules, but only when the change wins a blind test on cases it never trained on. Without that gate, a change that looks better on the cases it was tuned on can be worse on everything else.
 
 It runs in two halves, so learning from any computer reaches the plugin without any computer pushing work details to the public repository:
-- **Propose, on any computer, weekly.** Steps 1 to 3 below, ending in a proposal written to the library's `proposals/` folder (template in `templates.md`) and shared like any lesson: scrubbed, checked by the challenger, private repository only. At work, this is where the work's lessons turn into plugin changes.
-- **Test and open the pull request, on the computer with the plugin's source repository**, which has push rights to it and the eval suite and replay tests. Steps 4 to 7, for every open proposal. Schedule it weekly there (a scheduled task with `/foreigner:loop improve`), so proposals don't wait for the person to remember.
+- **Propose, on any computer, every 2 to 3 days.** Steps 1 to 3 below, ending in a proposal written to the library's `proposals/` folder (template in `templates.md`) and shared like any lesson: scrubbed, checked by the challenger, private repository only. At work, this is where the work's lessons turn into plugin changes.
+- **Test and open the pull request, on the computer with the plugin's source repository**, which has push rights to it and the eval suite and replay tests. Steps 4 to 7, for every open proposal. Schedule it there every 2 to 3 days (a scheduled task with `/foreigner:loop improve`), so proposals don't wait for the person to remember.
 
 The person merges or closes the pull request; that's the only gate. Once merged to the branch the computers install from, every computer with `Updates: auto` runs it within a day.
 
@@ -159,7 +159,7 @@ Once a day, with the plugin update (`loops.md`, the tick), run `git -C ~/.foreig
 
 Read the library's `rules.md` at the start of every run, right after this plugin's own rules. These are the person's rules that travel: lessons that proved themselves, written as instructions. They apply wherever this project's own evidence doesn't say otherwise, and they win over this plugin's defaults where the two conflict, because they come from the person's real work.
 
-**Promotion, without waiting for a plugin release.** At each share, promote a library lesson to `rules.md` when it has helped at least twice and never hurt, or the person said "always do this". Write it as one instruction with its evidence and counts, and say so in the message: "New rule from your lessons: show design options inside the app, not as sketches." Demote a rule that hurts twice, back to a lesson, and say so. When a rule in `rules.md` has held across two jobs, the weekly improve run proposes it as a change to the plugin itself, so it reaches everyone who installs the plugin, in general words.
+**Promotion, without waiting for a plugin release.** At each share, promote a library lesson to `rules.md` when it has helped at least twice and never hurt, or the person said "always do this". Write it as one instruction with its evidence and counts, and say so in the message: "New rule from your lessons: show design options inside the app, not as sketches." Demote a rule that hurts twice, back to a lesson, and say so. When a rule in `rules.md` has held across two jobs, the next improve run proposes it as a change to the plugin itself, so it reaches everyone who installs the plugin, in general words.
 
 Then read the parts of the library that fit the job: the decision cases for this kind of problem, the role profiles for the roles in this team, the craft entries for this stack, the agent profiles for the tools in this toolbox. They are starting points, weighed below this project's own evidence. Each library entry keeps Helped and Hurt counts across jobs, and one that keeps hurting is retired. Say in the message when a library lesson shaped the work: "Used a lesson from an earlier job: keep the reason, move the step."
 
