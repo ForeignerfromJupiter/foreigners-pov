@@ -23,6 +23,8 @@ At work, use the work's own channels (the work chat, the work email) for anythin
 - **Ready to look at** (variants to pick, a suggestion, a feature resumed): the first channel only.
 - **Nothing happened:** nothing. A short digest of the week goes out once, on the first channel.
 
+Timing comes from the calendar when it's connected (`context.md`): hold what isn't urgent during meetings and focus blocks, send at the next gap, and batch it into the daily brief when `loop.md` says `Brief: daily`.
+
 If a send fails, or the tool says it wasn't delivered, try the next channel in `Reach` and record in the toolbox which one worked. Every message also goes to `inbox.md`, so nothing is lost.
 
 ## Short, every time
@@ -43,7 +45,7 @@ A notification is one line under 200 characters that leads with what to act on: 
 When variants differ in how they look or move:
 1. **Capture each variant from the running build:** same screen, same state, same device size, light and dark if the product has both, and a short screen recording when the difference is motion.
 2. **If a design tool is connected,** put them on one page of a design file: the file named in `loop.md` (`Design file:`) or a new one in the person's own drafts. Frames side by side, labelled A, B, C, each with a one-line note, its check results, and the recommended one marked. Before writing to the tool, follow its installed skill if there is one (for Figma, the `figma-use` skill).
-3. **Send the images with the message** where the channel takes images, plus the design file link.
+3. **Send the images themselves, not only a link.** Export each frame from the design file as an image (the design tool's export or screenshot) and attach those images to the message, labelled A, B, C, so the person can choose from the message alone, on a phone, without opening anything. The design file link goes underneath, for detail and comments. Where a channel can't take images (a push notification), say "3 versions, images in Slack" and send them on the first channel that can. With no design tool, attach the captures from step 1.
 4. **If the playbook says the person judges on a device** (for example "show options inside the app, not as sketches"), also put the variants behind a switch in a test build and say in one line how to switch between them.
 5. **Design before building when it's cheaper.** If a problem is mostly visual and there are more than 3 routes, put the routes in the design tool first as frames, let the person pick one or two, and build only those.
 

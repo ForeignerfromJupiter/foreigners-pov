@@ -4,3 +4,5 @@ evals/results/
 BUILD_PROMPT.md
 dist/
 launch-kit.md
+.foreigners-pov/
+.claude/worktrees/

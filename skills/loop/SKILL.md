@@ -20,6 +20,7 @@ Then, for the run you're doing, read the reference it names:
 - `${CLAUDE_PLUGIN_ROOT}/skills/loop/templates.md`: the files the loop keeps.
 - `${CLAUDE_PLUGIN_ROOT}/skills/loop/models.md`: which model and effort each agent gets, read before starting any agent.
 - `${CLAUDE_PLUGIN_ROOT}/skills/loop/reach.md`: where to send messages, in what order, and how to show visual work. Read before sending anything beyond the session.
+- `${CLAUDE_PLUGIN_ROOT}/skills/loop/context.md`: meeting notes, the calendar, tickets and support: what was decided, promised and coming. Read at start and in any run that uses them.
 
 ## Which run
 
@@ -35,7 +36,7 @@ From the arguments, or from what the person said:
 ## Start (once per project)
 
 1. **Learn the history first.** If the project already has work behind it, read it before anything else, read-only: the last two weeks of commits on the active branches (at most about 60), pull request reviews and their fixes, and the person's corrections in this session. Turn each correction that came up twice into a project rule or a playbook entry, each decision into `lessons/pending.md`, and write a run report (`retro`). Do the same when the loop is set up partway through a job: the work already done is the best evidence there is. Keep it under about $3; say what it learned in three lines.
-2. **Toolbox.** Build `.foreigners-pov/toolbox.md` (see `learn.md`, Toolbox).
+2. **Toolbox and connections.** Build `.foreigners-pov/toolbox.md` (see `learn.md`, Toolbox), with the channels (`reach.md`) and the context sources (`context.md`). Tell the person up front, in one short table, what's connected, what each lets the loop do for them, and the one or two missing connections that would help most, with the step that adds each.
 3. **Brain.** If `state.md` has no one number and success criteria, run the `foreigners-pov` skill on what the product is and stop after its reply. A loop needs a target.
 4. **Watching.** If there is no `watch.md`, follow the watch skill's setup.
 5. **Settings.** Write `loop.md` from the template. Fill what you can find yourself: the test, type check, lint and dev commands from the project files, the default branch, whether a flag system exists. Ask at most 3 questions, each with a likely answer, picked from these by which answer is least obvious; use the likely answer for the rest and say so in one line:

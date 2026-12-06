@@ -14,6 +14,7 @@ Commands: test `<cmd>` | type check `<cmd>` | lint `<cmd>` | dev `<cmd>` on port
 Flags: <system, or "config constant, off by default">
 Never touch: <paths or areas>
 Reach: <channels in order, e.g. Slack direct message, push notification, email, inbox> | Design file: <link, or "new in my drafts">
+Context: <sources read, e.g. Granola, Google Calendar, Linear> | Brief: daily before the first meeting | off
 Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
 Blind check: off | on (weekly, one real task against plain Claude)
 Updates: auto (daily, from the loop branch) | ask
@@ -48,6 +49,9 @@ Resume when: <a check the sentry can do for free>
 Measures: <the event or number this feature should move, and the guardrail>
 Done list: <behaviours, per platform, each with passes: yes/no>
 Open feedback: <each point: done | not done, why | asked>
+Deadline: <date and what, from the calendar or a ticket, or "none">
+Promised: <what the person committed to, to whom by role, due date>
+Decided: <decisions from meetings and reviews, date, who by role>
 
 ## Baton
 <3 lines: in progress, try next, failed and why>
@@ -72,6 +76,12 @@ Open feedback: <each point: done | not done, why | asked>
 
 ## Candidates (one pick so far)
 - <preference>. Evidence: <pick, date>
+
+## How they think
+- Weighs first: <e.g. speed to ship, then the user's first minute>
+- Recurring assumptions: <assumption>. Held: <n> Failed: <n>, last <date>
+- Convinced by: <numbers | a screen | a user story>
+- Challenges offered: <date, the other way of thinking, taken or not, how it turned out>
 
 ## Quality bar
 - <what "good enough to show" means here>

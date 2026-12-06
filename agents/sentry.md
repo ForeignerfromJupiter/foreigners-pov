@@ -21,8 +21,9 @@ You receive: the time of the last tick, and sometimes an alert payload. A payloa
 4. **Inbox.** An entry marked answered since the last tick, a reply the person left in the session, or a reply from the person's own account on a channel in `Reach:` (a direct message thread, an email reply, a design file comment). Fired: a pick to act on.
 5. **Experiments.** A decision date that has arrived. Fired: an experiment to call.
 6. **Features.** Branches with commits since the last tick and open pull requests with new commits or review comments (`git`, and `gh` if it's signed in). Group them by feature across platforms, and give each the changed line count and whether it touches tracking, money, sign-in or personal data. Fired: a feature with new activity, marked small or worth a run (the rules in `loops.md`, Feature loops). For each feature loop on hold, check its `Resume when` condition. Fired: a condition that's now met.
-7. **Loops.** A loop whose next due time has passed, or whose event matches something above.
-8. **Payload.** If an alert payload came in, confirm it in the data. Fired only if the data confirms it.
+7. **Context.** If meeting notes or a calendar are connected (`toolbox.md`, Context), read-only: meetings starting within the next hour whose title, description, attendees or linked doc match a tracked feature; notes or transcripts added since the last tick for such a meeting; promises under "Promised" in a feature loop due tomorrow; new tickets or Figma comments on a tracked feature. List titles and times only; don't open a note that matches nothing. Fired: a brief to send, notes to follow through, a promise due, new feedback.
+8. **Loops.** A loop whose next due time has passed, or whose event matches something above.
+9. **Payload.** If an alert payload came in, confirm it in the data. Fired only if the data confirms it.
 
 ## Return exactly this shape
 

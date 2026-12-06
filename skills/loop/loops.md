@@ -16,6 +16,7 @@ A loop is one recurring job with its own goal, trigger and budget. A project run
 | `ship-watch` | read-only | something ships | Watches the shipped change closely for 7 days, then retires |
 | `improve` | read-only | every 2 to 3 days | Turns the latest misses into plugin proposals in the library; on the computer with the plugin's source, tests them and opens pull requests (`learn.md`, section 6) |
 | `improve-product` | build | a real problem, the person's request, or the top ready backlog item | The build cycle in `build.md` |
+| `meetings` | read-only | a meeting about a tracked feature starts within the hour, or its notes appear | The brief before and the follow-through after (`context.md`), when meeting notes or a calendar are connected |
 | `suggest` | read-only | every 2 to 3 days, and when a feature finishes | What to build or fix next, and what would make the person's own work faster (below) |
 
 Add `share` when `loop.md` has a share route other than `paste`: it turns this project's run reports and pending lessons into library entries and updates the scoreboard (`learn.md`, section 7). With `auto` it runs after every run that did work, with `review` weekly after the person's yes. Add `blind-check` (weekly, read-only plus one agent run) when `loop.md` says `Blind check: on`.
@@ -45,6 +46,7 @@ The person often builds several features at once, each on more than one platform
 - **Parity:** when one platform is ahead, list what the other is missing against the feature's done list: behaviour (gestures, states, motion, haptics, errors), not only looks, and the tracking events, named the same on both.
 - **Feedback points:** track every point of the person's or a reviewer's latest feedback on this feature as done, not done and why, or asked.
 - **Tracking:** check the events the feature needs exist, fire where they should, and match the success measure.
+- **Make it better, not only correct.** While reviewing, look for one improvement beyond what was asked, in the code the feature touches, front end or back end: speed (start-up, scrolling, network calls, queries and indexes, payload and bundle size, battery and memory on weaker devices), simpler code, or reliability (retries, offline, errors the user can recover from). Where it's cheap, measure before and after on a scratch branch; otherwise mark it as a guess. Offer it as one line with the gain and the size: "The order list decodes full-size photos on the main thread; thumbnails decoded in the background cut dropped frames from 14% to 2% on a mid-range Android. 30 lines, branch fpov/...". At most one per feature per run, and never the same one twice after a "no". The person decides; a yes goes into the next build or their own branch.
 - **Build** variants only when the person asks, or the feature has an open problem and the loop's build yes covers it.
 
 **On hold.** When the next step needs something that isn't there (a design, an API, a remote setting, a decision, access, a test device), set `Status: on hold`, `Waiting for: <what, from which role>` and `Resume when: <something the sentry can check for free: a branch or file appears, a pull request merges, a comment answers, a date passes>`. The sentry checks that condition every tick. When it's met, the loop resumes and says so in one line. A feature on hold costs nothing.
@@ -55,7 +57,13 @@ The person often builds several features at once, each on more than one platform
 
 ## Suggest: what to build next, and how to work faster
 
-Every 2 to 3 days, and when a feature finishes, the `suggest` loop reads what's tracked (the one number, the watched numbers, each feature's success measure), feedback, review comments, the backlog, the feature loops' batons and the library. It suggests at most 3 things, each with why now, the evidence, rough size, what it should move, and which loop would run it. At least one is about the product; one can be about the person's own way of working, when the evidence shows it:
+Every 2 to 3 days, and when a feature finishes, the `suggest` loop reads what's tracked (the one number, the watched numbers, each feature's success measure), feedback, review comments, the backlog, the feature loops' batons and the library. It suggests at most 3 things, each with why now, the evidence, rough size, what it should move, and which loop would run it. At least one is about the product. Look across:
+- **the app:** the slowest or most fragile part, measured where possible (a slow screen, a heavy query, an endpoint that times out, a crash cluster), with the fix and its likely gain;
+- **the feature set:** gaps between what users do (tracking, feedback, support) and what the features offer, a feature few people use that could be cut or merged, a step people drop at that a small change could hold;
+- **how a better builder would do it:** a technique the head-to-head or another agent showed works better here (`learn.md`, section 5), applied to code the person owns;
+- **the thinking:** where the person's usual way of deciding (`playbook.md`, "How they think") may not fit what's coming, with the evidence and the other way to think about it.
+
+One can be about the person's own way of working, when the evidence shows it:
 - a review comment that keeps coming back, turned into a check that runs before review;
 - feedback points that keep getting dropped or redone;
 - a step the person keeps doing by hand that the loop could take over;
