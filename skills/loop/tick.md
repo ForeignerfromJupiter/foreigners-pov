@@ -38,6 +38,7 @@ Handle what fired in this order, reading only the file named:
 |---|---|---|
 | The person answered a message | The pick flow | `pick.md` |
 | The person's messages (from the script) | Learn from them (below), every tick they appear | nothing more |
+| A check failed on an open pull request (from the script) | Find out whether it's the change or the base branch (run the same check on the base); fix it on the branch if the loop owns it, otherwise tell the person in one line | nothing more |
 | A feature has new activity | Size it: small means one line under its "Last runs" and nothing else; worth a run means its jobs | `loops.md`, "Feature loops" |
 | A meeting, promise or ticket | Brief, follow through, or remind | `context.md` |
 | Live mode: a number, feedback, a shipped change, an experiment | Check it's real, then act | the watch skill |
@@ -61,7 +62,8 @@ Send only what changes what the person does today: a pick waiting, a usage pause
 
 - Each loop that ran: one line under "Last runs", its next due time, and its baton (3 lines: in progress, try next, what failed and why).
 - One line in `spend.md`: time, what ran, estimated cost (a quiet tick about $0.20; a read-only run $0.50 to $2; a build about $3 per variant; use a reported cost if there is one).
-- A run that did work writes a run report (`learn.md`, section 7), and shares it if `Share: auto`.
+- A run that did work writes a run report (`learn.md`, section 7).
+- Every tick, with `Share: auto`: if `lessons/pending.md` or a run report hasn't been shared yet, share it now, whichever run wrote it.
 - If the person isn't in the session and nothing needs them, the output is one line.
 
 ## 7. Once a week: tidy memory

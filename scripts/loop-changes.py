@@ -7,7 +7,8 @@ Prints only what changed, so a quiet tick costs almost nothing and the loop's mo
 judges only real changes:
   - commits on any branch since then, with branch, subject and size;
   - the person's own Claude Code sessions in this project: their messages since then
-    (the loop's own runs are left out).
+    (the loop's own runs are left out);
+  - checks that failed since then on the person's open pull requests (needs `gh`).
 Prints "NOTHING" when nothing changed. When something did, it ends with a "## Usage" line from
 loop-usage.py (RUN, GO, ASK, WAIT or CHECK), so the loop never acts without checking its limits.
 Reads only; writes nothing; sends nothing.
@@ -44,6 +45,47 @@ def commits_since(project, since_local):
             lines.append(current)
         elif "changed" in raw and lines:
             lines[-1] += f" ({raw})"
+    return lines
+
+
+FAILED = {"FAILURE", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE", "ERROR"}
+
+
+def failed_checks(project, since_utc):
+    """Checks that failed after `since` on the person's open pull requests. Each failure shows once."""
+    path = os.environ.get("FPOV_PR_FILE")
+    if path:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                raw = fh.read()
+        except OSError:
+            return []
+    else:
+        try:
+            raw = subprocess.run(["gh", "pr", "list", "--state", "open", "--author", "@me", "--limit", "20",
+                                  "--json", "number,title,statusCheckRollup"], cwd=project,
+                                 capture_output=True, text=True, timeout=30).stdout
+        except Exception:
+            return []
+    try:
+        prs = json.loads(raw or "[]")
+    except ValueError:
+        return []
+    lines = []
+    for pr in prs:
+        for c in pr.get("statusCheckRollup") or []:
+            result = (c.get("conclusion") or c.get("state") or "").upper()
+            stamp = c.get("completedAt") or c.get("startedAt") or ""
+            if result not in FAILED or not stamp or stamp.startswith("0001"):
+                continue
+            try:
+                when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if when > since_utc:
+                name = c.get("name") or c.get("context") or "a check"
+                lines.append(f"#{pr.get('number')} {pr.get('title', '')}: {name} {result.lower()} at "
+                             f"{when.astimezone().strftime('%H:%M')}" + (f" ({c['detailsUrl']})" if c.get("detailsUrl") else ""))
     return lines
 
 
@@ -119,6 +161,11 @@ def main():
     if commits:
         out.append("## Commits")
         out += [f"- {c}" for c in commits[:30]]
+
+    checks = failed_checks(project, since_utc)
+    if checks:
+        out.append("## Checks that failed on open pull requests")
+        out += [f"- {c}" for c in checks[:20]]
 
     sessions = sessions_since(project, since_utc)
     if sessions:

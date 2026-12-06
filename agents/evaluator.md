@@ -15,6 +15,7 @@ You receive: the branch and worktree path, the build brief with its done list, t
 2. **Run everything yourself** in the worktree: the test command, the type check, the lint.
 3. **Use it.** Start the dev server on a free port with the flag on. Walk each done-list item in the running app with a browser tool if one is available (or Playwright if the project has it), including the error path and the keyboard. Then check the flag off: the old behaviour must be unchanged. Stop the server by the process ID you started; never by name.
 4. For each done-list item, write passes: yes or no, with the evidence.
+5. **Both platforms.** If the project has an iOS and an Android app (or web and mobile) and the change decides how something looks or behaves, check the other platform has the same decision in this change. If it doesn't, list it as a finding: "not on <platform>". Only native platform behaviour may differ.
 
 If any item that is the point of the variant fails, stop here: the verdict is fixable (if the fix is clear) or drop.
 
