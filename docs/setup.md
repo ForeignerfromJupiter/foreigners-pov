@@ -22,6 +22,6 @@ For Claude, the steps. Do them in order, say in one line what each did, and stop
 
 6. **Start.** Run `/foreigner:loop start` in this project. It sets up the brain, watching, the loops, the budget and the schedule, and asks at most 3 questions. Turn on `Blind check: on` if the person agrees: once a week, one real task against plain Claude, judged by them.
 
-7. **Updates.** When the person says to update, run `git -C ~/.foreigners-pov/plugin pull` and `claude plugin marketplace update foreignerfromjupiter`, then ask them to restart Claude Code. Never update on your own: the person decides which version runs.
+7. **Updates.** Set `Updates: auto` in `.foreigners-pov/loop.md`: once a day the tick pulls the `loop` branch into `~/.foreigners-pov/plugin` (fast-forward only), updates the installed plugin, and says in the inbox what changed. Scheduled ticks are fresh sessions, so they pick up the new version on their own; an open session needs a restart. Set the scheduled task's permissions to allow `git -C ~/.foreigners-pov/plugin pull --ff-only`, `claude plugin marketplace update foreignerfromjupiter` and `claude plugin update foreigner@foreignerfromjupiter`, or the first update stops at an approval prompt. To update right away, tell Claude "update the plugin" and it runs the same three commands. If the person prefers to choose each update, set `Updates: ask`.
 
 What the loop never does, on any computer: push to the plugin's public repository, read key files, ship, merge, or message anyone. See [the-loop.md](the-loop.md).

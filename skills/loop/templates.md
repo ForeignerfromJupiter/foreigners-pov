@@ -16,6 +16,7 @@ Never touch: <paths or areas>
 Inbox: file | <GitHub issue, if they want replies from their phone>
 Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
 Blind check: off | on (weekly, one real task against plain Claude)
+Updates: auto (daily, from the loop branch) | ask
 ```
 
 `loops/<name>.md`:
