@@ -18,6 +18,8 @@ Learned: <one line, only if a rule, a playbook entry, a tool choice or a result 
 Reply with 1, 2 or 3, "none", or what to change.
 ```
 
+Before sending, the message passes `scripts/loop-message-check.py` (`build.md` step 10). One variant only when the change is tiny or the person already picked the route: "the data points at one fix" still gets a second route that tests a different cause or takes another way.
+
 A run with nothing to show sends one or two lines (numbers against normal) or nothing at all when the person isn't in the session. When the person isn't in the session, send the short form through the channels in `Reach:`, with the visuals (`reach.md`). Everything goes to `inbox.md` too, newest first.
 
 ## Pick
