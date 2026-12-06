@@ -24,6 +24,7 @@ When the person answers:
 0. **"run" after a usage pause:** add the go-ahead line from that pause message to `spend.md`, say "Running until <reset time>." in one line, and carry on with the tick. Nothing else to record.
 1. **Record** the pick, and the variants not picked with why, in `decisions.md`. Mark the inbox entry answered.
 2. **Prepare shipping.** Add the experiment row to `watch.md`: branch, flag, who gets it, the holdout, decision date, stop line. If `loop.md` allows draft pull requests, open one for the picked branch and give the link. Then say exactly what the person does to ship: merge, turn the flag on for the share. You don't ship. Create or update the `ship-watch` loop for it.
-3. **A change request** ("2 but shorter copy"): send the picked branch's builder back with the change, check it again, and reply with the updated variant only.
+3. **A change request** ("2 but shorter copy"): send the picked branch's builder or explorer back with the change, check it again, and reply with the updated variant only.
+   **A picked explorer route** is hardened before it ships: start the `builder` on the explorer's branch with its "what's faked or missing" list in the done list, the designers on call, then the evaluator and code reviewer again. Say so in the reply: "Picked B. The builder is taking it to production standard; I'll message when it's ready."
 4. **"None":** ask the one question that would most change the variants. Log the rejected routes and the reason in the ledger, so they don't come back.
 5. **Learn** (see `learn.md`): add the decision to `lessons/pending.md` with the options, who shaped it and why, and fill in the "Person" line of the run report. With `Share: auto`, share now. Say what you learned in one line.

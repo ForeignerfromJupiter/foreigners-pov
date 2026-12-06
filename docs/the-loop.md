@@ -34,19 +34,35 @@ Loops start loops. When a run finds something that needs its own attention, like
 
 ## The team
 
-The conductor is the `loop` skill, in the main session, because only the main session can start other agents. It starts specialists, several at once when the work is independent.
+The loop runs like a small product company. The conductor (the `loop` skill, in the main session) is the product manager: it frames the problem, staffs the work, decides product questions inside what you agreed, and is the only one that messages you. Every other role is an agent with one job, started only when the work needs it. An agent that isn't started costs nothing.
 
-| Agent | Does |
-|---|---|
-| `sentry` | The cheap hourly check: numbers against ranges, feedback, what shipped, answers, experiments and loops due |
-| `analyst` | Analytics: is the change real, which group, when, cohorts, experiment results with sample checks and guardrails |
-| `researcher` | Web research in parts, broad then narrow, with the opposing view, each claim checked against its source |
-| `war-room` | Pre-mortem from several lenses written independently, then merged and ranked, with a kill criterion |
-| `preflight-runner` | Checks a backlog item against the brain |
-| `builder` | One variant, test first, front end and back end, on its own branch, seen working before it's done |
-| `evaluator` | Checks one variant against its brief, by using it, with a scored rubric |
-| `accessibility-auditor` | Automated scan plus operating the page, WCAG 2.2 AA |
-| `challenger` | Confirms or rejects each finding before it reaches you |
+| Department | Agent | Does |
+|---|---|---|
+| Product | `sentry` | The cheap hourly check: numbers against ranges, feedback, what shipped, answers, experiments and loops due |
+| Product | `preflight-runner` | Checks a backlog item against the brain |
+| Research and data | `analyst` | Analytics: is the change real, which group, when, cohorts, experiment results with sample checks and guardrails |
+| Research and data | `researcher` | Outside facts: competitors, patterns, rules, new tech, each claim checked against its source |
+| Research and data | `user-researcher` | What the product's own people say and do: feedback, reviews, tickets, grouped with counts and examples |
+| Design | `product-designer` | The design lead: flow, structure, every state, and another way |
+| Design | `visual-designer` | How it looks: type, colour, spacing, components, Figma frames |
+| Design | `marketing-designer` | Landing pages, store screenshots, launch images |
+| Design | `illustrator` | Empty-state and onboarding art, icons, spot graphics |
+| Design | `ux-writer` | The words in the product: labels, errors, empty states, what's new |
+| Design | `accessibility-auditor` | Automated scan plus operating the page, WCAG 2.2 AA; blocking findings can't be overruled |
+| Engineering | `builder` | Builds one agreed design to production standard, test first, front end and back end, on its own branch |
+| Engineering | `explorer` | Fast working versions of 2 or 3 different routes, for you to pick |
+| Engineering | `code-reviewer` | Architecture, security, speed, rollback and scope of a built branch |
+| Engineering | `release-manager` | CI, store checks, flag rollout steps, rollback, freeze dates |
+| Quality | `evaluator` | Checks one built version against its done list, by using it, with a scored rubric |
+| Quality | `challenger` | Confirms or rejects each finding before it reaches you |
+| Growth | `growth-marketer` | How people hear about it and start using it, including existing users |
+| Strategy | `war-room` | Pre-mortems, and settling disputes between roles |
+
+**Who joins.** A script (`scripts/loop-staff.py`) picks the team from what the work is: a number that moved brings the analyst first, an open route brings the product designer and explorers, an agreed design brings the builder, a new feature for existing users brings the growth marketer and UX writer in for a short review. Most runs use 2 to 5 agents. Reviewers join at four checkpoints (framing, design, built, before ship) with a fixed list of questions each, on a cheap model.
+
+**How they work together.** The product manager starts the agents, then hands each one the others' IDs so they can message each other directly: the builder asks the product designer about a gap, the growth marketer asks during design how existing users will find the feature. Each question has one owner who decides; the others advise. Two exchanges without agreement starts dispute mode: facts are settled by the role that owns them (the analyst measures, the explorer builds both), judgment by the war room, and anything that changes the number, the scope, the brand, money or the timeline comes to you. Every agent can search the web and, when this session has one, use a browser read-only to look at how other products solve the same problem.
+
+**Pods.** A pod is a loop with a team and one scope: a product, a feature, a flow, a number, a craft area, a channel. Several products can run at once, each with its own pods. Pods ask each other for things through a shared board, and can propose new pods. The company grows in steps (1 loop, then 4, 8, 16, 32, 64, about 100), each step only after the one before passes a gate: you take at least as many of its proposals, the cost per change you take isn't rising, and nothing went outside its area. New pods start on two weeks' probation; weak ones are paused and their budget goes to the best. Watchers cost nothing when idle: a small script checks for changes and starts Claude only when something happened.
 
 **It picks the model for each job.** A quick check runs on Haiku, a normal build on Sonnet, and a large build, a new concept or a decision about what ships on Opus, with effort set to match. It starts at the cheapest model that should manage, steps up a level when the work fails its checks, and steps down when its record shows a cheaper model does the job as well. When the day's budget is 70% used, everything that can step down does. The checker is never smaller than the model whose work it checks.
 

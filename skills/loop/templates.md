@@ -21,6 +21,10 @@ Context: <sources read, e.g. Granola, Google Calendar, Linear> | Brief: daily be
 Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
 Blind check: off | on (weekly, one real task against plain Claude)
 Updates: auto (daily, from the loop branch) | ask
+Growth: step 1 | since <date> | gate: not checked yet
+Pods: auto-approve watcher, feedback, release-health, tech-watch, design-system, quality, fix | ask discovery, explore, build, launch, growth-experiment | most mission pods: 1
+Digest: daily <time> | Asks a day: 5
+Delegated: accessibility fixes, copy typos, dependency patch updates, the loop's own failing checks (draft pull requests only)
 ```
 
 `loops/<name>.md`:
@@ -99,6 +103,60 @@ Decided: <decisions from meetings and reviews, date, who by role>
 
 ## Gaps
 - <job>: <the one command or connector that adds it>
+```
+
+`loops/<pod>.md` (a pod: a loop file plus the team fields; see `pods.md`):
+```
+# Pod: <name>
+
+Type: watcher | feedback | release-health | tech-watch | design-system | quality | fix | feature | discovery | explore | build | launch | growth-experiment
+Kind: read-only | build | Status: active | on probation until <date> | on hold | paused | closed
+Scope: <the product, a feature, a flow, a number, a craft area, or a channel>
+Mission: <one line, with the number it serves>
+Parent: <pod, or none>
+Owner role: <the role whose area this mostly is>
+Team: <members from loop-staff.py, with models> | Standing: <roles started every run> | Consults: <roles and checkpoints>
+Trigger: <as in a loop file> | Next due: <YYYY-MM-DD HH:MM>
+Budget: <per run and in total>
+Done when: <criteria> | Kill when: <criteria>
+Scorecard: changes taken <n> | measured wins <n> | cost per change taken <$> | asks answered yes <n of n> | repair rounds <n>
+
+## Baton
+<3 lines: in progress, try next, failed and why>
+
+## Notes
+<decisions, open items, files each writer owns, the handover pack when work moves>
+
+## Last runs
+```
+
+`board.md`:
+```
+# Board
+
+## Needs
+- need: <what> | for: <pod> | owner: <pod or role> | blocks: yes/no | wanted by: <date> | status: open | done <date> | resumed <date>
+
+## Proposed pods
+- pod: <name> | type: <type> | scope: <scope> | from: <pod or factory> | why: <evidence> | budget: <$> | status: proposed | approved <date> | started <date> | declined <date>: <why>
+```
+
+Team notes, a section of each cycle file (`cycles/<date>-<loop>.md`):
+```
+## Team notes
+Roster: <role>: <agent ID> | ... | product manager: main
+Owns: <role or agent>: <files or areas>
+Decisions: <date> <role>: <what>, because <evidence>
+Open questions: <question> | for: <role> | blocks: yes/no | answer: <...>
+Consult items: <role> at <checkpoint>: missing <what> | owner: <role> | blocks shipping: yes/no
+Disputes: <the disagreement> | settled by: <fact, owner, or the person> | outcome
+Team health: messages <n> | disputes <n> | role violations <n> | repair rounds <n> | cost <$>
+```
+
+`~/.foreigners-pov/portfolio.md` (one per computer, when several products run loops):
+```
+# Portfolio
+| Project | Folder | Pods running | Growth step | Share of the limits |
 ```
 
 `inbox.md`:
@@ -219,6 +277,19 @@ Lesson: <one line>. Seen at <n> jobs. Helped: <n> Hurt: <n>
 
 | Agent, skill or tool | Job | Model and effort that was enough | Best at | Weak at | Brief that works | Pair with | Runs | Passed | Avg score |
 |---|---|---|---|---|---|---|---|---|---|
+```
+
+`roles/<role>.md` (one per team role):
+```
+# Role: <role>
+
+## Good at / weak at
+## Rules (evidence count; retired rules struck through with why)
+- <rule> (<n> runs, <measured or not>)
+## Brief shapes that work
+## Pairs well with
+## Scorecard by month
+| Month | Runs | First-pass rate | Avg score | Picks taken | Repair rounds | Cost per change taken | Disputes won |
 ```
 
 `scoreboard.md`:

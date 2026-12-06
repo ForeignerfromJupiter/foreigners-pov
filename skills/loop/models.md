@@ -20,14 +20,23 @@ Then raise one level if a mistake would be costly or hard to undo: money, auth, 
 | `analyst` | Sonnet, medium | Sonnet, high | Opus, high (an experiment call or a real drop) |
 | `preflight-runner` | Haiku | Sonnet, medium | Sonnet, high |
 | `war-room` | Sonnet, medium | Opus, medium | Opus, high |
-| `builder` | Sonnet, medium | Sonnet, high | Opus, high |
+| `builder` | Sonnet, high | Sonnet, high | Opus, high |
+| `explorer` | Sonnet, medium | Sonnet, high | Sonnet, high |
+| `product-designer` | Sonnet, high | Opus, medium | Opus, high |
+| `visual-designer` | Sonnet, high | Sonnet, high | Opus, medium |
+| `ux-writer`, `illustrator` | Sonnet, medium | Sonnet, medium | Sonnet, high |
+| `marketing-designer`, `growth-marketer` | Sonnet, medium | Sonnet, high | Opus, medium |
+| `user-researcher` | Sonnet, medium | Sonnet, high | Sonnet, high |
+| `code-reviewer` | Sonnet, high | Sonnet, high | Opus, medium |
+| `release-manager` | Sonnet, medium | Sonnet, medium | Sonnet, high |
+| A consult (one role's standing questions) | Haiku | Haiku, or Sonnet medium when it must read a design or diff | Sonnet, medium |
 | `evaluator` | Sonnet, high | Sonnet, high | Opus, high (also any comparison of variants) |
 | `accessibility-auditor` | Sonnet, medium | Sonnet, high | Sonnet, high |
 | `challenger` | Sonnet, medium | Sonnet, high | Opus, medium |
 | Library scrub and identifiability check | Sonnet, high | Sonnet, high | Opus, medium |
 | Framing, the pick, the improve run's diagnosis | Opus, high | Opus, high | Opus, high |
 
-Two floors that don't move: the evaluator never runs below Sonnet at high effort, and nothing that decides what ships (framing, the final comparison, an experiment call) runs on Haiku. A model that checks work is never smaller than the model that did it.
+The staffing script (`team.md`) prints these per role. Two floors that don't move: the evaluator never runs below Sonnet at high effort, and nothing that decides what ships (framing, the final comparison, an experiment call) runs on Haiku. A model that checks work is never smaller than the model that did it.
 
 Other models in the session (Fable, for example, or a newer release) start with no record. Give one a low-risk job in a run, as with any new tool (`learn.md`, Toolbox), and let its record decide.
 

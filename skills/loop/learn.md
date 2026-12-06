@@ -79,7 +79,7 @@ Each project's memory stays with that project, because it belongs to whoever own
 
 ### What the library holds
 
-Seven files, in the person's private lessons repository (cloned at `~/.foreigners-pov/library/` on each computer). Templates are in `templates.md`.
+The files below, in the person's private lessons repository (cloned at `~/.foreigners-pov/library/` on each computer). Templates are in `templates.md`.
 
 1. **`decisions.md`: decision cases.** The richest lessons. For each real decision: the situation in general terms, the problem as it first appeared and as it really was, the options considered, the evidence each side had, which agent or person raised what, who decided (by role), what they weighed, what was chosen and what was rejected and why, and what happened when it was measured. Example: "A required verification step was added at signup for fraud reasons. Phone signups fell sharply, web didn't. Options: remove it, make it optional until the first booking, move it later in the flow. The analyst proved the drop was real and limited to phones; the war room flagged fraud as the reason it existed. The person picked 'optional until first booking' over removal, because the founder role cared about fraud and removal would reopen that fight. Measured two weeks later: most of the drop recovered, fraud flat. Lesson: when a step exists for a stakeholder's reason, keep the reason and move the step, rather than delete it."
 2. **`people.md`: how roles think.** How they work only, by role and job, never by name: "CEO, job 1: decides on speed to revenue over polish; asks 'what does this do to this quarter'; vetoed two redesigns without a number attached; brief them with the revenue effect first." "Backend lead, job 1: rejects anything without a migration rollback; strong on data model, will spot a missing index." So when the person meets a similar role at the next job, the loop already knows how to frame the brief, and when the people change, the loop adapts that framing.
@@ -88,6 +88,8 @@ Seven files, in the person's private lessons repository (cloned at `~/.foreigner
 5. **`agents.md`: what each agent, skill and tool is good at.** Per agent, skill or public tool, per job: what it's best at, what it's weak at, the brief shape that gets its best work, what to pair it with, and its record (runs, passed, average score). Example: "Builder with the installed React skill: strong on component structure and states, weak on server validation; pair with a backend-first done list; passed 7 of 8." "Researcher: strong on competitor pricing, weak on regulation; give it the regulator's site." Private or internal tools are described by kind, not name.
 6. **`handoffs.md`: how agents worked together.** Who asked what, and which answer unblocked it: "The evaluator's finding phrased as a failing test got fixed in one round; phrased as prose it took two." "The war room asked the analyst for one number and that killed a weak variant before it was built."
 7. **`misses.md`:** the situation, what the loop did, what the person wanted. These feed the improve run (section 6).
+8. **`roles/<role>.md`: one profile per team role** (section 8): what the role is good and weak at, its rules with their evidence counts, the brief shapes that work, who it pairs well with, and its scorecard.
+9. **`craft-marketing.md`: how launches and messages went:** the message, the channel, the in-product moment, and what adoption did, in general words.
 
 ### What never travels
 
@@ -181,3 +183,27 @@ Three speeds of learning, from fastest:
 1. **This project:** `rules.md` and the playbook in `.foreigners-pov/`, changed during any run.
 2. **Everywhere the person works:** the library's `rules.md`, promoted at each share and pulled by every computer daily. No plugin update needed.
 3. **The plugin itself:** proposals from any computer, tested and turned into a pull request on the computer with the source, merged by the person, installed everywhere by the daily update. The library itself changes without a blind test, like the playbook, because it is the person's own record and every entry carries its evidence and counts.
+
+## 8. The team learns
+
+Every role gets better from real results, and teaches the others. The model doesn't change; what changes is what each role reads before it works.
+
+**Signals, real ones only:** the person's picks and their reasons; evaluator and code reviewer scores; repair rounds; findings caught later (by a reviewer, by the person, in production); results measured after shipping; disputes once the change was measured; consult answers that mattered or were noise; cost and time per change taken.
+
+**Every run:** each agent ends with "What I learned" (1 to 3 lines). The product manager adds them to `lessons/pending.md` under the role's name, with the run, plus what the run showed about that role (a repair round it caused, a finding it missed, a question that unblocked someone).
+
+**The ladder,** so roles don't learn wrong things:
+1. **Observation:** seen once. Kept in `lessons/pending.md`.
+2. **Candidate:** seen twice, or once with a measured result.
+3. **Rule:** held in 2 or more runs, or backed by a measured result. It goes into the project's `rules.md` under the role, and at the next share into the library's `roles/<role>.md`, which every instance of that role reads before it works.
+4. **Plugin change:** held across two jobs or projects. It becomes a proposal for the improve run (section 6), and the person merges it.
+
+A rule contradicted twice is retired. The person can veto any rule. Every rule shows its evidence count.
+
+**Teaching each other.** When one role keeps catching the same gap in another's work, the fix goes into the other role's rules: the evaluator finds missing holdouts twice, so the builder's profile gets "set up the holdout first". A pairing that works ("designer frames first, then explorer: passed review first time 4 of 5") goes into both profiles, and the staffing prefers it.
+
+**The weekly retro** (Monday, with the portfolio review in `pods.md`): what went well, what broke, which handoffs wasted time, the team health numbers, and the disputes and who turned out right. Out of it: at most 3 rule changes and at most 2 improvement proposals.
+
+**Keeping up.** The monthly `tech-watch` pod runs the researcher's what's new scan for this product's stack and craft. Each role gets 1 to 3 items with "what it means for us". An item becomes a rule only after one low-risk task shows it works.
+
+**Is each role getting better?** A monthly scorecard per role in `roles/<role>.md`: first-pass rate, average evaluator or reviewer score, share of picks taken, repair rounds, cost per change taken, disputes won once measured. The run report shows the change since last month.

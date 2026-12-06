@@ -33,7 +33,7 @@ Run only what has something to work on. An idle loop costs a tick and adds noise
 
 **Design and taste rounds stay the person's.** When the person is iterating on how something looks (colours, type, a header, a pill) in quick bursts and judging on the phone, the loop stays out of the way: no briefs, no variants, no messages. It only records the picks and the reasons from the session (`tick.md`, "Learning from the person's sessions"), so the playbook learns their taste. It builds visual variants only when asked.
 
-**Each run picks its agents.** Start only the agents the job needs, on the smallest model that does it well (`models.md`). A review of a 40-line change needs one reviewer, not a war room. A loop whose last 3 runs produced nothing the person used pauses itself and says so in one line.
+**Each run picks its agents** with the staffing script (`team.md`). Start only the agents the job needs, on the smallest model that does it well (`models.md`). A review of a 40-line change needs one reviewer, not a war room. A loop whose last 3 runs produced nothing the person used pauses itself and says so in one line.
 
 Add `share` when `loop.md` has a share route other than `paste`: it turns this project's run reports and pending lessons into library entries and updates the scoreboard (`learn.md`, section 7). With `auto` it runs after every run that did work, with `review` weekly after the person's yes. Add `blind-check` (weekly, read-only plus one agent run) when `loop.md` says `Blind check: on`.
 
@@ -45,7 +45,7 @@ When a run finds an area that needs its own attention (a funnel step that keeps 
 - read-only: create it now and say so in one line in the next message;
 - build: propose it in the next message and create it after a yes.
 
-Keep at most the number in `loop.md` (default 8). Feature loops on hold don't count, because they cost nothing until they resume. Retire a loop that hasn't fired in 4 weeks, or merge it into another, and say so.
+A loop with a team is a pod: its team, scope, the board, and how pods start pods are in `pods.md`. Keep at most the number of loops the growth step in `loop.md` allows (`pods.md`, "Growing"; default 8 if there's no `Growth:` line). Feature loops on hold don't count, because they cost nothing until they resume. Retire a loop that hasn't fired in 4 weeks, or merge it into another, and say so.
 
 ## Feature loops: one per feature in progress
 

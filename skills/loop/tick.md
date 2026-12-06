@@ -42,8 +42,10 @@ Handle what fired in this order, reading only the file named:
 | A feature has new activity | Size it: small means one line under its "Last runs" and nothing else; worth a run means its jobs | `loops.md`, "Feature loops" |
 | A meeting, promise or ticket | Brief, follow through, or remind | `context.md` |
 | Live mode: a number, feedback, a shipped change, an experiment | Check it's real, then act | the watch skill |
-| A loop is due | Run that loop | its section of `loops.md` |
+| A loop or pod is due (from the script) | Run it, with the team its pod file lists (`team.md`, "Starting the team") | its section of `loops.md`; `pods.md` for a pod |
+| A board item is ready (from the script) | Resume the waiting pod's blocked part, and mark the item `resumed <date>`; start an approved pod | `pods.md`, "The board" |
 | A build is worth doing | At most one build cycle per tick, inside the budget | `build.md`, `models.md` |
+| Monday: the weekly portfolio review | Rank the pods by scorecard, pause the bottom ones, run the loop factory, check the growth gate, and run the team retro (`learn.md`, section 8) | `pods.md` |
 
 Read-only work can run in parallel: start the agents for it in one message. Query connected tools side by side, not one after another.
 

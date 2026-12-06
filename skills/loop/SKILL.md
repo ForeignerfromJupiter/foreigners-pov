@@ -1,6 +1,6 @@
 ---
 name: loop
-description: "Runs product loops on a project, on a schedule, on events, or on request. A cheap check runs often; when something happens (a number leaves its range, feedback piles up, something ships, an experiment is due, the person answers) the right loop kicks in: it senses, picks one problem, builds 2 or 3 variants front end and back end on separate branches, checks them, and brings one message with a pick. After the pick it prepares shipping, measures, and learns, including its own rules for the project and which tools work best. Loops can start other loops. Use when someone asks to start, run, tick, or check the loop, when a scheduled or triggered run fires, when they answer a loop message, or asks what the loop has learned. Skip it for a one-off question about what to build."
+description: "Runs product loops on a project, on a schedule, on events, or on request. A cheap check runs often; when something happens (a number leaves its range, feedback piles up, something ships, an experiment is due, the person answers) the right loop kicks in: it senses, picks one problem, builds 2 or 3 variants front end and back end on separate branches, checks them, and brings one message with a pick. After the pick it prepares shipping, measures, and learns, including its own rules for the project and which tools work best. It works as a team of role agents (product manager, researchers, designers, builders, reviewers, release and growth) in pods, and pods start other pods. Use when someone asks to start, run, tick, or check the loop, when a scheduled or triggered run fires, when they answer a loop message, or asks what the loop has learned. Skip it for a one-off question about what to build."
 argument-hint: [start | tick | run <loop> | pick <number> | status | improve | share]
 allowed-tools: Read Glob Grep Write Edit Agent
 ---
@@ -18,8 +18,10 @@ Every file you read costs money on every run and crowds out the work. Read by fu
 | **tick** (scheduled, triggered, or "check the loop") | `${CLAUDE_PLUGIN_ROOT}/skills/loop/tick.md` only. It names the one file to read when a trigger fires. |
 | **start** (no `.foreigners-pov/loop.md` yet) | `start.md`, then `templates.md` for the files you create |
 | **run `<loop>`**, or a build | that loop's section of `loops.md`, then `build.md` and `models.md` for a build |
+| staffing any work, or a team run | `team.md` (roles, staffing script, starting the team, rules, disputes) |
+| pods: a pod is due, the board, a new pod, the weekly portfolio review, growing | `pods.md` |
 | **pick** (the person answered: "2", "go with B", "none", "2 but shorter copy") | `pick.md` |
-| **status** | `loop.md`, `inbox.md`, the last lines of `spend.md`, each loop's baton. One screen: loops and their state, what waits for the person, spend today, what was learned lately. |
+| **status** | `loop.md`, `inbox.md`, `board.md`, the last lines of `spend.md`, each loop's baton. One screen: pods and loops and their state, the growth step, what waits for the person, spend today, what was learned lately. |
 | **improve** (the plugin's own improvement) | `learn.md`, section 6 |
 | **share** (lessons to the person's library) | `learn.md`, section 7 |
 | sending anything beyond the session | `reach.md` |
@@ -33,6 +35,7 @@ All loop files are in `${CLAUDE_PLUGIN_ROOT}/skills/loop/`. `${CLAUDE_PLUGIN_ROO
 ## Rules
 
 - **Send less.** Most runs send nothing. Message the person only when it changes what they do today (`reach.md`, "When to send").
+- **The loop runs as a team.** The conductor is the product manager: it staffs each piece of work with the staffing script, starts only the roles the work needs, hands out the roster so they can message each other, relays what reaches it, and is the only one who messages the person. Each role decides only what it owns; disputes go through dispute mode (`team.md`).
 - **Work put in the loop goes through the loop.** When the person asks for something "in the loop", it gets builders and evaluators (`build.md`), never a build inline in the conversation, and the report names the agents that ran.
 - **The person decides.** Never merge, deploy, push to the default branch, turn on a flag, change live data, settings or users, run a migration against real data, spend money beyond the budget, or accept terms. Message only the person, on the channels in `Reach:` (`reach.md`); never anyone else. Push branches and open draft pull requests only if `loop.md` says yes.
 - **Use what's connected, never take keys.** Use tools the person has already signed in to, inside their job. Never read key files (`.env`, keychains, credential stores, browser storage) or move a key from one place to another. For a missing tool, give the one command or connector that adds it.

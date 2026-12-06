@@ -8,7 +8,9 @@ judges only real changes:
   - commits on any branch since then, with branch, subject and size;
   - the person's own Claude Code sessions in this project: their messages since then
     (the loop's own runs are left out);
-  - checks that failed since then on the person's open pull requests (needs `gh`).
+  - checks that failed since then on the person's open pull requests (needs `gh`);
+  - board items another pod finished, and pods approved but not started (`.foreigners-pov/board.md`);
+  - pods and loops whose `Next due:` time has passed (`.foreigners-pov/loops/*.md`).
 Prints "NOTHING" when nothing changed. When something did, it ends with a "## Usage" line from
 loop-usage.py (RUN, GO, ASK, WAIT or CHECK), so the loop never acts without checking its limits.
 Reads only; writes nothing; sends nothing.
@@ -148,6 +150,58 @@ def sessions_since(project, since_utc):
     return found
 
 
+def board_items(project):
+    """Needs marked done but not resumed, and pods approved but not started."""
+    path = os.path.join(project, ".foreigners-pov", "board.md")
+    try:
+        lines = open(path, encoding="utf-8").read().splitlines()
+    except OSError:
+        return []
+    found = []
+    for line in lines:
+        l = line.strip()
+        if not l.startswith("- "):
+            continue
+        fields = {}
+        for part in l[2:].split("|"):
+            if ":" in part:
+                k, v = part.split(":", 1)
+                fields[k.strip().lower()] = v.strip()
+        status = fields.get("status", "").lower()
+        if "need" in fields and status.startswith("done") and "resumed" not in status:
+            found.append(f"ready for {fields.get('for', '?')}: {fields['need']} ({status})")
+        elif "pod" in fields and status.startswith("approved") and "started" not in status:
+            found.append(f"approved, not started: pod {fields['pod']} ({fields.get('type', '?')})")
+    return found
+
+
+def due_loops(project, now):
+    """Active loops and pods whose Next due time has passed."""
+    folder = os.path.join(project, ".foreigners-pov", "loops")
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".md"))
+    except OSError:
+        return []
+    due = []
+    for name in names:
+        try:
+            text = open(os.path.join(folder, name), encoding="utf-8").read()
+        except OSError:
+            continue
+        status = next((l for l in text.splitlines() if "Status:" in l), "")
+        if "active" not in status.lower():
+            continue
+        line = next((l for l in text.splitlines() if l.strip().lower().startswith("next due:")), "")
+        value = line.split(":", 1)[1].strip() if line else ""
+        try:
+            when = datetime.strptime(value[:16], "%Y-%m-%d %H:%M").astimezone()
+        except ValueError:
+            continue
+        if when <= now:
+            due.append(f"{name[:-3]} (due {value[:16]})")
+    return due
+
+
 def main():
     if len(sys.argv) != 3:
         print(__doc__)
@@ -166,6 +220,16 @@ def main():
     if checks:
         out.append("## Checks that failed on open pull requests")
         out += [f"- {c}" for c in checks[:20]]
+
+    board = board_items(project)
+    if board:
+        out.append("## Board items ready")
+        out += [f"- {b}" for b in board[:20]]
+
+    due = due_loops(project, datetime.now().astimezone())
+    if due:
+        out.append("## Pods and loops due")
+        out += [f"- {d}" for d in due[:30]]
 
     sessions = sessions_since(project, since_utc)
     if sessions:

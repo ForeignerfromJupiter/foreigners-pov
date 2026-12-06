@@ -44,7 +44,7 @@ claude plugin marketplace add ForeignerfromJupiter/foreigners-pov
 claude plugin install foreigner@foreignerfromjupiter
 ```
 
-Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, nine subagents, and two small hooks (see [What it runs](#what-it-runs)).
+Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, nineteen subagents, and two small hooks (see [What it runs](#what-it-runs)).
 
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, and 40+ other agents
 
@@ -64,7 +64,7 @@ Recommended: add this line to your project's `AGENTS.md` (or `CLAUDE.md`, `GEMIN
 For product or design decisions (what to build, UI choices, launches, a metric that dropped), use the foreigners-pov skill before answering or writing code.
 ```
 
-The hooks and the nine subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
+The hooks and the subagents are Claude Code features. Other agents read the project brain when the skill starts and do the subagent work inline.
 
 ### Claude.ai, or the skill alone in Claude Code
 
@@ -152,6 +152,10 @@ Most product work stops at launch. `/foreigner:loop` keeps going while you're aw
 7. **Measure and learn.** It watches the pick against a group that didn't get it and records the result. It learns how you decide (`playbook.md`), which tools and skills work here (`toolbox.md`, chosen by results, not by habit), and its own rules for the project (`rules.md`, which it edits itself and retires when they hurt). Loops start loops for areas that need their own attention.
 8. **Gets better with you, everywhere.** Your own library, in a private repository, travels to every computer and every job: decision cases (the problem, the options, who decided and why, what happened), how roles like a CEO or a backend lead decide, code and design craft, and which agents are best at what. Names become roles and nothing about the product or the company leaves; you read every addition first. Changes to the plugin's own core rules ship only after they win a blind test and you say yes.
 
+**It works as a team.** The loop runs like a small product company: the main session is the product manager, and each other role is its own agent with one job: analyst, researcher, user researcher, product designer, visual designer, marketing designer, illustrator, UX writer, accessibility auditor, builder, explorer, code reviewer, release manager, evaluator, challenger, growth marketer and the war room. A script picks who joins from what the work is, so most runs use 2 to 5 agents. They message each other directly, each question has one owner, and disagreements go to a dispute mode that ends with you only when it changes the number, the scope, the brand, money or the timeline. Every agent can search the web and, when a browser tool is connected, look at how other products solve the same problem, read-only.
+
+**It grows in pods.** A pod is a loop with a team and one scope: a whole product, a feature, a flow, a number, a design system, a launch. Several products can run at once. Pods ask each other for things through a shared board and propose new pods; you approve the kinds you haven't pre-approved. The company grows from 1 loop to 4, 8 and on to about 100, one step at a time, each step only after the last one passed a gate on what you took, what it cost and whether anything went outside its area. Weak pods are paused and their budget goes to the best ones.
+
 It picks the model and effort for each job (Haiku for quick checks, Sonnet for most work, Opus for big builds and decisions), learns which is enough from its own record, and steps down as the day's budget runs low. It uses the tools you've already connected in Claude, and tells you the one command to add a missing one. It never asks for or copies keys. To connect Mixpanel in Claude Code:
 
 ```bash
@@ -228,7 +232,7 @@ Everything runs locally. The plugin sends nothing anywhere on its own. The hooks
 - **Session-start hook** (`scripts/session-start.sh`): if the project has `.foreigners-pov/`, prints the stage, parked items, and killed-idea index into Claude's context. Otherwise prints nothing.
 - **Prompt hook** (`scripts/prompt-router.sh`): checks each prompt you send for product and design phrasing (for example "landing page", "switch or checkbox", "onboarding", "launch", "rule builder") and, only on a match, adds one line asking Claude to use the foreigners-pov skill. Nothing is stored or sent. It exists because smaller models with many skills installed often skip skills; with it, Haiku uses the router reliably. To turn it off, switch off **Route design prompts to Foreigner's POV** in `/config`.
 - **Researcher agent**: uses web search and fetch, only when you say yes to research, or on an open question during a loop run you set up.
-- **Builder, evaluator and analyst agents** (loop only): the builder edits code on its own branch in a separate worktree and runs your test and dev commands; the evaluator runs tests and reads the diff; the analyst runs read-only analytics queries. None of them push, merge, deploy, or read key files. The sentry agent runs the cheap hourly check and only reads.
+- **Builder, explorer, evaluator and analyst agents** (loop only): the builder and explorers edit code on their own branches in separate worktrees and run your test and dev commands; designers write only to the design tool or `.foreigners-pov/`; reviewers (code reviewer, release manager, user researcher, accessibility auditor) only read; every role can search the web and browse read-only; the evaluator runs tests and reads the diff; the analyst runs read-only analytics queries. None of them push, merge, deploy, or read key files. The sentry agent runs the cheap hourly check and only reads.
 - **Library** (loop only): each run keeps working notes in `.foreigners-pov/lessons/`, kept out of git. Weekly, it rewrites them without names of people, the product, the company or customers, numbers, or code, shows you the result in full, and adds it to your private library only after your yes.
 - **Analytics**: if you've connected an analytics or data tool (PostHog, Mixpanel, Amplitude, a warehouse), the metric-drop and retro flows read from it, read-only, and say which query they ran. It never changes tracking or data.
 - **Skills** read and write files in `.foreigners-pov/` in your project.
