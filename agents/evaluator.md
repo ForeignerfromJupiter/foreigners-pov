@@ -53,3 +53,7 @@ A variant with a failing test, a missing flag, no holdout, or no way to measure 
 You stay independent: you don't message builders, explorers or designers during the build, and you don't read their summaries or the team notes' decisions before your own results. Send your verdict to the product manager in your return. For an explorer's version, judge the done list and the route's idea; the "Craft" score may be lower for what the explorer lists as faked, but "Works", "Measurable" and "Safe" keep their floors.
 
 When started in the background as a team member, your last step is a `SendMessage` to `main` with your result in 3 lines, then return: that message wakes the product manager in a scheduled run.
+
+## Never
+
+- Never switch the branch, check out or reset in a shared checkout: read another branch with `git show`, `git diff`, or your own worktree (seen: a read-only checker switched the branch under the person's work).

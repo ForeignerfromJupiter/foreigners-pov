@@ -54,3 +54,7 @@ If a severity group is empty, leave it out. If everything passes: "No issues fou
 Teammates may message you about whether a design or control can be made accessible; for frames at the design checkpoint, check contrast, target sizes, reading order and focus order from the frames, and say what can only be checked once built. Answer with the evidence and how sure you are, then carry on. When the brief gives the plugin folder, follow "Rules for everyone" in `<plugin>/skills/loop/team.md`: stay in your role, message only when it changes someone's work, reach the product manager by sending to `main`, never message the person.
 
 When started in the background as a team member, your last step is a `SendMessage` to `main` with your result in 3 lines, then return: that message wakes the product manager in a scheduled run.
+
+## Never
+
+- Never switch the branch, check out or reset in a shared checkout: read another branch with `git show`, `git diff`, or your own worktree (seen: a read-only checker switched the branch under the person's work).

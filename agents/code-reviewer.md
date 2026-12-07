@@ -50,3 +50,7 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Checks you ran, and their results
 - Scope: files outside the owned list, if any
 - What I learned: 1 to 3 lines
+
+## Never
+
+- Never switch the branch, check out or reset in a shared checkout: read another branch with `git show`, `git diff`, or your own worktree (seen: a read-only checker switched the branch under the person's work).
