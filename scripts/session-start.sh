@@ -2,7 +2,8 @@
 # Foreigner's POV SessionStart hook.
 # Prints a compact summary of the project brain so Claude starts each session knowing
 # the stage, parked items, and killed ideas. Prints nothing in projects without a brain.
-# Reads only files inside the project's brain folder. Plain bash, no other programs.
+# Reads only files inside the project's brain folder. Plain bash, plus find and grep for the
+# catch-up check below.
 
 [ -n "${CLAUDE_PROJECT_DIR:-}" ] || exit 0
 root="$CLAUDE_PROJECT_DIR"
@@ -24,7 +25,27 @@ read_brain_file() {
   done < "$1"
 }
 
+# Coming back after sleep or a shutdown. If this project runs a loop and its last tick is overdue
+# (90 minutes for an hourly tick, 25 hours for a daily one), start one catch-up in the background.
+# loop-wake.sh runs the cheap change check first and starts Claude only if something changed or a
+# cycle stopped partway, so a quiet catch-up costs nothing. Skipped in the loop's own runs, in the
+# cloud (its schedule runs there), with `Catch up: off` in loop.md, and before the first tick.
+if [ -f "$brain/loop.md" ] && [ -f "$brain/last-tick" ] && [ -z "${FPOV_LOOP_RUN:-}" ] \
+   && [ -z "${CLAUDE_CODE_REMOTE:-}" ] && ! grep -qi '^Catch up: *off' "$brain/loop.md" \
+   && command -v claude >/dev/null 2>&1; then
+  overdue=90
+  grep -qi '^Tick: *daily' "$brain/loop.md" && overdue=1500
+  if [ -n "$(find "$brain/last-tick" -maxdepth 0 -mmin +$overdue 2>/dev/null)" ]; then
+    here="$(cd "$(dirname "$0")" && pwd)"
+    nohup bash "$here/loop-wake.sh" "$root" >> "$brain/wake.log" 2>&1 < /dev/null &
+    catchup="$(head -1 "$brain/last-tick")"
+  fi
+fi
+
 echo "Foreigner's POV: this project has a project brain in $label/."
+if [ -n "${catchup:-}" ]; then
+  echo "The loop's last tick was $catchup, so one catch-up tick started in the background (log: $label/wake.log). It resumes any cycle that stopped partway. Mention it in one line only if the person asks about the loop."
+fi
 echo "Route product, feature, and design requests through the foreigners-pov skill. Before accepting a new idea, compare it by motive with the ledger below and resurface any match."
 echo
 

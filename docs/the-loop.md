@@ -89,8 +89,9 @@ The loop runs like a small product company. The conductor (the `loop` skill, in 
 
 | Where | How |
 |---|---|
-| This computer | A scheduled task in the Claude desktop app, hourly, with the prompt `/foreigner:loop tick`. Runs while the app is open and the computer awake. Give it a permission mode that can edit files and run tests, and allow the analytics tools read-only, or it stalls on prompts |
+| This computer | A scheduled task in the Claude desktop app, hourly, with the prompt `/foreigner:loop tick`. Runs while the app is open and the computer awake, and runs one catch-up for the latest missed hour when the computer wakes or the app opens. Give it a permission mode that can edit files and run tests, and allow the analytics tools read-only, or it stalls on prompts |
 | An open session | `/loop /foreigner:loop tick` keeps ticking while the session is open |
+| Coming back to the laptop | Any session in the project, terminal or app, checks whether the loop is overdue. If it is, it starts one catch-up tick in the background, which costs nothing when nothing changed. That tick covers everything since the last one and resumes a cycle that stopped partway, from the next step. `Catch up: off` in `loop.md` turns it off |
 | The cloud, laptop closed | A cloud scheduled task (`/schedule`) on the GitHub repository, hourly. It can also start on GitHub events (a release, a merged pull request, an issue comment) and through its API trigger, which an analytics alert can call through a small relay, so a broken number starts a run within minutes. Cloud runs push to `claude/` branches |
 | Later, for a team | Claude Managed Agents, with credentials in a vault |
 

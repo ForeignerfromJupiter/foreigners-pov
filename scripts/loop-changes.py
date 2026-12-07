@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Foreigner's POV loop: what changed since the last tick, without a model.
 
-Usage: loop-changes.py <project_dir> "<YYYY-MM-DD HH:MM>"   (local time of the last tick)
+Usage: loop-changes.py <project_dir> "<YYYY-MM-DD HH:MM>" [--stamp]   (local time of the last tick)
+
+--stamp: also write the current time to .foreigners-pov/last-tick, so the SessionStart hook knows
+when the loop last ran and can catch up after sleep or a shutdown. The tick passes it; tests don't.
 
 Prints only what changed, so a quiet tick costs almost nothing and the loop's model
 judges only real changes:
@@ -10,10 +13,12 @@ judges only real changes:
     (the loop's own runs are left out);
   - checks that failed since then on the person's open pull requests (needs `gh`);
   - board items another pod finished, and pods approved but not started (`.foreigners-pov/board.md`);
-  - pods and loops whose `Next due:` time has passed (`.foreigners-pov/loops/*.md`).
+  - pods and loops whose `Next due:` time has passed (`.foreigners-pov/loops/*.md`);
+  - build cycles that stopped partway (`Status: step <n> done` in `.foreigners-pov/cycles/*.md`, not
+    written to for 30 minutes), because the computer slept, shut down or the session ended.
 Prints "NOTHING" when nothing changed. When something did, it ends with a "## Usage" line from
 loop-usage.py (RUN, GO, ASK, WAIT or CHECK), so the loop never acts without checking its limits.
-Reads only; writes nothing; sends nothing.
+Reads only (except last-tick with --stamp); sends nothing.
 """
 import importlib.util
 import json
@@ -202,11 +207,44 @@ def due_loops(project, now):
     return due
 
 
+STALE_MIN = 30     # a cycle file untouched this long, mid-cycle, was interrupted
+
+
+def interrupted_cycles(project, now):
+    """Cycles whose Status line says a step is done but the cycle isn't finished, and nobody is writing."""
+    folder = os.path.join(project, ".foreigners-pov", "cycles")
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".md"))
+    except OSError:
+        return []
+    found = []
+    for name in names:
+        path = os.path.join(folder, name)
+        try:
+            text = open(path, encoding="utf-8").read()
+            age = (now.timestamp() - os.path.getmtime(path)) / 60
+        except OSError:
+            continue
+        status = next((l for l in text.splitlines() if l.strip().lower().startswith("status:")), "")
+        value = status.split(":", 1)[1].strip() if status else ""
+        if not value.lower().startswith("step") or age < STALE_MIN:
+            continue
+        found.append(f"{name[:-3]}: {value} (untouched for {int(age // 60)}h {int(age % 60)}m)")
+    return found
+
+
 def main():
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if a != "--stamp"]
+    if len(args) != 2:
         print(__doc__)
         sys.exit(2)
-    project, since_text = sys.argv[1], sys.argv[2]
+    project, since_text = args
+    if "--stamp" in sys.argv[1:] and os.path.isdir(os.path.join(project, ".foreigners-pov")):
+        try:
+            with open(os.path.join(project, ".foreigners-pov", "last-tick"), "w", encoding="utf-8") as fh:
+                fh.write(datetime.now().strftime("%Y-%m-%d %H:%M") + "\n")
+        except OSError:
+            pass
     since_local = datetime.strptime(since_text.strip(), "%Y-%m-%d %H:%M").astimezone()
     since_utc = since_local.astimezone(timezone.utc)
 
@@ -230,6 +268,11 @@ def main():
     if due:
         out.append("## Pods and loops due")
         out += [f"- {d}" for d in due[:30]]
+
+    stopped = interrupted_cycles(project, datetime.now().astimezone())
+    if stopped:
+        out.append("## Cycles that stopped partway (resume from the next step)")
+        out += [f"- {c}" for c in stopped[:10]]
 
     sessions = sessions_since(project, since_utc)
     if sessions:

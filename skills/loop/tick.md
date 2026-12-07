@@ -13,7 +13,7 @@ If the last daily check in `spend.md` is over a day old:
 
 ## 1. What changed
 
-Run `python3 "<plugin>/scripts/loop-changes.py" "<project>" "<time of the last tick that wasn't paused, from spend.md, YYYY-MM-DD HH:MM>"`. It lists, without a model: commits on every branch since then, and the person's own messages in their Claude Code sessions in this project since then (the loop's own runs left out; skip that part if `loop.md` says `Sessions: off`). It prints `NOTHING` when nothing changed. Use its list as the facts; don't re-derive them.
+Run `python3 "<plugin>/scripts/loop-changes.py" "<project>" "<time of the last tick that wasn't paused, from spend.md, YYYY-MM-DD HH:MM>" --stamp`. It lists, without a model: commits on every branch since then, and the person's own messages in their Claude Code sessions in this project since then (the loop's own runs left out; skip that part if `loop.md` says `Sessions: off`). It also lists build cycles that stopped partway (the computer slept or shut down, or the session ended mid-cycle). It prints `NOTHING` when nothing changed. Use its list as the facts; don't re-derive them. `--stamp` records when the loop last ran, so the next session on this computer can catch up if ticks were missed.
 
 Start the `sentry` agent (Haiku) only for what a script can't see: live or both mode (numbers, feedback, experiments, releases), connected meeting notes, calendar or tickets, open pull requests with new review comments, loops with a due time, or an alert payload. Give it the time of the last tick and the script's list, and tell it to skip what the list already covers. If python3 isn't there, the sentry does the whole check.
 
@@ -37,6 +37,7 @@ Handle what fired in this order, reading only the file named:
 | Fired | Do | Read |
 |---|---|---|
 | The person answered a message | The pick flow | `pick.md` |
+| A cycle stopped partway (from the script) | Resume it from the step after its `Status:` line (below). It is this tick's one build cycle | `build.md` |
 | The person's messages (from the script) | Learn from them (below), every tick they appear | nothing more |
 | A check failed on an open pull request (from the script) | Find out whether it's the change or the base branch (run the same check on the base); fix it on the branch if the loop owns it, otherwise tell the person in one line | nothing more |
 | A feature has new activity | Size it: small means one line under its "Last runs" and nothing else; worth a run means its jobs | `loops.md`, "Feature loops" |
@@ -48,6 +49,8 @@ Handle what fired in this order, reading only the file named:
 | Monday: the weekly portfolio review | Rank the pods by scorecard, pause the bottom ones, run the loop factory, check the growth gate, and run the team retro (`learn.md`, section 8) | `pods.md` |
 
 Read-only work can run in parallel: start the agents for it in one message. Query connected tools side by side, not one after another.
+
+**Coming back after sleep or a shutdown.** Missed ticks are never run one by one: the next tick covers everything since the last one, because the change check reads from that time. A cycle that stopped partway resumes where it stopped: its branches, worktrees and cycle file are still there; the agents are gone. Read the cycle file, start only the roles the next step needs, and give each the cycle file and its part (an explorer whose branch exists carries on from its last commit and its done list). A step that was running when it stopped runs again from its start. If the cycle stopped over 3 days ago, or its branches no longer exist, close it instead (`Status: closed, interrupted`) and say so in one inbox line.
 
 **Learning from the person's sessions.** The script lists the person's own messages since the last tick. Learn from them directly; open a session file only when a message needs the reply around it to make sense:
 - a correction the person made is a candidate rule; the second time, add it to `rules.md`;

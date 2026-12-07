@@ -7,7 +7,7 @@ Files the loop keeps in `.foreigners-pov/`. Copy the shape; fill only what you k
 # Loop settings
 
 Product: <name> | Default branch: <main> | Code here: yes/no
-Tick: hourly | Most loops: 8
+Tick: hourly | Most loops: 8 | Catch up: on (a session that finds the loop overdue starts one catch-up tick in the background) | off
 Limits: plan 5-hour 80% | plan weekly 80% | API $30 a day (the loop stops and asks at these)
 Build: yes/no | Most variants: 3 | Most builders at once: 3
 Push branches: no | Draft pull requests: no | Preview deploys: no
@@ -141,7 +141,13 @@ Scorecard: changes taken <n> | measured wins <n> | cost per change taken <$> | a
 - pod: <name> | type: <type> | scope: <scope> | from: <pod or factory> | why: <evidence> | budget: <$> | status: proposed | approved <date> | started <date> | declined <date>: <why>
 ```
 
-Team notes, a section of each cycle file (`cycles/<date>-<loop>.md`):
+The first lines of each cycle file (`cycles/<date>-<loop>.md`):
+```
+# <date> <loop>: <problem in one line>
+Status: step <n> done | <time>   (then: sent, waiting for pick | closed | closed, interrupted)
+```
+
+Team notes, a section of each cycle file:
 ```
 ## Team notes
 Roster: <role>: <agent ID> | ... | product manager: main
