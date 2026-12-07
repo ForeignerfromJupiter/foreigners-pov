@@ -97,6 +97,9 @@ def shape_problems(name, text):
     low = text.lower()
     has_count = re.search(r"seen at \d+ jobs?|seen \d+ times|helped: ?\d", low)
     if name == "misses.md":
+        # A line added inside an existing miss (a "Fixed in" note, a follow-up) is checked for safety only.
+        if not (low.startswith("- situation:") or text.startswith("## ")):
+            return []
         need = [k for k in ("situation:", "the loop did:", "the person wanted:") if k not in low]
         return [f"a miss needs {', '.join(need)}"] if need else []
     if name == "rules.md":
