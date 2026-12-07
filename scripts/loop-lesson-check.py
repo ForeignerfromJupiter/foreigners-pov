@@ -124,8 +124,10 @@ def check_staged(lib):
             shape = True
         diff = git(lib, "diff", "--cached", "-U0", "--", name)
         added = [l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")]
+        # An edited entry shows as removed and added; compare only with entries the change keeps.
+        removed = {l[1:].strip() for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")}
         old = git(lib, "show", f"HEAD:{name}").splitlines()
-        old_entries = [l for l in old if l.strip()]
+        old_entries = [l for l in old if l.strip() and l.strip() not in removed]
         for entry in entries_from_added(added, name == "decisions.md"):
             label = f"{name}: \"{entry[:60]}\""
             scan = DATE.sub("", entry)
