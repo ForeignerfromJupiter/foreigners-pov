@@ -18,7 +18,7 @@ Lessons (--staged) must be:
     its evidence ("Seen at <n> job", or the person's own rule) and when it applies; a craft, decision
     or handoff lesson carries its evidence count;
   - new: not a near copy of an entry already in that file (add a count to the old one instead);
-  - one lesson each: at most about 700 characters.
+  - one lesson each: at most about 700 characters (1200 for a case or miss written as a heading block).
 
 Improve pull requests (--pr) must: name the miss, the cause, the change and the tests; add a test case
 for the miss under evals/; show the branch beating the base on that case over at least 5 runs each;
@@ -72,8 +72,9 @@ def git(repo, *args):
 
 
 def entries_from_added(lines, cases):
-    """Group added lines into entries: each bullet or table row is one. In decisions.md (cases=True)
-    a '## ' heading starts a case block; elsewhere a heading is only a section title."""
+    """Group added lines into entries: each bullet or table row is one. In decisions.md and misses.md
+    (cases=True) a '## ' heading starts a block whose lines form one entry; elsewhere a heading is only
+    a section title."""
     out, block = [], None
     for line in lines:
         s = line.strip()
@@ -108,7 +109,7 @@ def shape_problems(name, text):
         return probs
     if name in ("craft-code.md", "craft-design.md", "craft-marketing.md", "handoffs.md", "decisions.md") or name.startswith("roles/"):
         if text.startswith("## "):
-            return [] if ("lesson:" in low and has_count) else ["a decision case needs 'Lesson: ...' and 'Seen at <n> job'"]
+            return [] if (("lesson:" in low or "cause:" in low) and has_count) else ["a decision case needs 'Lesson: ...' and 'Seen at <n> job'"]
         return [] if has_count else ["add the evidence count: 'Seen at <n> job. Helped: <n> Hurt: <n>'"]
     return []
 
@@ -128,7 +129,7 @@ def check_staged(lib):
         removed = {l[1:].strip() for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")}
         old = git(lib, "show", f"HEAD:{name}").splitlines()
         old_entries = [l for l in old if l.strip() and l.strip() not in removed]
-        for entry in entries_from_added(added, name == "decisions.md"):
+        for entry in entries_from_added(added, name in ("decisions.md", "misses.md")):
             label = f"{name}: \"{entry[:60]}\""
             scan = DATE.sub("", entry)
             for rx, what in LEAKS:
@@ -142,8 +143,9 @@ def check_staged(lib):
                 continue
             for p in shape_problems(name, entry):
                 problems.append(f"FIX {label}: {p}")
-            if len(entry) > 700:
-                problems.append(f"FIX {label}: too long ({len(entry)} characters); one lesson per entry, split or cut")
+            limit = 1200 if entry.startswith("## ") else 700
+            if len(entry) > limit:
+                problems.append(f"FIX {label}: too long ({len(entry)} characters, most {limit}); one lesson per entry, split or cut")
             for o in old_entries:
                 if similar(entry, o) >= 0.6:
                     problems.append(f"FIX {label}: near copy of an existing entry (\"{o.strip()[:60]}\"); add a count to that one instead")
