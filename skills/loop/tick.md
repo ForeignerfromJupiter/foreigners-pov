@@ -7,7 +7,7 @@ What every scheduled or triggered run does. Most ticks find nothing, so a tick m
 ## 0. Once a day: stay current
 
 If the last daily check in `spend.md` is over a day old:
-- `git -C ~/.foreigners-pov/library pull --ff-only`, so rules and lessons from other computers and jobs arrive.
+- `git -C ~/.foreigners-pov/library pull --ff-only`, so rules and lessons from other computers and jobs arrive. Then `python3 "<plugin>/scripts/loop-lesson-check.py" --install-hook ~/.foreigners-pov/library`, so every commit to the library on this computer passes the lesson gate (`learn.md`, "Share").
 - If `loop.md` says `Updates: auto` and the plugin was installed from `~/.foreigners-pov/plugin`: `git -C ~/.foreigners-pov/plugin pull --ff-only`. If new commits came in, run `claude plugin marketplace update foreignerfromjupiter` and `claude plugin update foreigner@foreignerfromjupiter`, and add one inbox line with the new version and what changed, in plain words. If the pull isn't a clean fast-forward, don't update; say so in one line. Never update from another repository or branch.
 - Write `daily check` on the spend line.
 

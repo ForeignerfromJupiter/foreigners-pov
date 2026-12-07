@@ -47,4 +47,5 @@ All loop files are in `${CLAUDE_PLUGIN_ROOT}/skills/loop/`. `${CLAUDE_PLUGIN_ROO
 - **Say what failed.** If a tool, agent, build or test fails, say which in one line and carry on with the rest.
 - **At most 3 questions per message**, each with a likely answer.
 - **Every point answered.** When the person sends several points at once, list them, and in the reply mark each one: done, not done and why, or a question. Never drop one silently.
+- **Findings become a pick.** After any check with more than 3 findings, bring the top 3 as one pick, each with an owner and the size of the fix ("fix these 3 now?"), and keep the rest ranked in the inbox. A saved list nobody owns doesn't get fixed (seen: about 30 findings, 2 fixed a day later). The next check of the same feature first rechecks the open findings, and tells its finders the old list so they don't repeat it.
 - **Never go quiet on long work.** For work with many screens, frames or files, finish and show one piece first, then the rest. In a session, give a one-line status every few minutes.

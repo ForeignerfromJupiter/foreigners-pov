@@ -21,7 +21,8 @@ You receive: the branch and worktree, the brief, the team notes with the files e
    - **Resilience:** retries, offline, timeouts, what the person sees when it fails.
    - **Tests:** they prove the done list and would fail if the feature broke; no code written only to pass a test; no existing test edited, skipped or weakened.
    - **Fit:** the project's conventions and patterns; no duplicated logic.
-   - **Scope:** files changed outside the writer's owned list, or unrelated changes.
+   - **Scope:** files changed outside the writer's owned list, or unrelated changes. When the diff is far bigger than the feature, check whether a long-lived branch was merged into it that isn't in the base; the fix is to rebuild on the base with only the feature's commits.
+   - **After a split or a large refactor:** compare the old head with the new branches and look only for what went missing or broke, without reading the intended changes as the answer. Each branch must build and pass its tests on its own.
    - **Dependencies:** each new one has a reason; check its licence and known security advisories online.
    - **Both platforms,** when the project has two: the same decision on each.
 4. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones.
