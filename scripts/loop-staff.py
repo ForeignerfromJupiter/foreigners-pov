@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 """Foreigner's POV loop: who joins this piece of work.
 
-Usage: loop-staff.py --tags tag1,tag2,... [--size tiny|small|medium|large]
+Usage: loop-staff.py --tags tag1,tag2,... [--size tiny|small|medium|large] [--project <dir>]
 
 Prints the roster for the product manager (the conductor) to start: members do work in the run,
 consults review at checkpoints with their standing questions (skills/loop/team.md). The
 conductor may remove or add a role, and writes why in the team notes.
 
-Tags: number-moved, feedback, new-concept, open-route, agreed-design, visible, illustration,
+Tags: number-moved, feedback, new-concept, open-route, agreed-design, named-means, visible, illustration,
 existing-users, launch, code, data, sensitive, many-findings, two-platforms, marketing, tiny.
-Reads nothing and changes nothing.
+named-means: the request names a control or a fix ("add a big red Cancel button") rather than a goal.
+It counts as open-route: one route builds the named means well, another aims at the cause the evidence shows.
+--project: looks for data files (data/, *.csv, analytics exports) and adds number-moved when it finds any.
+Tiny is refused next to number-moved, named-means, new-concept or existing-users: those need the checks.
+Changes nothing.
 """
+import os
 import sys
 
+DATA_HINTS = ("data", "analytics", "metrics", "exports")
+
 TAGS = ["number-moved", "feedback", "new-concept", "open-route", "agreed-design", "visible",
-        "illustration", "existing-users", "launch", "code", "data", "sensitive", "many-findings",
+        "illustration", "named-means", "existing-users", "launch", "code", "data", "sensitive", "many-findings",
         "two-platforms", "marketing", "tiny"]
 
 # role -> (stage, model at small, medium, large); stages run in this order.
@@ -66,6 +73,16 @@ def staff(tags, size=None):
         if role not in members:
             consults.setdefault(role, why)
 
+    if "named-means" in t:
+        t.add("open-route")
+        if "agreed-design" in t:
+            t.discard("agreed-design")
+            notes.append("named-means: the request names a means, so the design isn't agreed yet. "
+                         "One route builds the named means well; another aims at the cause the evidence shows.")
+    blockers = sorted(t & {"number-moved", "named-means", "new-concept", "existing-users"})
+    if "tiny" in t and blockers:
+        t.discard("tiny")
+        notes.append(f"Not tiny: {', '.join(blockers)} needs the analyst split, a second route and the checks.")
     if "tiny" in t:
         member("builder", "tiny change: one builder, nobody else")
         return {"members": members, "consults": {}, "size": "tiny",
@@ -143,6 +160,20 @@ def staff(tags, size=None):
     return {"members": members, "consults": consults, "size": size, "notes": notes}
 
 
+def data_files(project):
+    """Data the analyst should split before anyone designs: data folders and table exports."""
+    hits = []
+    for root, dirs, files in os.walk(project):
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ("node_modules", "build", "dist", "vendor", "Pods")]
+        rel = os.path.relpath(root, project)
+        if rel.count(os.sep) > 2:
+            dirs[:] = []
+        if os.path.basename(root).lower() in DATA_HINTS and files:
+            hits.append(rel)
+        hits += [os.path.join(rel, f) for f in files if f.lower().endswith((".csv", ".tsv"))]
+    return sorted(set(hits))[:5]
+
+
 def model_for(role, size):
     if role not in ROLE:
         return "inherit"
@@ -156,6 +187,11 @@ def main():
         print(__doc__)
         sys.exit(2)
     tags = [x.strip() for x in args[args.index("--tags") + 1].split(",") if x.strip()]
+    found = []
+    if "--project" in args:
+        found = data_files(args[args.index("--project") + 1])
+        if found and "number-moved" not in tags:
+            tags.append("number-moved")
     unknown = [x for x in tags if x not in TAGS]
     size = args[args.index("--size") + 1] if "--size" in args else None
     r = staff(tags, size)
@@ -170,6 +206,8 @@ def main():
         print(f"Consults (one short review each, {CONSULT_MODEL}):")
         for role, why in r["consults"].items():
             print(f"  - {role} at {CHECKPOINTS.get(role, 'built')}: {why}")
+    if found:
+        print(f"Data found ({', '.join(found)}): number-moved added, the analyst splits it first.")
     for n in r["notes"]:
         print(f"Note: {n}")
     if unknown:
