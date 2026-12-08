@@ -26,8 +26,18 @@ def check(text, tiny=False, picked=False):
     if not re.search(r"^my pick:\s*\S", text, re.M | re.I) and variants >= 2:
         missing.append("My pick: missing.")
     m = re.search(r"^people already affected:(.*)$", text, re.M | re.I)
-    if not m or "->" not in m.group(1) or len(m.group(1).split("->", 1)[1].strip()) < 10:
+    affected = m.group(1).replace("\u2192", "->") if m else ""
+    if not m or "->" not in affected or len(affected.split("->", 1)[1].strip()) < 10:
         missing.append("People already affected: needs '<who> -> <what the pick does for them, built into it>'.")
+    # The options offered must be the variants built: no option the person can't open.
+    count = variants if variants >= 1 else 1
+    pick = re.search(r"^my pick:\W*(\d+)", text, re.M | re.I)
+    if pick and int(pick.group(1)) > count:
+        missing.append(f"My pick: names variant {pick.group(1)}, but only {count} built.")
+    reply = re.search(r"^reply with (.*)$", text, re.M | re.I)
+    offered = [int(n) for n in re.findall(r"\b(\d)\b", reply.group(1))] if reply else []
+    if offered and max(offered) > count:
+        missing.append(f"Reply line offers option {max(offered)}, but only {count} built. Offer exactly the variants built.")
     m = re.search(r"^how we'll know:(.*)$", text, re.M | re.I)
     line = m.group(1).lower() if m else ""
     if not m:

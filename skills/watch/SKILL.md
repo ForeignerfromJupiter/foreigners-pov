@@ -63,7 +63,7 @@ Fixes:
 2. ...
 3. ...
 My pick: <n>, because <one line>.
-Reply with 1, 2 or 3, "none", or what to change.
+Reply with <the numbers built, e.g. 1 or 2>, "none", or what to change.
 ```
 
 Then write the full version to `.foreigners-pov/check-ins/<date>.md`: queries run, numbers, what was ruled out, each fix in full, and the measurement plan.

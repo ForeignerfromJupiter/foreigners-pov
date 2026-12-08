@@ -15,7 +15,7 @@ My pick: <n>, because <one line>.
 People already affected: <who> -> <what the pick does for them, built into it>
 How we'll know: <number> by <platform or group>, flag on against off; stop if <stop line>; decide on <date>
 Learned: <one line, only if a rule, a playbook entry, a tool choice or a result changed>
-Reply with 1, 2 or 3, "none", or what to change.
+Reply with <the numbers built, e.g. 1 or 2>, "none", or what to change.
 ```
 
 Before sending, the message passes `scripts/loop-message-check.py` (`build.md` step 10). One variant only when the change is tiny or the person already picked the route: "the data points at one fix" still gets a second route that tests a different cause or takes another way.
