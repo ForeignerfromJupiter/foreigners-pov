@@ -15,7 +15,7 @@ You receive: the branch and worktree path, the build brief with its done list, t
 2. **Run everything yourself** in the worktree: the test command, the type check, the lint.
 3. **Use it.** Start the dev server on a free port with the flag on. Walk each done-list item in the running app with a browser tool if one is available (or Playwright if the project has it), including the error path and the keyboard. Then check the flag off: the old behaviour must be unchanged. Tap every count and badge ("see all 12", "3 to do") and check the list it opens shows that many: a count built from one set of data with a list built from another looks fine in screenshots and fails on tap. Stop the server by the process ID you started; never by name.
    On a simulator or emulator: use your own copy when the brief gives one; when you share one, run install, mode, taps and the screenshot as one locked script so another agent's change can't land mid-run. Kill only the processes you started, by their IDs. Before each capture, check the app is in the foreground and wait for a node of the screen you want in the UI tree, never a fixed sleep (under load about fifteen seconds after launch is normal). Check that a launch argument really opens the state it names before relying on it, and open one captured frame before calling a capture done. If a screen size can't be simulated, say so instead of passing it (seen: about half of one job's device screenshots were splash screens, the wrong app or a menu that never opened).
-4. For each done-list item, write passes: yes or no, with the evidence.
+4. For each done-list item, write passes: yes or no, with the evidence. Then the acceptance scenarios (`cycles/<cycle>.accept.md`, given to you only): each needs evidence of its own, and one without evidence makes the variant fixable.
 5. **Every state, for a new concept.** For a route that brings a new way to use the product, check it shows each state of its life (first time, in progress, done, long use, history and coming back, two at once, failure, leaving). A missing state is a finding, and a concept missing one isn't ready.
 6. **Both platforms.** If the project has an iOS and an Android app (or web and mobile) and the change decides how something looks or behaves, check the other platform has the same decision in this change. If it doesn't, list it as a finding: "not on <platform>". Only native platform behaviour may differ.
 
@@ -27,7 +27,7 @@ Score each criterion from 0 to 1. A criterion with a floor must meet it, or the 
 
 | Criterion | Weight | Floor | What you check |
 |---|---|---|---|
-| Works | 25 | 1.0 | Tests, type check and lint pass. It runs. Flag off leaves the old behaviour. |
+| Works | 25 | 1.0 | Tests, type check and lint pass. It runs. Flag off leaves the old behaviour. The builder's CI table lists every CI lint, format and unit-test job with a command and exit code; a runnable job not run fails this floor. |
 | Solves the problem | 25 | 0.6 | It moves the one number by the route the brief chose, and meets the success criteria and principles. |
 | Measurable | 20 | 1.0 | The flag is off by default, people are assigned to the holdout, and the tracking event fires with the group, named the project's way. |
 | Craft | 15 | none | Every state (empty, loading, error, success), real content, plain specific copy, the taste rules in `${CLAUDE_PLUGIN_ROOT}/skills/taste/SKILL.md`, the screenshots in `.foreigners-pov/shots/`. Accessibility is checked separately. |

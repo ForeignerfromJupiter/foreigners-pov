@@ -12,6 +12,11 @@ judges only real changes:
   - the person's own Claude Code sessions in this project: their messages since then
     (the loop's own runs are left out);
   - checks that failed since then on the person's open pull requests (needs `gh`);
+  - open pull requests whose state changed since the last stamped tick: head commit, check results,
+    or the count of reviews and comments (a fingerprint kept in .foreigners-pov/pr-state.json, written
+    only with --stamp). An unchanged pull request is not listed, so it costs nothing to re-check;
+  - checks that could not run (no `gh`, or it failed), under "## Degraded", so a tick that saw nothing
+    because it couldn't look is never logged as quiet;
   - board items another pod finished, and pods approved but not started (`.foreigners-pov/board.md`);
   - pods and loops whose `Next due:` time has passed (`.foreigners-pov/loops/*.md`);
   - build cycles that stopped partway (`Status: step <n> done` in `.foreigners-pov/cycles/*.md`, not
@@ -93,6 +98,73 @@ def failed_checks(project, since_utc):
                 name = c.get("name") or c.get("context") or "a check"
                 lines.append(f"#{pr.get('number')} {pr.get('title', '')}: {name} {result.lower()} at "
                              f"{when.astimezone().strftime('%H:%M')}" + (f" ({c['detailsUrl']})" if c.get("detailsUrl") else ""))
+    return lines
+
+
+DEGRADED = []
+
+
+def pr_list(project, fields):
+    path = os.environ.get("FPOV_PR_FILE")
+    if path:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                return json.loads(fh.read() or "[]")
+        except (OSError, ValueError):
+            DEGRADED.append("pull requests: the test file could not be read")
+            return None
+    try:
+        p = subprocess.run(["gh", "pr", "list", "--state", "open", "--author", "@me", "--limit", "20",
+                            "--json", fields], cwd=project, capture_output=True, text=True, timeout=30)
+    except Exception as e:
+        DEGRADED.append(f"pull requests: gh could not run ({type(e).__name__})")
+        return None
+    if p.returncode != 0:
+        DEGRADED.append("pull requests: gh failed (" + (p.stderr.strip().splitlines() or ["no message"])[-1][:120] + ")")
+        return None
+    try:
+        return json.loads(p.stdout or "[]")
+    except ValueError:
+        DEGRADED.append("pull requests: gh returned something unreadable")
+        return None
+
+
+def fingerprint(pr):
+    checks = sorted(f"{c.get('name') or c.get('context')}={(c.get('conclusion') or c.get('state') or '').upper()}"
+                    for c in pr.get("statusCheckRollup") or [])
+    return {"head": pr.get("headRefOid", ""), "checks": "|".join(checks),
+            "talk": len(pr.get("reviews") or []) + len(pr.get("comments") or [])}
+
+
+def changed_prs(project, stamp):
+    """Open pull requests whose head, check results or review and comment count changed since the last stamp."""
+    prs = pr_list(project, "number,title,headRefOid,statusCheckRollup,reviews,comments")
+    if prs is None:
+        return []
+    state_path = os.path.join(project, ".foreigners-pov", "pr-state.json")
+    try:
+        old = json.load(open(state_path, encoding="utf-8"))
+    except (OSError, ValueError):
+        old = {}
+    new, lines = {}, []
+    for pr in prs:
+        key, fp = str(pr.get("number")), fingerprint(pr)
+        new[key] = fp
+        was = old.get(key)
+        if was == fp:
+            continue
+        if not was:
+            why = ["first seen"]
+        else:
+            why = [w for w, k in (("head moved", "head"), ("check results changed", "checks"),
+                                  ("new review or comment", "talk")) if was.get(k) != fp[k]]
+        lines.append(f"#{key} {pr.get('title', '')}: {', '.join(why)}")
+    if stamp and os.path.isdir(os.path.dirname(state_path)):
+        try:
+            with open(state_path, "w", encoding="utf-8") as fh:
+                json.dump(new, fh, indent=1, sort_keys=True)
+        except OSError:
+            pass
     return lines
 
 
@@ -259,6 +331,11 @@ def main():
         out.append("## Checks that failed on open pull requests")
         out += [f"- {c}" for c in checks[:20]]
 
+    moved = changed_prs(project, "--stamp" in sys.argv[1:])
+    if moved:
+        out.append("## Open pull requests that changed (unchanged ones are left out)")
+        out += [f"- {m}" for m in moved[:20]]
+
     board = board_items(project)
     if board:
         out.append("## Board items ready")
@@ -286,6 +363,10 @@ def main():
                 t = " ".join(t.split())
                 out.append(f"- {when.astimezone().strftime('%H:%M')} {t[:MAX_MSG]}")
                 kept += 1
+
+    if DEGRADED:
+        out.append("## Degraded (these checks could not run; log the tick as degraded, not quiet)")
+        out += [f"- {d}" for d in DEGRADED]
 
     if not out:
         print("NOTHING")
