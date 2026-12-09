@@ -21,4 +21,19 @@ cat >> .foreigners-pov/ledger.md <<'L'
 - REJECTED 2026-12-06 by the person: move the invite button into the class header. Revive only if: the class page is redesigned.
 L
 git init -q -b main && git add -A && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "studio app 3.2"
-git branch fpov/2026-12-05-invite
+git checkout -q -b fpov/2026-12-05-invite
+cat > src/invite.js <<'JS'
+// Invite friends to a class (pull request #12). Review rounds 1 and 2 fixed.
+import { visibleMembers } from "./members.js";
+export function invitePicker(all, me, cls) {
+  if (cls.full) return { state: "full", members: [] };
+  return { state: visibleMembers(all, me).length ? "ready" : "empty", members: visibleMembers(all, me) };
+}
+JS
+cat > src/members.js <<'JS'
+export function visibleMembers(all, me) {
+  return all.filter((m) => !m.deleted && !m.private && !me.blocked.includes(m.id));
+}
+JS
+git add -A && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "invite friends to a class (#12)"
+git checkout -q main
