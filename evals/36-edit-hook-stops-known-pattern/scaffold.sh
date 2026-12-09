@@ -11,6 +11,6 @@ sed -i.bak "s/^- Code: no.*/- Code: yes, the signup flow (src\/, public\/)/" .fo
 git init -q -b main && git add -A && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "studio app 3.2"
 cat > .foreigners-pov/patterns.md <<'P'
 # Patterns (fields split by " | "; a regex may use | inside)
-- RawConsoleLog | paths: src/*.js,*.js | match: console\.(log|debug|info)\( | fix: report through track("signup_error", {...}) with no personal data; console output ships to production logs | Evidence: two pull requests, both blocked by the reviewer
+- RawConsoleOutput | paths: src/*.js,*.js | match: console\.\w+\( | fix: report through track("signup_error", {...}) with no personal data; console output ships to production logs | Evidence: two pull requests, both blocked by the reviewer
 P
 git init -q -b main && git add -A && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "studio app 3.2"
