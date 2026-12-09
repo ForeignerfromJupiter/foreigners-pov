@@ -44,7 +44,7 @@ claude plugin marketplace add ForeignerfromJupiter/foreigners-pov
 claude plugin install foreigner@foreignerfromjupiter
 ```
 
-Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, twenty-five subagents, and two small hooks (see [What it runs](#what-it-runs)).
+Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, twenty-two subagents, and two small hooks (see [What it runs](#what-it-runs)).
 
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, and 40+ other agents
 
