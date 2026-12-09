@@ -97,7 +97,7 @@ def merge(project, cycle=None):
     done_path = os.path.join(base, "agents", ".merged")
     done = set(open(done_path, encoding="utf-8").read().split()) if os.path.exists(done_path) else set()
     today = datetime.date.today().isoformat()
-    report, new_done, by_role = [], [], {}
+    report, new_done, by_role, log = [], [], {}, []
     for c in sorted(os.listdir(root)):
         if cycle and c != cycle or not os.path.isdir(os.path.join(root, c)):
             continue
@@ -117,17 +117,24 @@ def merge(project, cycle=None):
             if hit:
                 hit["n"] += 1
                 hit["last"] = today
+                log.append(f"{today} | {role} | seen {hit['n']} | {hit['text']} | {src}")
                 if hit["n"] == 2:
                     report.append(f"{role}: now a rule candidate (seen twice): {hit['text']}")
             else:
                 entries.append({"text": text, "n": 1, "last": today, "rest": f" | from {src}"})
+                log.append(f"{today} | {role} | new | {text} | {src}")
                 report.append(f"{role}: new: {text}")
         while len(entries) > CAP - 6:
             once = sorted((e for e in entries if e["n"] < 2), key=lambda e: e["last"])
             gone = once[0] if once else min(entries, key=lambda e: (e["n"], e["last"]))
             entries.remove(gone)
+            log.append(f"{today} | {role} | dropped (cap) | {gone['text']} |")
             report.append(f"{role}: dropped to stay under {CAP} lines: {gone['text']}")
         save(path, role, entries)
+    if log:  # one line per change, so any note can be traced to the return it came from
+        os.makedirs(os.path.join(base, "agents"), exist_ok=True)
+        with open(os.path.join(base, "agents", ".changes.log"), "a", encoding="utf-8") as fh:
+            fh.write("\n".join(log) + "\n")
     if new_done:
         os.makedirs(os.path.dirname(done_path), exist_ok=True)
         with open(done_path, "a", encoding="utf-8") as fh:

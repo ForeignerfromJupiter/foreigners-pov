@@ -23,6 +23,9 @@ When a 16th rule arrives, merge it with a close one or retire the weakest (fewes
 
 ## What to keep, and what to let go
 
+**Only what's grounded.** A fact or preference is saved only when it points to something the person said or a result the loop saw; never a guess about the person. A one-off request ("shorter this time") stays one-off unless they said "always" or "from now on". Each lesson lives in one file, the one that governs that kind of work, never copied into two.
+
+
 Keep for good:
 - decisions with their options and reasons, and what happened when measured;
 - killed ideas with the reason and what would revive them, so they don't come back;

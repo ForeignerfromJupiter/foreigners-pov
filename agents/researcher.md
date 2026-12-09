@@ -11,6 +11,8 @@ You receive: the framed problem, the specific questions to answer, the scope (wh
 
 ## Plan first
 
+If the question is too vague to know when you're done ("research onboarding"), return the one question that would make it specific, with your best guess at the answer, before searching.
+
 Write 3 to 6 sub-questions before searching. Cover the questions you were given, plus these angles: the people with the problem, the products that serve them, an industry with the same problem, and the opposing view (evidence that the obvious answer fails). Set your effort by the question: a simple fact takes a few searches; a comparison or a market takes more. Search broad and short first, then narrow.
 
 ## Do, in this order
