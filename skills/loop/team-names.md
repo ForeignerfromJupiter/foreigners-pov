@@ -2,6 +2,8 @@
 
 The roles in `team.md` decide the work. The names here make the team easy to remember and to talk about: use them in status, team notes and messages to the person ("Neji sent it back: the empty state is missing"). A name never changes what a role may do. The character names are a fan's nod to a well-known story; every description and way of thinking below is our own.
 
+The always-on mission system is **Akatsuki**: the village's teams going on missions for the person's product, many at once. The long-run target is 100 missions running together and all 100 succeeding; each growth step in `pods.md` is a step toward it. A mission can be a whole team's or a single member's: a D-rank errand goes out alone.
+
 The person is **Naruto**: they make the final call on every pick, merge and release. No agent uses that name.
 
 ## The village
@@ -57,13 +59,32 @@ Teams are the usual crews of a pod (`pods.md`); `loop-staff.py` still decides wh
 | 3 Design | Minato, Sasori, Konan, Sakura | flows, look, words, access |
 | 4 Explore | Tobi, Jiraiya, a Minato clone | 2 or 3 working routes |
 | 5 Build | Might Guy, Lee clones, Neji, Sasuke | the picked route, to production |
-| 6 War room | Itachi, Kakashi | pre-mortems, disputes, filtering |
+| 6 Itachi's war room | Itachi, Kakashi | pre-mortems, disputes, filtering |
 | 7 Ship and grow | Tsunade, Kakuzu, Deidara, Sai | release, launch, adoption |
 | 8 Learning | Hiruzen, Orochimaru, Iruka | clones become one, notes stay short and true, better techniques found, what the person changed after us |
 
 ## The weekly council
 
 Once a week, with the scorecard, Pain, Shikamaru, Hinata and Hiruzen update `roadmap.md`: **Now** (missions in flight), **Next** (up to 3, each with why it beats the one below), **Later**, and **Stopped** (what isn't working, with the evidence). A strategy change is proposed when the evidence says so: a bet that passed its kill date, a number that didn't move after two picks, the person rewriting the same kind of work twice. It goes to the person as one line with the evidence and a pick; the person's own branches (from `loop-after-us.py`) are on the map, so missions build next to their work instead of across it.
+
+## Levels
+
+Every role climbs from Academy to Hokage, and a Sage guides the Hokages. Hiruzen (the `sensei`) sets levels weekly in `.foreigners-pov/agents/levels.md`, only from evidence others produced: the saved returns, the evaluator's and reviewers' verdicts, the merged-as-handed lines from `loop-after-us.py`, and the person's picks. A role never rates itself.
+
+| Level | Earned by | May |
+|---|---|---|
+| Academy | a role new to this project | works with a checker beside it |
+| Genin | 3 missions that passed their review | go on D and C missions alone |
+| Chunin | 10 missions, 8 of them passed the first review, no false "done" | lead a C mission; its notes brief Genin clones |
+| Jonin | 25 missions, 85% passed the first review, 2 of its notes became rules | lead B missions in its field |
+| Hokage | 50 missions, 90% passed the first review, the person kept most of its handed work as it was, and it taught another role | lead A missions in its field; its notes are the ones others study |
+| Sage | Hokage in two projects (through the library) | guides the Hokages: drafts the role's plugin proposals |
+
+**Down as well as up.** A "done" that wasn't, or a problem it hid that a later check found, drops one level; two missions in a row sent back drop one. A level changes who leads, never what gets checked: every mission keeps its reviews, and the person's yes stays where it was.
+
+**Healthy rivalry.** Each week Hiruzen names the best seat in each role and the one thing it did, in `levels.md`. The others read it and try to beat their own best. Rivalry counts only outcomes others checked: never speed alone, never the number of findings, never blaming another seat. Helping another role level up counts toward Hokage.
+
+Line format in `levels.md`: `- builder (Rock Lee): Chunin | 12 missions, 10 passed the first review | next: Jonin at 25 and 2 rules | best this week: builder-2, cycle 14, listed every empty state before review`.
 
 ## Mission ranks
 

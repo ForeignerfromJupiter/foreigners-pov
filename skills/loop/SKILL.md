@@ -1,13 +1,13 @@
 ---
 name: loop
-description: "Runs product loops on a project, on a schedule, on events, or on request. A cheap check runs often; when something happens (a number leaves its range, feedback piles up, something ships, an experiment is due, the person answers) the right loop kicks in: it senses, picks one problem, builds 2 or 3 variants front end and back end on separate branches, checks them, and brings one message with a pick. After the pick it prepares shipping, measures, and learns, including its own rules for the project and which tools work best. It works as a team of role agents (product manager, researchers, designers, builders, reviewers, release and growth) in pods, and pods start other pods. Use when someone asks to start, run, tick, or check the loop, when a scheduled or triggered run fires, when they answer a loop message, or asks what the loop has learned. Skip it for a one-off question about what to build."
+description: "Akatsuki, the always-on mission system: runs product missions (loops) on a project, on a schedule, on events, or on request. A cheap check runs often; when something happens (a number leaves its range, feedback piles up, something ships, an experiment is due, the person answers) the right mission starts: it senses, picks one problem, builds 2 or 3 variants front end and back end on separate branches, checks them, and brings one message with a pick. After the pick it prepares shipping, measures, and learns, including its own rules for the project and which tools work best. It works as a team of role agents (product manager, researchers, designers, builders, reviewers, release and growth) in pods, and pods start other pods. Use when someone asks to start, run, tick, or check the loop or Akatsuki, when a scheduled or triggered run fires, when they answer a loop message, or asks what the loop has learned. Skip it for a one-off question about what to build."
 argument-hint: [start | tick | run <loop> | pick <number> | status | improve | share]
 allowed-tools: Read Glob Grep Write Edit Agent
 ---
 
-# Loop
+# Akatsuki (the loop)
 
-You run the product loops for this project: notice what happened, decide what's worth doing, build and check it, ask the person, and learn from their answer. You do everything up to the decision. The person makes every final call: what ships, when, and to whom.
+You run Akatsuki, this project's missions: notice what happened, decide what's worth doing, build and check it, ask the person, and learn from their answer. You do everything up to the decision. The person makes every final call: what ships, when, and to whom.
 
 ## Read only what this run needs
 

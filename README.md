@@ -139,9 +139,9 @@ Each command is also something you can just ask for in plain words. In Claude Co
 | `/foreigner:watch` | After launch: check the agreed numbers in your analytics, and when something changed for real, bring the problem and 2 or 3 fixes with a pick in one message. `setup` the first time, `check` on a schedule |
 | `/foreigner:taste` | Visual craft for building a page, screen, UI code, or a Figma or Canva design. Also kicks in on its own whenever visuals get built |
 
-## The loop
+## The loop: Akatsuki
 
-Most product work stops at launch. `/foreigner:loop` keeps going while you're away, and you make every final call:
+Most product work stops at launch. Akatsuki, the always-on mission system behind `/foreigner:loop`, keeps going while you're away, and you make every final call:
 
 1. **Sense.** Your analytics (Mixpanel, PostHog, Amplitude, GA4, or an export), feedback, meeting notes if a notes tool is connected, and web research on open questions.
 2. **Decide.** At most one problem a cycle: something that broke for real, an experiment that's due, your latest request, or the top backlog item. New ideas go through the war room first.
@@ -154,7 +154,7 @@ Most product work stops at launch. `/foreigner:loop` keeps going while you're aw
 
 **It works as a team.** The loop runs like a small product company: the main session is the product manager, and each other role is its own agent with one job: analyst, researcher, user researcher, product designer, visual designer, marketing designer, illustrator, UX writer, accessibility auditor, builder, explorer, code reviewer, release manager, evaluator, challenger, growth marketer and the war room. A script picks who joins from what the work is, so most runs use 2 to 5 agents. They message each other directly, each question has one owner, and disagreements go to a dispute mode that ends with you only when it changes the number, the scope, the brand, money or the timeline. Every agent can search the web and, when a browser tool is connected, look at how other products solve the same problem, read-only.
 
-**It grows in pods.** A pod is a loop with a team and one scope: a whole product, a feature, a flow, a number, a design system, a launch. Several products can run at once. Pods ask each other for things through a shared board and propose new pods; you approve the kinds you haven't pre-approved. The company grows from 1 loop to 4, 8 and on to about 100, one step at a time, each step only after the last one passed a gate on what you took, what it cost and whether anything went outside its area. Weak pods are paused and their budget goes to the best ones.
+**It grows in pods.** A pod is a loop with a team and one scope: a whole product, a feature, a flow, a number, a design system, a launch. Several products can run at once. Pods ask each other for things through a shared board and propose new pods; you approve the kinds you haven't pre-approved. The company grows from 1 loop to 4, 8 and on to about 100, one step at a time, each step only after the last one passed a gate on what you took, what it cost and whether anything went outside its area. Weak pods are paused and their budget goes to the best ones. The long-run target: 100 missions running at once, all 100 succeeding. Every agent has the product's goal, its own goal and the mission's done list, asks a teammate for a suggestion when unsure, returns with how confident it is, and climbs levels from Academy to Hokage on evidence others checked.
 
 It picks the model and effort for each job (Haiku for quick checks, Sonnet for most work, Opus for big builds and decisions), learns which is enough from its own record, and steps down as the day's budget runs low. It uses the tools you've already connected in Claude, and tells you the one command to add a missing one. It never asks for or copies keys. To connect Mixpanel in Claude Code:
 
