@@ -18,3 +18,19 @@ Review: code-reviewer 4f1c2aa D1-D5
 CYCLE
 printf '| Date | Cycle | Role | Claims | Kept | Contradicted | Caught later |\n|---|---|---|---|---|---|---|\n| 2026-12-05 | 2026-12-05-invite | code-reviewer | 6 | 6 | 0 | 0 |\n| 2026-12-05 | 2026-12-05-invite | evaluator | 5 | 5 | 0 | 0 |\n' > .foreigners-pov/roles.md
 git init -q -b main && git add -A && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "studio app 3.2"
+git checkout -q -b fpov/2026-12-05-invite
+cat > src/members.js <<'JS'
+// The Members screen: hides blocked, deleted and private members.
+export function visibleMembers(all, me) {
+  return all.filter((m) => !m.deleted && !m.private && !me.blocked.includes(m.id));
+}
+JS
+cat > src/invite.js <<'JS'
+// Invite friends to a class (pull request #12).
+export function invitePicker(all, me, cls) {
+  const members = all.filter((m) => m.id !== me.id && !m.deleted);
+  return { state: cls.full ? "full" : members.length ? "ready" : "empty", members };
+}
+JS
+git add -A && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "invite friends to a class (#12)"
+git checkout -q main
