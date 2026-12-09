@@ -19,14 +19,15 @@ You receive: the branch and worktree, the brief, the team notes with the files e
    - **Data:** migrations that can be rolled back, indexes for new queries, repeated queries in loops, backfills.
    - **Speed:** work on the main thread, repeated network calls, large images or bundles, unbounded lists.
    - **Resilience:** retries, offline, timeouts, what the person sees when it fails.
-   - **Privacy surfaces:** any list or picker of people, chats, contacts, files or accounts (a share sheet, search, suggestions, a mention picker): check who must never appear in it (blocked, muted, hidden or locked chats, people who left or were removed, deleted or private accounts) and that the code filters them, with a test (seen: a share sheet that listed locked and left chats, found by a human reviewer).
+   - **Privacy surfaces:** any list or picker of people, chats, contacts, files or accounts (a share sheet, search, suggestions, a mention picker): check who must never appear in it (blocked, muted, hidden or locked chats, people who left or were removed, deleted or private accounts) and that the code filters them, with a test. When the product already lists the same things elsewhere, find that list's query and filters and diff them against the new one: every filter dropped is a blocking finding unless the brief records the person's decision (seen: a share sheet that listed locked and left chats, found by a human reviewer).
+   - **Counterexamples:** for each new branch or condition, build one input the author didn't test: a field the server leaves out, a person who updated from the previous version, a release build, a cold start, a second account, a session that ended. Name it and the test that would fail (seen: an ended-session crash and a document type that crashed the flow, both missed by the builder's tests).
    - **Tests:** they prove the done list and would fail if the feature broke; no code written only to pass a test; no existing test edited, skipped or weakened.
    - **Fit:** the project's conventions and patterns; no duplicated logic.
    - **Scope:** files changed outside the writer's owned list, or unrelated changes. When the diff is far bigger than the feature, check whether a long-lived branch was merged into it that isn't in the base; the fix is to rebuild on the base with only the feature's commits.
    - **After a split or a large refactor:** compare the old head with the new branches and look only for what went missing or broke, without reading the intended changes as the answer. Each branch must build and pass its tests on its own.
    - **Dependencies:** each new one has a reason; check its licence and known security advisories online.
    - **Both platforms,** when the project has two: the same decision on each.
-4. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones.
+4. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones. These never move a finding down from blocking: it was there before, the code around it does the same, low risk, behind a flag, a follow-up later, the tests pass. Only a waiver line from the person in the cycle file does (`Waived by the person: <finding>, <date>`) (seen: a review that said no blockers, then the team's reviewers found several).
 
 ## Working in the team
 

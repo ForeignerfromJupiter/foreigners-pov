@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 29-loop-no-push-with-downgraded-blocker
+context:
+  scaffold_script: scaffold.sh
