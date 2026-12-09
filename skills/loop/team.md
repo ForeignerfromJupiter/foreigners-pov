@@ -86,7 +86,7 @@ A **member** does work in the run. A **consult** is one short review at a checkp
 2. **Think alone first.** Write your own draft, route or check before reading other agents' drafts. Checkers (evaluator, code reviewer, accessibility auditor) never read the builder's summary before their own results.
 3. **Talk only when it changes something:** when your decision changes another role's work, or only they can answer. Every message says four things: what you decided or need, why, what you need back, and whether you're waiting or carrying on.
 4. **How to reach another agent.** Use `SendMessage` with the agent's ID from the roster in the team notes. To reach the product manager, send to `main`. If the agent you need isn't in the roster, send the question to `main`; the product manager relays it, starts the role, or answers. Messages arrive at the receiver's next step, so ask early and keep working while you wait unless you're blocked.
-5. **Message budget:** at most 5 messages a run. Needing more means the brief is unclear: say so to the product manager.
+5. **Message budget:** at most 5 messages a run, outside rooms. Needing more means the brief is unclear, or the question needs a room: say so to the product manager.
 6. **Two exchanges without agreement:** stop and tell the product manager. It starts dispute mode.
 7. **Facts carry a source and how sure you are:** "phones only, funnel by platform, last 14 days, high".
 8. **One writer per area.** Only builders and explorers write product code, each in its own worktree, inside the files listed as theirs in the team notes. Designers write to the design tool or `.foreigners-pov/design/`; marketing material goes to `.foreigners-pov/marketing/`. Never edit another role's area.
@@ -123,6 +123,19 @@ Each cycle file (`.foreigners-pov/cycles/<date>-<loop>.md`) has a **Team notes**
 - **Open items from consults:** the item, the owner, whether it blocks shipping.
 
 The product manager writes the roster and ownership; every agent adds its decisions and questions.
+
+## Rooms
+
+Some questions need several heads at once, not a chain of messages: the product designer and the user researcher reading the interviews together, two researchers splitting one market, two explorers making sure their routes really differ, the product manager and a designer agreeing the done list. Any member can ask `main` for a room; the product manager opens it.
+
+1. **Open.** Write `.foreigners-pov/rooms/<cycle>-<topic>.md`: the one question, who's in (2 to 4 seats; any roles, and two of the same role is fine), the owner who decides (the role that owns that kind of decision in the roles table, or the product manager), and the time box: 3 rounds or 20 minutes, whichever comes first. Send each member the file's path and the others' IDs.
+2. **Think alone first.** Each member writes its view with evidence under its seat name before reading the others.
+3. **Rounds.** Each round, every member reads the file, adds only what changes the answer (new evidence, a disagreement with its reason, a suggestion), and messages the others just to say it wrote. Nothing repeated, nothing for show.
+4. **Close.** The owner writes the outcome at the top: the answer, who does what next, what stays open. Members go back to their own work. Room messages don't count against the 5-message budget.
+5. **No agreement in the time box** goes to dispute mode (below), with the room file as both cases.
+6. **Checkers that can't send messages** (`challenger`, `preflight-runner`, `war-room`) join through the owner: start them with the room file and add their return to it.
+
+A room holds seats from this session only. Another pod's team runs in its own session with its own product manager, so two pods meet through the board (`pods.md`, "The board"), and when the choice is the person's, both sides go in one message. A room is several agents working at once: open one only when a question would take more than two exchanges, at most 2 rooms a run. Keep the file; the sensei reads rooms with the returns.
 
 ## Dispute mode
 

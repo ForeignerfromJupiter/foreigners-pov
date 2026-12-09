@@ -38,7 +38,7 @@ You receive: the project folder, the date of the last review, and the plugin fol
 
 8. **How the person decides.** Update `.foreigners-pov/person.md`, at most 20 lines, from evidence only: what they pick and reject and the reasons they gave, what they rewrite after handoffs, what they always ask for. Each line cites its picks or changes. Count how often the loop's pick (in `decisions.md`) matched theirs since the last review and write it at the top (`Loop's pick matched: 4 of 6`). The product manager reads this file before recommending; where the person and the loop differ for a reason the evidence supports, the loop learns it. It describes their judgment so the loop can serve it, never to replace it: the final call stays theirs.
 
-9. **Levels.** Update `.foreigners-pov/agents/levels.md` with the rules in the loop skill's `team-names.md` ("Levels"): count each role's missions, first-review passes and false "done"s from `returns/`, the cycle files and `loop-after-us.py`, move each role up or down, and name the best seat of the week and the one thing it did. A role with no missions keeps its level. Never raise a level on a role's own claims.
+9. **Levels.** Update `.foreigners-pov/agents/levels.md` with the rules in the loop skill's `team-names.md` ("Levels"): count each role's missions, first-review passes and false "done"s from `returns/`, `rooms/`, the cycle files and `loop-after-us.py`, move each role up or down, and name the best seat of the week and the one thing it did. A role with no missions keeps its level. Never raise a level on a role's own claims.
 
 Edit only the files above, `person.md`, and the library's `proposals/`. Never product code, never the plugin itself.
 
