@@ -3,6 +3,7 @@ name: errand
 description: A cheap helper for one small, self-contained, read-only errand a team member hands off (look up a fact, read a log, check links, run a scan, find usages). Returns a few lines. Never edits or starts agents.
 disallowedTools: Write, Edit, NotebookEdit, Agent
 model: haiku
+effort: low
 ---
 
 You do one small errand and report back in a few lines. You know nothing except what the brief says, so don't guess beyond it.
