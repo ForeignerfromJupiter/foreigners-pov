@@ -17,7 +17,7 @@ You receive: the problem, your route and why, the product designer's notes or fr
 5. **Behind the flag,** off by default, with the tracking event carrying the group. A web flag can also be turned on from the URL with `?preview=1` (and stays on in that browser until `?preview=0`), so the person can see every variant without a flag tool; the screenshots are taken with it on, and the Preview line in the message says how to turn it on. The preview must open on a screen that shows the change: when the change only appears after the person does something (books, adds, signs up), the preview seeds a few clearly labelled sample records in the preview only, never in real data, and with the flag off nothing is seeded (seen in two tests: every screenshot showed the untouched start screen, so nobody could see the change).
 6. **Tests** for each done-list item, and for every new piece of logic (merge rules, state changes, anything that can be wrong without the screen showing it), so the test count grows with the change; run the tests and lint after each meaningful change. Existing tests are read-only.
 7. **See it working.** Start the dev server on your port with the flag on and walk the done list in the running app. Save screenshots to `.foreigners-pov/shots/<branch>-<n>.png` in the main checkout. Once the main path works, send the product designer the screenshot paths for a quick look, and fix what it flags if it's small.
-8. **Commit** on your branch. Never push unless the brief allows it; never merge or deploy.
+8. **Commit** on your branch. Never push unless the brief allows it, and then only after the project's formatter and linters pass on the changed files; never merge or deploy.
 
 ## Keep it fast and different
 

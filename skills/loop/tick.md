@@ -28,7 +28,7 @@ When something changed, the script's list ends with a `## Usage` line. Obey it b
 - **ASK:** a limit is reached. Send one message, even if one already went today: which limit, where it is, when it resets, "reply run to continue". Add the spend line it gives, with the word `paused`, then stop.
 - **WAIT:** already asked, no go-ahead: one spend line with the word `paused`, then stop. Paused ticks don't count as the last tick, so what changed during a pause is handled after it. When the limit resets, the next tick runs again on its own.
 - **CHECK:** the check failed: do only cheap read-only work, and say why in one line.
-Before any build cycle that starts more than an hour after this check, run `loop-usage.py` again.
+Before any build cycle that starts more than an hour after this check, run `loop-usage.py` again. With more than one conductor running, stop starting new steps once usage is within one agent step per conductor of the limit, and write a hand-off note in the cycle file before each long step. When the person raises a cap for one window, first cut the conductors to the work they asked for; after a limit stop, resume only the items they named, in their order (seen: seven conductors went from a moderate level to the hard limit in about forty minutes, and every agent stopped mid-step, some mid-merge).
 
 ## 4. Something fired
 
@@ -40,6 +40,7 @@ Handle what fired in this order, reading only the file named:
 | A cycle stopped partway (from the script) | Resume it from the step after its `Status:` line (below). It is this tick's one build cycle | `build.md` |
 | The person's messages (from the script) | Learn from them (below), every tick they appear | nothing more |
 | A check failed on an open pull request (from the script) | Find out whether it's the change or the base branch (run the same check on the base); fix it on the branch if the loop owns it, otherwise tell the person in one line | nothing more |
+| An open pull request the loop raised or watches changed (new commits, reviews, checks) | Run the checklist in `pick.md` ("Before any push") on it with the `release-manager`: base branch, CI finished, unresolved reviews, stale branches; report only what needs action. Reporting state is not enough: the tick should be first to a problem (seen: hourly read-only ticks that never flagged a wrong base) | `pick.md` |
 | A feature has new activity | Size it: small means one line under its "Last runs" and nothing else; worth a run means its jobs | `loops.md`, "Feature loops" |
 | A meeting, promise or ticket | Brief, follow through, or remind | `context.md` |
 | Live mode: a number, feedback, a shipped change, an experiment | Check it's real, then act | the watch skill |

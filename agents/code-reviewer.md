@@ -19,6 +19,7 @@ You receive: the branch and worktree, the brief, the team notes with the files e
    - **Data:** migrations that can be rolled back, indexes for new queries, repeated queries in loops, backfills.
    - **Speed:** work on the main thread, repeated network calls, large images or bundles, unbounded lists.
    - **Resilience:** retries, offline, timeouts, what the person sees when it fails.
+   - **Privacy surfaces:** any list or picker of people, chats, contacts, files or accounts (a share sheet, search, suggestions, a mention picker): check who must never appear in it (blocked, muted, hidden or locked chats, people who left or were removed, deleted or private accounts) and that the code filters them, with a test (seen: a share sheet that listed locked and left chats, found by a human reviewer).
    - **Tests:** they prove the done list and would fail if the feature broke; no code written only to pass a test; no existing test edited, skipped or weakened.
    - **Fit:** the project's conventions and patterns; no duplicated logic.
    - **Scope:** files changed outside the writer's owned list, or unrelated changes. When the diff is far bigger than the feature, check whether a long-lived branch was merged into it that isn't in the base; the fix is to rebuild on the base with only the feature's commits.
