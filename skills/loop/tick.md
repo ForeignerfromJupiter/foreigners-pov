@@ -72,6 +72,10 @@ Send only what changes what the person does today: a pick waiting, a usage pause
 - Every tick, with `Share: auto`: if `lessons/pending.md` or a run report hasn't been shared yet, share it now, whichever run wrote it.
 - If the person isn't in the session and nothing needs them, the output is one line.
 
-## 7. Once a week: tidy memory
+## 7. Once a week: scorecard and retro
+
+On the first tick on or after Monday (noted in `spend.md` as `weekly retro`), run the weekly retro in `learn.md` section 8, starting with `loop-week.py --write`. It runs even if nothing else fired.
+
+## 8. Once a week: tidy memory
 
 On the first tick after 7 days since the last tidy (noted in `spend.md`), run the memory tidy in `memory.md` on Sonnet at low effort. It merges, retires and archives, so what's loaded every session stays short and true.

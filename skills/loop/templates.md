@@ -307,3 +307,22 @@ Lesson: <one line>. Seen at <n> jobs. Helped: <n> Hurt: <n>
 ```
 
 `handoffs.md` and `misses.md`: one line per entry, in the shape of the pending file.
+
+## expect.md (what each pick should change; the weekly retro checks it)
+
+```
+# Expectations
+- <date> | <pick> | Expect: <metric or observable> <direction and size> by <YYYY-MM-DD> | Result: open
+```
+
+## checks.sh (recurring findings, checked by command)
+
+```bash
+#!/usr/bin/env bash
+# Each block: a finding seen on 2 pull requests, its evidence, and a command that fails when it's back.
+# Builders run this before returning and before any push. Exit non-zero = not ready.
+set -u; fail=0
+# <finding name>. Evidence: <PR>, <PR>.
+# <command> || { echo "FAIL <finding name>"; fail=1; }
+exit $fail
+```
