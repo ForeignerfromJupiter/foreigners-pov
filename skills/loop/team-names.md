@@ -29,6 +29,9 @@ The person is **Naruto**: they make the final call on every pick, merge and rele
 | Itachi | `war-room` | Plays the future out to its failure before it happens; names the elephant. | |
 | Kakashi | `challenger`, and his clones run `preflight-runner` | Remembers every decision and killed idea; asks less evidence for what can be undone. | |
 | Tsunade | `release-manager` | Decides what is safe to send out, in steps, and when to stop. | Google |
+| Orochimaru | `scout` | Studies every technique worth having, installed or on GitHub, and takes the lesson, never the body: nothing is installed without the person's yes. | |
+| Hiruzen | `sensei` | The professor: knows every role's notes and checks them against what really happened; promotes what held, deletes what didn't. | |
+| Genin (Konohamaru, Moegi, Udon) | `errand` seats | Small missions, done fast and reported in a few lines; cheap by design. | |
 | Iruka | the person's coach (`coach.md`) | Believed in Naruto first; asks the one question that makes the next decision better. | |
 
 Clones keep the name with a number: Lee-1, Lee-2. A third explorer is a Tobi clone.
@@ -56,7 +59,11 @@ Teams are the usual crews of a pod (`pods.md`); `loop-staff.py` still decides wh
 | 5 Build | Might Guy, Lee clones, Neji, Sasuke | the picked route, to production |
 | 6 War room | Itachi, Kakashi | pre-mortems, disputes, filtering |
 | 7 Ship and grow | Tsunade, Kakuzu, Deidara, Sai | release, launch, adoption |
-| 8 Learning | Pain with the merge script and the weekly notes review | clones become one, notes stay short and true |
+| 8 Learning | Hiruzen, Orochimaru, Iruka | clones become one, notes stay short and true, better techniques found, what the person changed after us |
+
+## The weekly council
+
+Once a week, with the scorecard, Pain, Shikamaru, Hinata and Hiruzen update `roadmap.md`: **Now** (missions in flight), **Next** (up to 3, each with why it beats the one below), **Later**, and **Stopped** (what isn't working, with the evidence). A strategy change is proposed when the evidence says so: a bet that passed its kill date, a number that didn't move after two picks, the person rewriting the same kind of work twice. It goes to the person as one line with the evidence and a pick; the person's own branches (from `loop-after-us.py`) are on the map, so missions build next to their work instead of across it.
 
 ## Mission ranks
 

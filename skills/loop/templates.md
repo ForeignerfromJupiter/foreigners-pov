@@ -138,8 +138,25 @@ Scorecard: changes taken <n> | measured wins <n> | cost per change taken <$> | a
 ## Needs
 - need: <what> | for: <pod> | owner: <pod or role> | blocks: yes/no | wanted by: <date> | status: open | done <date> | resumed <date>
 
+## Missions
+(written by `scripts/loop-board.py`; claim through it, never by hand)
+- M1: <what> | rank: C | team: 5 | status: open | claimed: <seat> <date> | done: <date> <what came of it>
+
 ## Proposed pods
 - pod: <name> | type: <type> | scope: <scope> | from: <pod or factory> | why: <evidence> | budget: <$> | status: proposed | approved <date> | started <date> | declined <date>: <why>
+```
+
+`roadmap.md` (the weekly council, `team-names.md`):
+```
+# Roadmap, updated <date>
+## Now
+- <mission> | team <n> | rank <r> | why now
+## Next
+1. <what> | why it beats the one below | evidence
+## Later
+- <what>
+## Stopped
+- <what> | <date> | evidence it wasn't working
 ```
 
 The first lines of each cycle file (`cycles/<date>-<loop>.md`):

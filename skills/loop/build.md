@@ -1,6 +1,6 @@
 # One build cycle
 
-From choosing the problem to the message. Read `loop.md`, `rules.md`, `playbook.md`, `toolbox.md`, `state.md`, the loop's file and baton, and the last cycle file first. Then the parts of the person's library that fit this problem (`learn.md`, section 7): similar decision cases, the role profiles for this team, craft for this stack, and agent profiles for the tools at hand.
+From choosing the problem to the message. Read `loop.md`, `rules.md`, `playbook.md`, `toolbox.md`, `state.md`, `person.md` (how the person decides, if the sensei has written it), the loop's file and baton, and the last cycle file first. Then the parts of the person's library that fit this problem (`learn.md`, section 7): similar decision cases, the role profiles for this team, craft for this stack, and agent profiles for the tools at hand.
 
 **Keep the cycle resumable.** The cycle file (`.foreigners-pov/cycles/<date>-<loop>.md`) starts with a `Status:` line. Create the file at step 2, and after each step rewrite the line as `Status: step <n> done | <time>`. After the message goes out it says `Status: sent, waiting for pick`; when the cycle ends, `Status: closed`. If the computer sleeps or shuts down mid-cycle, the next tick sees the line and resumes from the next step (`tick.md`, "Coming back after sleep or a shutdown").
 

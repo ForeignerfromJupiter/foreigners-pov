@@ -75,7 +75,7 @@ Send only what changes what the person does today: a pick waiting, a usage pause
 
 ## 7. Once a week: scorecard and retro
 
-On the first tick on or after Monday (noted in `spend.md` as `weekly retro`), run the weekly retro in `learn.md` section 8, starting with `loop-week.py --write`. It runs even if nothing else fired. With `Coach: on` in `loop.md`, the same message carries the weekly coach note (`coach.md`), at most 8 lines after the scorecard.
+On the first tick on or after Monday (noted in `spend.md` as `weekly retro`), run the weekly retro in `learn.md` section 8, starting with `loop-week.py --write`. It runs even if nothing else fired. The same run holds the notes review (the `sensei` agent) and the weekly council (`team-names.md`), and asks the `scout` about any need on the board still open after a week. With `Coach: on` in `loop.md`, the same message carries the weekly coach note (`coach.md`), at most 8 lines after the scorecard.
 
 ## 8. Once a week: tidy memory
 
