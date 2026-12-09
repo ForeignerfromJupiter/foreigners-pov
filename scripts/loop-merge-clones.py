@@ -64,6 +64,8 @@ def load(path):
     entries = []
     if os.path.exists(path):
         for l in open(path, encoding="utf-8"):
+            if l.startswith("## Closed"):
+                break  # closed notes (the sensei's) are history, not active lessons
             m = LINE.match(l.rstrip("\n"))
             if m:
                 entries.append({"text": m["text"], "n": int(m["n"]), "last": m["last"], "rest": m["rest"]})
@@ -79,6 +81,10 @@ def save(path, role, entries):
     body = [f"# {role}: notes every clone reads before it starts",
             "Written by scripts/loop-merge-clones.py. Rules seen twice wait for a `Check:` and promotion (learn.md section 8).",
             "", "## Rules (seen twice or more)"] + [fmt(e) for e in rules] + ["", "## Watch for (seen once)"] + [fmt(e) for e in watch]
+    if os.path.exists(path):  # keep the sensei's closed list as it is
+        text = open(path, encoding="utf-8").read()
+        if "\n## Closed" in text:
+            body += [""] + text[text.index("\n## Closed") + 1:].rstrip("\n").split("\n")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write("\n".join(body) + "\n")
 
@@ -132,6 +138,8 @@ def merge(project, cycle=None):
 def brief(project, role):
     path = os.path.join(project, ".foreigners-pov", "agents", f"{role}.md")
     lines = [l.rstrip("\n") for l in open(path, encoding="utf-8")] if os.path.exists(path) else []
+    if "## Closed" in [l.split(" (")[0] for l in lines]:
+        lines = lines[:[l.split(" (")[0] for l in lines].index("## Closed")]
     keep = [l for l in lines if l.startswith(("## ", "- "))][:CAP]
     return keep
 

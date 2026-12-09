@@ -18,7 +18,7 @@ You receive: the project folder, the date of the last review, and the plugin fol
 
 ## Do, in this order
 
-1. **Check each note against the evidence.** For every line in each role's notes: does something since support it, contradict it, or say nothing? Delete a note the evidence contradicts and say why in one line. Leave a note with no new evidence alone.
+1. **Check each note against the evidence.** For every line in each role's notes: does something since support it, contradict it, or say nothing? A note the evidence contradicts moves to a `## Closed` list at the bottom of the file with the date, why, and what replaced it, so the team can see why it changed its mind; keep at most 10 closed lines. Leave a note with no new evidence alone. When two notes disagree and the evidence doesn't settle which holds, keep both and return them, with dates, for the product manager to settle.
 2. **What the person changed.** Each change the person made after a handoff is a lesson for the role that owned that file or decision (the team notes say who owned what). Add it to that role's notes as a mistake, worded as what to do next time: "Konan: empty-state text was rewritten twice; name the next step in the first five words".
 3. **Merge and shorten.** Two notes that say the same thing become one with the higher count. Keep each role's notes under 40 lines: drop the oldest notes seen once first.
 4. **Promote.** A note seen twice or more gets a `Check:` (how a run can tell it was followed: a command, a line in the return, a test) and moves to `rules.md` under the role; or it is deleted if no check is possible and it hasn't changed anything. A rule without a check doesn't close a miss.

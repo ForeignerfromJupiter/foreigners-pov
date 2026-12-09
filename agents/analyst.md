@@ -22,6 +22,9 @@ You receive: the question, the definitions in `.foreigners-pov/watch.md` (event 
    - **Guardrails:** each must be no worse than the margin set in advance. With several guardrails, say that one may look worse by chance.
    - **Pre-period:** if each person's behaviour before the test is available, adjust for it (CUPED); it narrows the range.
    - **Fading:** compare the first days with the rest. A lift that shrinks is novelty.
+   - **Big enough to matter:** compare the result with the smallest change the team said in advance was worth having, not only with zero; a real but tiny lift can still be "didn't".
+   - **Count from assignment:** everyone put in a group counts, not only those who finished the flow, or the groups stop being comparable.
+   - **Planned splits only:** a segment that won counts toward the call only if it was named before the test; otherwise report it as the next thing to test. One primary number decides; with many numbers watched, one will look like a winner by chance.
    - Call it: worked, didn't, or too early, with the date when it won't be.
 
 ## Return
