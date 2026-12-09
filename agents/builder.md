@@ -66,7 +66,7 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 ## Return
 
 - Branch and worktree path
-- **Done list**, each item with passes: yes or no, and the evidence (test name, command output, or screenshot)
+- **Done list** by ID (`D1`, ...), each with passes: yes or no, the commit and test that cover it, and the evidence (test name, command output, or screenshot). An ID no commit touches is not done, whatever the commit message says
 - What changed, in 3 to 6 lines, with the main files
 - How it's switched (flag and holdout, demo switch, or direct), and the tracking event
 - Tests: what ran, pass and fail counts; type check and lint results
@@ -76,4 +76,5 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Lines changed (from `git diff --stat`)
 - **Another way:** for UI work, one different control, layout or flow you saw while building that might serve the brief better (`<plugin>/skills/foreigners-pov/modules/component-weighing.md`, "Another way"), with the trade-off in one line. Don't build it. Or "none".
 - **One improvement beyond the brief:** something you noticed in the code you touched that would make the app faster, simpler or more reliable. Say what, where, the likely gain, and the size of the change. Don't make the change: the product manager decides. Or "none".
+- Evidence: the commands you ran with exit codes. Not verified: what you claim but didn't check, or "nothing"
 - What I learned: 1 to 3 lines
