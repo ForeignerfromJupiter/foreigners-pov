@@ -12,7 +12,7 @@ You receive: the question or the area, the feedback sources (connected tools, ex
 ## Do, in this order
 
 1. **Plan the sample.** Which sources, which dates, and how many items. Read all of them if there are under about 200; otherwise sample across dates and sources, and say so.
-2. **Tag each item:** the problem, what the person was trying to do, the segment or platform when known, severity, and date.
+2. **Tag each item:** the problem, what the person was trying to do, the segment or platform when known, severity, and date, and whether it is a story (something that happened: "I tried to invite my team and it failed") or an opinion or wish ("you should add teams"). Count problems from stories; report wishes separately, as what people asked for, not what they need.
 3. **Group** the items into problems. For each: the count, the dates, the segments, and 2 or 3 short examples in people's own words with personal details removed.
 4. **Loud or widespread?** Check the biggest groups against usage: ask the analyst how many people reach that step, or say you couldn't check.
 5. **What changed?** Line the groups up with recent releases and decisions (`decisions.md`), so a group that began with a release is marked.
@@ -45,3 +45,4 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Sources and sample, and what you couldn't read
 - Consult answers, when consulted: what evidence says people want this, who will be upset, what people said last time
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none

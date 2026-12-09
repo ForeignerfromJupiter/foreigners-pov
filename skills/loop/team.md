@@ -2,7 +2,7 @@
 
 The loop runs like a small product company. The conductor (this session) is the **product manager**: it frames the problem, staffs the work, decides product questions inside what the person agreed, and is the only one who messages the person. Every other role is an agent with one job, started only when the work needs it. An agent that isn't started costs nothing.
 
-Read this before staffing any work (`build.md` step 2, `pods.md`). Agents get the parts they need in their brief.
+Read this before staffing any work (`build.md` step 2, `pods.md`). Agents get the parts they need in their brief. Names, teams and mission ranks for messages and status are in `team-names.md`; the role names here stay what decides the work.
 
 ## The roles
 
@@ -45,12 +45,21 @@ You may remove a role (write why in the team notes) or add one the script missed
 
 Agents can message each other by ID, and anyone can reach the product manager by sending to `main`. Agents can't find each other by name, so the product manager hands out the IDs:
 
-1. **Start the members of the current stage in the background,** in one message, each with its full brief: the plugin folder, the cycle file, the role's part of the work, and the models from the staffing script.
+1. **Start the members of the current stage in the background,** in one message, each with its full brief: the plugin folder, the cycle file, the role's part of the work, and the models from the staffing script. Every brief says four things plainly, because a vague brief makes agents repeat each other's work: the objective, the shape of the return, the tools and sources to use, and the boundaries (the files it owns, what it must not touch). Add the role's own notes: paste what `python3 <plugin>/scripts/loop-merge-clones.py <project> brief <role>` prints, so every clone starts from what earlier clones of its role learned. Each member gets a seat name: the role plus a number or letter (`builder-1`, `explorer-a`).
 2. **Write the roster** (role, agent ID) into the team notes as the IDs come back.
 3. **Send every member the roster** with `SendMessage`, in one short message each: "Team: product-designer <id>, explorer-a <id>, ... Product manager: main."
 4. **Relay** what's sent to `main`: answer it, pass it to the right agent, or start the role that's missing and send everyone the new roster.
 5. **Wait for every member to finish** before the next stage, and never end your turn while an agent is still working: in a scheduled or headless run nothing wakes you again, so the checks never happen and the person gets a status note instead of a result (seen in a test). Members end by messaging `main`, which wakes you; between messages, check who is still running with `ListAgents`, and carry on only when every member has returned. A finished agent can be woken with `SendMessage` to its ID when a later question is for it ("the visual designer's built check"), which is cheaper than starting a new one.
-6. **Consults** are short: start them in the foreground with their standing questions and the material to check. They don't need the roster.
+6. **Save every return.** When a member or consult finishes, write its final message to `.foreigners-pov/returns/<cycle>/<seat>.md` as it came. Ask members to keep the return short (the result, the evidence, the paths of anything longer, which they save to files) so details live in files and nothing is lost in a retelling. At the end of the cycle run `python3 <plugin>/scripts/loop-merge-clones.py <project> merge <cycle>`: it folds each clone's lessons and mistakes into its role's notes, and says which have now been seen twice.
+7. **Consults** are short: start them in the foreground with their standing questions and the material to check. They don't need the roster.
+
+## Shadow clones
+
+When one role is needed in two places at once, start it twice as two seats (`builder-1` on the invite flow, `builder-2` on the settings screen). Each clone works only on its own part, in its own worktree, inside the files the team notes give it. At the end the merge script folds what each one learned and got wrong into one set of role notes, so the next clone starts from both.
+
+- **Clone only independent work.** Two parts that touch the same files, or one problem that every part depends on, go to one agent: clones on shared files spend their time on merge conflicts, and a single blocking bug stalls them all.
+- **A member may start its own clones,** only when it can write files (builders, explorers, designers), at most 2, one level down, for parts that are independent, and only inside its own files. It saves each clone's final message to `returns/<cycle>/<seat>-<n>.md` itself and stays responsible for their work. Read-only roles and consults never start agents.
+- **Cost grows with every clone:** agents working in parallel cost several times one agent alone, so the size caps above still count every clone.
 
 ## Members and consults
 
@@ -82,7 +91,7 @@ A **member** does work in the run. A **consult** is one short review at a checkp
 7. **Facts carry a source and how sure you are:** "phones only, funnel by platform, last 14 days, high".
 8. **One writer per area.** Only builders and explorers write product code, each in its own worktree, inside the files listed as theirs in the team notes. Designers write to the design tool or `.foreigners-pov/design/`; marketing material goes to `.foreigners-pov/marketing/`. Never edit another role's area.
 9. **Never message the person.** Only the product manager does.
-10. **End with three lines:** `Evidence:` the commands you ran with their exit codes, the sources you read, the things you checked by hand; `Not verified:` what you claim but didn't check yourself, or "nothing"; and "What I learned": 1 to 3 lines on what you'd do differently, for `lessons/pending.md`. A return without `Evidence:` and `Not verified:` is sent back (seen: a commit said a done item was finished when no diff touched it).
+10. **End with three lines:** `Evidence:` the commands you ran with their exit codes, the sources you read, the things you checked by hand; `Not verified:` what you claim but didn't check yourself, or "nothing"; "What I learned": 1 to 3 lines on what you'd do differently, for `lessons/pending.md`; and "Mistakes": anything a reviewer, a check or the person had to send back or fix in your work this run, or "none". The merge script carries both into your role's notes for the next clone. A return without `Evidence:` and `Not verified:` is sent back (seen: a commit said a done item was finished when no diff touched it).
 
 ## Web, browser and tools
 

@@ -46,3 +46,4 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Store checklist: each item, done or missing
 - Rollout plan and timing
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none

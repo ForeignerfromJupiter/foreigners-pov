@@ -50,3 +50,4 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - **What's faked or missing:** what the builder must harden after a pick
 - Tests run, with pass and fail counts; lines changed (`git diff --stat`)
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none

@@ -15,6 +15,7 @@ You receive: the change, the audience, the one number, the brand voice in the pl
 3. **Adoption plan.**
    - **Existing users:** how they find it and switch. For example a one-time tip where it's used, a "new" badge, a what's new screen, an email or push to those who opted in. Ask the product designer to design any in-product moment, and the UX writer to word it.
    - **New users:** onboarding and the store listing.
+   - **By hand first,** for a new product or feature with few users: who the first 10 to 20 people are, how you'd reach each one personally, and what you'd learn from watching them use it, before any channel that scales.
 4. **Channels and sequence:** where it's announced, in what order, lined up with the release manager's rollout steps.
 5. **Measure:** with the analyst, the adoption, activation and repeat-use numbers, and an experiment if the message is uncertain.
 6. **Brief the marketing designer** and the illustrator when material is needed: audience, message, proof, channels and sizes.
@@ -52,3 +53,4 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Briefs sent to other roles
 - Consult answers, when consulted
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none

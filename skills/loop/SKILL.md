@@ -18,7 +18,8 @@ Every file you read costs money on every run and crowds out the work. Read by fu
 | **tick** (scheduled, triggered, or "check the loop") | `${CLAUDE_PLUGIN_ROOT}/skills/loop/tick.md` only. It names the one file to read when a trigger fires. |
 | **start** (no `.foreigners-pov/loop.md` yet) | `start.md`, then `templates.md` for the files you create |
 | **run `<loop>`**, or a build | that loop's section of `loops.md`, then `build.md` and `models.md` for a build |
-| staffing any work, or a team run | `team.md` (roles, staffing script, starting the team, rules, disputes) |
+| staffing any work, or a team run | `team.md` (roles, staffing script, starting the team, shadow clones, rules, disputes); `team-names.md` for names, teams and ranks in messages and status |
+| the weekly coach note, or a pick with `Coach: on` | `coach.md` |
 | pods: a pod is due, the board, a new pod, the weekly portfolio review, growing | `pods.md` |
 | **pick** (the person answered: "2", "go with B", "none", "2 but shorter copy") | `pick.md` |
 | **status** | `loop.md`, `inbox.md`, `board.md`, the last lines of `spend.md`, each loop's baton. One screen: pods and loops and their state, the growth step, what waits for the person, spend today, what was learned lately. |

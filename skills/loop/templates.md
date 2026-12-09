@@ -21,6 +21,7 @@ Context: <sources read, e.g. Granola, Google Calendar, Linear> | Brief: daily be
 Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
 Blind check: off | on (weekly, one real task against plain Claude)
 Updates: auto (daily, from the loop branch) | ask
+Coach: off | on (a weekly note on the person's own decisions, `coach.md`)
 Growth: step 1 | since <date> | gate: not checked yet
 Pods: auto-approve watcher, feedback, release-health, tech-watch, design-system, quality, fix | ask discovery, explore, build, launch, growth-experiment | most mission pods: 1
 Digest: daily <time> | Asks a day: 5

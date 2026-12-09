@@ -46,3 +46,4 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Cases checked, and anything that didn't hold
 - Drift found during the build, and whether it was fixed
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none

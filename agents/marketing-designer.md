@@ -43,3 +43,4 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - The requirements you followed, with sources
 - What you'd test (for example, two hero images)
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none

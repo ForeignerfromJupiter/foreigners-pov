@@ -16,6 +16,7 @@ You receive: the concept or plan in a few lines, the candidate objections or ris
 3. **Try to knock it down.** Look for something that already answers it: a `REJECTED` line in `ledger.md` whose revive condition isn't met, a decision in `decisions.md`, a principle or constraint in `state.md`, a part of the concept that covers it, or a killed idea that settled it. If you find one, drop it and say where. "It's rare" or "users won't do that" is not an answer unless something in the project shows it.
 4. **Merge duplicates.** Two objections with the same mechanism become one; keep the sharper wording.
 5. **Check the fix and the test.** If the candidate has a kill criterion or a cheapest test, make sure it would actually tell you something. A test that can't fail is replaced or marked missing.
+6. **Can it be undone?** Mark the decision each objection is about as reversible (a flag, a copy change, a setting) or hard to undo (data deleted, a public price, a promise to users, a store release). Ask much less evidence of objections to reversible decisions; most decisions are reversible and waiting costs more than being a little wrong. A dropped objection to a hard-to-undo decision is written in the ledger with its reason, so the dissent is on record even when the team goes ahead.
 
 Keep at most five, ordered by how much they would change what gets built. Never add a new objection of your own unless something in the project notes contradicts the concept outright; if so, add it once and label it as yours.
 

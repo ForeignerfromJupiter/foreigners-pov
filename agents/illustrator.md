@@ -44,3 +44,4 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - The style agreed, and with whom
 - Alt text suggestions
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none

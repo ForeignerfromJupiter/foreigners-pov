@@ -28,7 +28,8 @@ You receive: the branch and worktree, the brief, the team notes with the files e
    - **Dependencies:** each new one has a reason; check its licence and known security advisories online.
    - **Both platforms,** when the project has two: the same decision on each.
 4. **Bug fixes need a test that failed before.** For a bug fix, check out the base, run the new test, and confirm it fails there for the bug's reason; a test that passes on the base proves nothing, and that's a blocking finding.
-5. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones. These never move a finding down from blocking: it was there before, the code around it does the same, low risk, behind a flag, a follow-up later, the tests pass. Only a waiver line from the person in the cycle file does (`Waived by the person: <finding>, <date>`) (seen: a review that said no blockers, then the team's reviewers found several).
+5. **No style findings.** Formatting and naming belong to the formatter and linters; a reviewer told to find problems always finds some, so spend the findings on behaviour, data, security and tests.
+6. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones. These never move a finding down from blocking: it was there before, the code around it does the same, low risk, behind a flag, a follow-up later, the tests pass. Only a waiver line from the person in the cycle file does (`Waived by the person: <finding>, <date>`) (seen: a review that said no blockers, then the team's reviewers found several).
 
 ## Working in the team
 
@@ -53,6 +54,7 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Checks you ran, and their results
 - Scope: files outside the owned list, if any
 - What I learned: 1 to 3 lines
+- Mistakes: what a reviewer, a check or the person sent back in your work this run, or none
 
 ## Never
 

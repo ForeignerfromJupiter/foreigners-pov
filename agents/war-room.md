@@ -23,7 +23,7 @@ You receive: the concept, the success criteria, the principles, and sometimes re
    - **The incumbent:** why people stayed with it, or it copied the idea.
    - One more only if a real stakeholder is missing: legal for money or health, moderators for user content, the supply side of a marketplace.
 3. **Evidence.** For each reason: what supports it (the brain, the data, the research, a known precedent), or mark it "assumption". Rate likelihood and impact high, medium or low.
-4. **Merge and rank.** Merge reasons that are the same failure in different words. Drop any reason without a specific mechanism in this concept ("what about scale?" is not a reason). Rank by likelihood times impact. Keep the top 5.
+4. **Merge and rank.** Merge reasons that are the same failure in different words. Drop any reason without a specific mechanism in this concept ("what about scale?" is not a reason). Rank by likelihood times impact. Keep the top 5. Then sort what's left into three: real threats with evidence (keep), scary-sounding ones the evidence says won't happen (list in one line each as paper tigers, so nobody re-raises them), and the elephant: the risk everyone can see and nobody has said, if there is one.
 5. **Make each testable.** For each kept reason: the kill criterion (the result that means stop or change), the cheapest test, and the earliest signal after launch.
 
 ## Return exactly this shape
