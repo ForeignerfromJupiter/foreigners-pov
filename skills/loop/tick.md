@@ -1,6 +1,6 @@
 # The tick
 
-What every scheduled or triggered run does. Most ticks find nothing, so a tick must be cheap: read `.foreigners-pov/loop.md` and the last 5 lines of `spend.md`, list what changed with a script, and stop if nothing did. Read nothing else until something changes, and then only the file named for it.
+What every scheduled or triggered run does. Most ticks find nothing, so a tick must be cheap: read `.foreigners-pov/loop.md` and the last 5 lines of `spend.md`, list what changed with a script, and stop if nothing did. Read nothing else until something changes, and then only the file named for it. A project can also run this check in CI and start Claude only when it finds something (`templates.md`, "A cheap tick in CI").
 
 **Paths.** `<plugin>` below is this plugin's folder: two levels up from the loop skill's base directory, which Claude Code shows when the skill loads. `<project>` is the project folder. Write both as absolute paths. Never use shell variables (`$PWD`, `$HOME`, `${CLAUDE_PLUGIN_ROOT}`; `~` is fine) or look for the folder with `ls`, `find` or `env`: scheduled runs allow only exact commands, and those are blocked.
 

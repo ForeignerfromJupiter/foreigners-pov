@@ -23,6 +23,8 @@ Counts, for the last <days> days:
     with the spend.md dollars on lines naming the bet against its `cap $<n>`
   - loops to pause: from spend.md tick lines carrying `loop=<name>`, `fired`, `first=yes|no` and
     `taken=yes|no`; a loop that fired in the last 14 days but was never first to know and never taken
+  - waiting on the person: inbox.md entries marked waiting for more than 3 days
+  - days since the one number was read: the last spend.md line naming a watch run (none in 7 days is flagged)
   - gaps with no owner: postmortems (.foreigners-pov/postmortems/*.md) whose `Should have caught:` is none,
     by `Class:`; a class seen twice is flagged to hire (draft a new role)
 
@@ -237,6 +239,29 @@ def loops_to_pause(project, today):
             for name, (f, first, taken) in sorted(seen.items()) if f and not first and not taken]
 
 
+def waiting(project, today):
+    out = []
+    for line in read(os.path.join(project, ".foreigners-pov", "inbox.md")).splitlines():
+        m = re.match(r"#+\s*(\d{4}-\d{2}-\d{2}):\s*(.*)", line)
+        if m and "waiting" in m.group(2).lower():
+            age = (today - datetime.strptime(m.group(1), "%Y-%m-%d").date()).days
+            if age > 3:
+                out.append(f"{m.group(2)[:90]} ({age} days): ask again in one line, or drop it with a reason")
+    return out
+
+
+def number_read(project, today):
+    last = None
+    for line in read(os.path.join(project, ".foreigners-pov", "spend.md")).splitlines():
+        m = re.match(r"\W*(\d{4}-\d{2}-\d{2})", line)
+        if m and re.search(r"\bwatch\b", line, re.I):
+            last = max(last or m.group(1), m.group(1))
+    if not last:
+        return ["never read in spend.md: run the watch check, or say why the number can't be read yet"]
+    days = (today - datetime.strptime(last, "%Y-%m-%d").date()).days
+    return [f"last read {last} ({days} days ago)" + (": read it this week" if days > 7 else "")]
+
+
 def main(argv):
     if not argv or argv[0].startswith("-"):
         print(__doc__)
@@ -294,7 +319,9 @@ def main(argv):
                          ("Roles", role_flags(role_rows(project, today))),
                          ("Gaps with no owner", unowned_gaps(project)),
                          ("Bets due", bets_due(project, today)),
-                         ("Loops to pause", loops_to_pause(project, today))):
+                         ("Loops to pause", loops_to_pause(project, today)),
+                         ("Waiting on the person", waiting(project, today)),
+                         ("The one number", number_read(project, today))):
         print(f"## {title}" if lines else f"## {title}: none")
         for line in lines:
             print(f"- {line}")

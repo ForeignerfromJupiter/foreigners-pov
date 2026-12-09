@@ -353,3 +353,39 @@ Added: <rule with Check: | checks.sh line | eval case>, or "nothing yet" (not cl
 # Bets
 - <short name> | Bet: <what we believe> | Expect: <the one number, baseline -> target> | cap $<n> | decide <YYYY-MM-DD> | Kill: <result that stops it> | Result: open
 ```
+
+## patterns.md (findings caught at edit time; the plugin's edit hook reads it)
+
+```
+# Patterns (fields split by " | "; a regex may use | inside)
+- <name> | paths: <glob>[,<glob>] | match: <regex for the wrong code> | fix: <one line> | Evidence: <where seen, twice>
+```
+
+## A cheap tick in CI (optional; for a project whose brain lives in its own repository)
+
+The hourly check needs no model: run the change script in CI and start Claude only when it prints something. Copy into `.github/workflows/loop-tick.yml` of the brain's repository, adjust the paths, and add the key as a repository secret; the person decides whether to turn it on.
+
+```yaml
+name: loop tick
+on:
+  schedule: [{cron: "17 * * * *"}]
+  workflow_dispatch: {}
+permissions: {contents: write, pull-requests: read}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: changes
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          since=$(tail -1 .foreigners-pov/last-tick 2>/dev/null || date -u -d '1 hour ago' '+%Y-%m-%d %H:%M')
+          out=$(python3 plugin/scripts/loop-changes.py . "$since" --stamp)
+          echo "$out"
+          [ "$out" = "NOTHING" ] && echo "run=no" >> "$GITHUB_OUTPUT" || echo "run=yes" >> "$GITHUB_OUTPUT"
+      - if: steps.changes.outputs.run == 'yes'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "/foreigner:loop tick"
+```
