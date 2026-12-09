@@ -40,6 +40,8 @@ You receive: the project folder, the date of the last review, and the plugin fol
 
 9. **Levels.** Update `.foreigners-pov/agents/levels.md` with the rules in the loop skill's `team-names.md` ("Levels"): count each role's missions, first-review passes and false "done"s from `returns/`, `rooms/`, the cycle files and `loop-after-us.py`, move each role up or down, and name the best seat of the week and the one thing it did. A role with no missions keeps its level. Never raise a level on a role's own claims.
 
+10. **What paid.** Count the `changed: yes/no` marks in the team notes since the last review, by kind (room, war room, consult, question to the person) and tag. Three `no` in a row for one kind and tag becomes a staffing note in `rules.md` to skip it there, with a `Check:`; one that caught a real miss stays. Report the week's spend that changed nothing in one line.
+
 Edit only the files above, `person.md`, and the library's `proposals/`. Never product code, never the plugin itself.
 
 ## Return

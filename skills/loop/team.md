@@ -93,6 +93,23 @@ A **member** does work in the run. A **consult** is one short review at a checkp
 9. **Never message the person.** Only the product manager does.
 10. **End with three lines:** `Evidence:` the commands you ran with their exit codes, the sources you read, the things you checked by hand; `Not verified:` what you claim but didn't check yourself, or "nothing"; "What I learned": 1 to 3 lines on what you'd do differently, for `lessons/pending.md`; and "Mistakes": anything a reviewer, a check or the person had to send back or fix in your work this run, or "none". The merge script carries both into your role's notes for the next clone. A return without `Evidence:` and `Not verified:` is sent back (seen: a commit said a done item was finished when no diff touched it).
 
+## Spend like it's yours
+
+Every agent, room and question costs the person's usage. Before adding one, the product manager asks what it could change; if the answer is nothing, it doesn't start.
+
+| Need | Cheapest that works | Only when |
+|---|---|---|
+| A fact, a lookup, a log, a scan | a script or an `errand` (Haiku) | |
+| One question for one role | one message | |
+| A room | 2 to 4 seats, time-boxed | a question would take more than two exchanges, or two roles must agree on something they both own |
+| Itachi's war room | the staffing script decides | a new concept, a sensitive area, a large or irreversible change, or a dispute after two exchanges. Never for a D or C mission that can be undone |
+| A bigger model or longer context | what the staffing script prints | the work is A or S rank, or a cheaper run already failed the same check |
+| The person | one message, questions with likely answers | only they can know it (their intent, a policy, an account, a priority), it can't be found in the project, the brain or the web, and it changes what gets built |
+
+**Context.** Each agent gets the four-part brief and the paths to read, not the files pasted in; details live in files and returns stay short.
+
+**Learn what pays.** In the team notes, mark each room, war room, consult and question to the person `changed: yes` or `changed: no` (did it change the plan, the build or the pick?). The sensei counts these weekly: a kind of spend that changed nothing three times in a row for a tag becomes a staffing note ("war room on C-rank `existing-users` work found nothing new 3 times: skip it there"), and one that caught a real miss gets promoted. Memory follows `memory.md`: keep what's grounded, close what the evidence contradicts, archive rules that hurt, never delete history.
+
 ## Errands
 
 A member that needs a small, self-contained, read-only job done (look up one fact, read a long log and say what failed, check a list of links, run a scan, find where something is used, draft test data) can hand it to an `errand` agent and keep working. Errands run on Haiku and cost little, but they start knowing nothing: the brief carries everything (paths, links, the command, the question, the answer's shape). When explaining the job would take longer than doing it, or it needs the conversation's context or a judgment about the product, the member does it itself.
