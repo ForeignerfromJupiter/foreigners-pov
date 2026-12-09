@@ -36,7 +36,7 @@ Pick one from the arguments, or from what the person said:
    - It is outside the normal range in `watch.md` for more than one day, or the drop is large enough that one day matters (a step that went to near zero).
    - It isn't a tracking break: event volumes on both ends of the rate, a renamed or missing event, one platform or version going silent.
    - It isn't mix: a new traffic source, a campaign, a region, or a platform share that moved.
-   - It isn't an unfinished period: today, or users too new to have finished the step.
+   - It isn't an unfinished period: today, or users too new to have finished the step. Leave today out of the comparison before reading the numbers, so a partial day never looks like a drop.
    Feedback counts as real when several people report the same thing in their own words, or one report shows harm (money, safety, data, access).
 4. **Open experiments due today:** compare the group that got the change with the group that didn't, on the one number and the guardrail. Call it: worked, didn't, or too early (and the new date). Write the result to `decisions.md` and `learnings.md`, and update the ledger entry.
 5. **Nothing real and nothing due:** reply in one or two lines with the numbers and their normal range ("Signup 41%, normal 38 to 43%. Nothing to act on."). A number near its line that doesn't pass the "is it real" test adds at most one line ("Watching: Android near its floor, within normal wobble"). No per-platform breakdown, feedback summary or question in a quiet reply; suggestions about the watch settings go in the check-in file. Write the check-in file. Stop.
