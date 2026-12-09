@@ -33,7 +33,7 @@ import re
 import os
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 MAX_MSG = 400      # characters kept per message
 MAX_MSGS = 40      # messages kept per run
@@ -122,6 +122,8 @@ def pr_list(project, fields):
     except Exception as e:
         DEGRADED.append(f"pull requests: gh could not run ({type(e).__name__})")
         return None
+    if p.returncode != 0 and re.search(r"no git remotes|none of the git remotes", p.stderr, re.I):
+        return []  # not a GitHub project: there are no pull requests to check, nothing is degraded
     if p.returncode != 0:
         DEGRADED.append("pull requests: gh failed (" + (p.stderr.strip().splitlines() or ["no message"])[-1][:120] + ")")
         return None
@@ -335,7 +337,15 @@ def main():
                 fh.write(datetime.now().strftime("%Y-%m-%d %H:%M") + "\n")
         except OSError:
             pass
-    since_local = datetime.strptime(since_text.strip(), "%Y-%m-%d %H:%M").astimezone()
+    try:
+        since_local = datetime.strptime(since_text.strip(), "%Y-%m-%d %H:%M").astimezone()
+    except ValueError:
+        # First tick, or no time given: start from the last stamp, else one hour ago.
+        try:
+            stamp = open(os.path.join(project, ".foreigners-pov", "last-tick"), encoding="utf-8").read().strip()
+            since_local = datetime.strptime(stamp[:16], "%Y-%m-%d %H:%M").astimezone()
+        except (OSError, ValueError):
+            since_local = (datetime.now() - timedelta(hours=1)).astimezone()
     since_utc = since_local.astimezone(timezone.utc)
 
     out = []

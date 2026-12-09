@@ -19,7 +19,7 @@ Start the `sentry` agent (Haiku) only for what a script can't see: live or both 
 
 ## 2. Nothing changed
 
-The script printed `NOTHING` and no sentry check fired. Before stopping, look for a cycle file whose `Status:` line says `sent, waiting for pick` and read only its team notes: if it is on an open route with fewer than 3 variants built, `loop.md` holds a standing build yes, and usage allows (step 3), build the next variant (`build.md`) and tell the person in one line. Waiting for a pick is quiet only when every open route has its variants built and on the device (seen: four hours of quiet ticks after one built version, while the person expected alternatives). Otherwise append one line to `spend.md` and stop. If the person is in the session, say one line ("Quiet since <time>."); otherwise say nothing.
+The script printed `NOTHING` and no sentry check fired. Before stopping, look for a cycle file whose `Status:` line says `sent, waiting for pick` and read only its team notes: if it is on an open route with fewer than 3 variants built, `loop.md` holds a standing build yes, and usage allows (step 3), build the next variant (`build.md`) and tell the person in one line. Waiting for a pick is quiet only when every open route has its variants built and on the device (seen: four hours of quiet ticks after one built version, while the person expected alternatives). Otherwise append one line to `spend.md` and stop. If the person is in the session, the whole reply is one line ("Quiet since <time>."), plus at most one line naming a check that couldn't run; what you recorded, the window you looked back over and the cost stay in `spend.md`, not in the reply. Otherwise say nothing.
 
 ## 3. May the loop spend now?
 
