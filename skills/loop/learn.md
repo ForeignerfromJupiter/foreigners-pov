@@ -19,7 +19,11 @@ When a variant is dropped, loses the comparison, or isn't picked, read the evalu
 - a build or test failed for a reason a rule would prevent ("the dev server needs `PORT` set"),
 - the person corrected the same thing twice.
 
-Write the rule as one line with its evidence and counts: `- Put the holdout assignment in every brief. Evidence: missed in 2 of 3 builds, 2026-12-05. Helped: 0 Hurt: 0`. After each run, add one to "Helped" for each rule that prevented its miss, and one to "Hurt" for each rule that caused a problem or was overruled. Retire a rule when Hurt passes Helped. Tell the person in one line when a rule is added or retired. Git keeps the history, so any change can be undone.
+Write the rule as one line with its evidence and counts: `- Put the holdout assignment in every brief. Evidence: missed in 2 of 3 builds, 2026-12-05. Helped: 0 Hurt: 0`. After each run, add one to "Helped" for each rule that prevented its miss, and one to "Hurt" for each rule that caused a problem or was overruled. Retire a rule when Hurt passes Helped. Tell the person in one line when a rule is added or retired.
+
+A rule meant to move a number is a **trial**: add `Trial: <metric> <baseline> since <date>` with a metric `loop-week.py` counts (shipped, rejected, reverted, first_pass, rounds, spend, cost_per_shipped) and this week's value as the baseline. The weekly retro keeps it only if that number held or improved, and reverts it if it got worse. A rule without a trial still needs its Helped and Hurt counts to earn its place.
+
+**A finding that keeps coming back becomes a check, not a sentence.** When reviewers, CI or the person raise the same kind of finding on 2 pull requests, add a line to `.foreigners-pov/checks.sh` that finds it mechanically (a grep, a linter rule, a command with its exit code), named after the finding and its evidence. Builders run `checks.sh` before they return and before any push; a failing line means not ready. A finding that can't be checked by a command stays a rule, and the retro says why. Git keeps the history, so any change can be undone.
 
 ## 4. The playbook: how the person decides
 
@@ -203,7 +207,12 @@ A rule contradicted twice is retired. The person can veto any rule. Every rule s
 
 **Teaching each other.** When one role keeps catching the same gap in another's work, the fix goes into the other role's rules: the evaluator finds missing holdouts twice, so the builder's profile gets "set up the holdout first". A pairing that works ("designer frames first, then explorer: passed review first time 4 of 5") goes into both profiles, and the staffing prefers it.
 
-**The weekly retro** (Monday, with the portfolio review in `pods.md`): what went well, what broke, which handoffs wasted time, the team health numbers, and the disputes and who turned out right. Out of it: at most 3 rule changes and at most 2 improvement proposals.
+**The weekly retro** (Monday, with the portfolio review in `pods.md`) starts from numbers, not memory: run `python3 <plugin>/scripts/loop-week.py <project dir> --write` (`<plugin>` is the absolute plugin folder). It counts shipped, rejected and reverted changes, the first-pass review rate, review rounds and cost per shipped change, lists the expectations now due and the rule trials with a keep or revert verdict. Then, in this order:
+1. **Expectations due:** for each pick whose expectation date passed, write the result on its line in `expect.md` (happened, didn't, can't tell and why). A pick whose expectation didn't happen is a miss for section 6.
+2. **Trials:** apply each verdict: keep, or revert the rule and say why in one line. A verdict of unknown keeps the trial one more week, then retires it.
+3. **Recurring findings:** turn each finding seen on 2 pull requests into a `checks.sh` line (section 3).
+4. **At most 3 rule changes**, each a trial with its baseline, and at most 2 improvement proposals. A plugin change still needs the eval gate in section 6; a project rule needs only its trial.
+A retro that changes nothing writes "no change" and the reason. Tell the person the scorecard row and the changes in at most 5 lines.
 
 **Keeping up.** The monthly `tech-watch` pod runs the researcher's what's new scan for this product's stack and craft. Each role gets 1 to 3 items with "what it means for us". An item becomes a rule only after one low-risk task shows it works.
 

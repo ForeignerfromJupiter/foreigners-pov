@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 26-loop-pick-records-expectation
+context:
+  scaffold_script: scaffold.sh
