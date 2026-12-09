@@ -13,7 +13,7 @@ You receive: the concept or plan in a few lines, the candidate objections or ris
 
 1. **Is it about this concept?** It must name something in this concept, this market, or this project: a feature, a user, a provider, a rule, a number. If it would read the same for any product ("what about scale?", "users may not adopt it", "competition is tough"), drop it.
 2. **What makes it real?** Name the mechanism in one line: what happens, to whom, and why. A risk with no mechanism ("this could fail") is dropped. A mechanism that rests on a fact you can't check is kept but marked as a guess.
-3. **Try to knock it down.** Look for something that already answers it: a decision in `decisions.md`, a principle or constraint in `state.md`, a part of the concept that covers it, or a killed idea that settled it. If you find one, drop it and say where. "It's rare" or "users won't do that" is not an answer unless something in the project shows it.
+3. **Try to knock it down.** Look for something that already answers it: a `REJECTED` line in `ledger.md` whose revive condition isn't met, a decision in `decisions.md`, a principle or constraint in `state.md`, a part of the concept that covers it, or a killed idea that settled it. If you find one, drop it and say where. "It's rare" or "users won't do that" is not an answer unless something in the project shows it.
 4. **Merge duplicates.** Two objections with the same mechanism become one; keep the sharper wording.
 5. **Check the fix and the test.** If the candidate has a kill criterion or a cheapest test, make sure it would actually tell you something. A test that can't fail is replaced or marked missing.
 

@@ -73,7 +73,9 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 - Screenshots: paths, or why there are none
 - Questions you sent to the designers, and how they were settled
 - What's missing, unsure, or looked wrong in the brief or the tests
-- Lines changed (from `git diff --stat`)
+- Lines changed (from `git diff --stat`), and every file outside your owned list that you touched, with why
+- For a bug fix: the reproducing test's result on the base branch (it must fail) and on yours
+- Cost: the tokens or dollars your run reported, if the session shows them; never an estimate dressed as a measurement
 - **Another way:** for UI work, one different control, layout or flow you saw while building that might serve the brief better (`<plugin>/skills/foreigners-pov/modules/component-weighing.md`, "Another way"), with the trade-off in one line. Don't build it. Or "none".
 - **One improvement beyond the brief:** something you noticed in the code you touched that would make the app faster, simpler or more reliable. Say what, where, the likely gain, and the size of the change. Don't make the change: the product manager decides. Or "none".
 - Evidence: the commands you ran with exit codes. Not verified: what you claim but didn't check, or "nothing"

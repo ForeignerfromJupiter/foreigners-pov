@@ -68,7 +68,7 @@ Send only what changes what the person does today: a pick waiting, a usage pause
 
 - Each loop that ran: one line under "Last runs", its next due time, and its baton (3 lines: in progress, try next, what failed and why).
 - A tick whose checks couldn't run (the script printed `## Degraded`, or the shell or `gh` was refused) is logged `degraded: <check>`, never `quiet`. Two degraded ticks in a row add one inbox line naming the permission or tool to allow (seen: ticks logged as normal while none of their checks had run).
-- One line in `spend.md`: time, what ran, and for a loop that fired, `loop=<name> fired first=<yes if the person hadn't already seen it, from their messages> taken=<yes once they act on it>`, then the estimated cost (a quiet tick about $0.20; a read-only run $0.50 to $2; a build about $3 per variant; use a reported cost if there is one).
+- One line in `spend.md`: time, what ran, and for a loop that fired, `loop=<name> fired first=<yes if the person hadn't already seen it, from their messages> taken=<yes once they act on it>`, then the cost: the measured figure from the agents' results when they report one, otherwise an estimate marked `est.` (a quiet tick about $0.20; a read-only run $0.50 to $2; a build about $3 per variant; use a reported cost if there is one).
 - A run that did work writes a run report (`learn.md`, section 7).
 - Every tick, with `Share: auto`: if `lessons/pending.md` or a run report hasn't been shared yet, share it now, whichever run wrote it.
 - If the person isn't in the session and nothing needs them, the output is one line.
