@@ -346,3 +346,10 @@ Should have caught: <role, or none>
 Why not: <not in its brief | in its brief but missed | no role owns it>
 Added: <rule with Check: | checks.sh line | eval case>, or "nothing yet" (not closed)
 ```
+
+## bets.md (every build is a bet or tagged hygiene; the weekly retro decides each one on its date)
+
+```
+# Bets
+- <short name> | Bet: <what we believe> | Expect: <the one number, baseline -> target> | cap $<n> | decide <YYYY-MM-DD> | Kill: <result that stops it> | Result: open
+```

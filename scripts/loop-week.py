@@ -19,6 +19,10 @@ Counts, for the last <days> days:
     summed per role for the last 28 days and the 28 before; kept rate = kept / claims. A role below the
     `plain` row (plain Claude given the same task) or below 0.5 in both periods is flagged to demote; a role
     with rows before but none in the last 28 days is flagged dormant
+  - bets due: lines in .foreigners-pov/bets.md whose `decide <date>` has passed and whose Result is open,
+    with the spend.md dollars on lines naming the bet against its `cap $<n>`
+  - loops to pause: from spend.md tick lines carrying `loop=<name>`, `fired`, `first=yes|no` and
+    `taken=yes|no`; a loop that fired in the last 14 days but was never first to know and never taken
   - gaps with no owner: postmortems (.foreigners-pov/postmortems/*.md) whose `Should have caught:` is none,
     by `Class:`; a class seen twice is flagged to hire (draft a new role)
 
@@ -200,6 +204,39 @@ def unowned_gaps(project):
             for c, v in sorted(classes.items())]
 
 
+def bets_due(project, today):
+    out, spent = [], read(os.path.join(project, ".foreigners-pov", "spend.md")).splitlines()
+    for line in read(os.path.join(project, ".foreigners-pov", "bets.md")).splitlines():
+        name = re.match(r"-\s*([\w-]+)\s*\|", line.strip())
+        due = re.search(r"decide\s+(\d{4}-\d{2}-\d{2})", line)
+        if not name or not due or not re.search(r"Result:\s*open", line, re.I):
+            continue
+        cap = re.search(r"cap\s*\$\s*([\d.]+)", line)
+        cost = sum(float(x) for l in spent if name.group(1) in l for x in re.findall(r"\$\s*([\d.]+)", l))
+        over = cap and cost > float(cap.group(1))
+        if datetime.strptime(due.group(1), "%Y-%m-%d").date() <= today or over:
+            out.append(f"{name.group(1)}: decide {due.group(1)}, spent ${cost:.2f}" + (f" of cap ${cap.group(1)}" if cap else "")
+                       + (" (over the cap: decide now)" if over else "") + " -> keep, change or kill against its kill rule")
+    return out
+
+
+def loops_to_pause(project, today):
+    seen = {}
+    for line in read(os.path.join(project, ".foreigners-pov", "spend.md")).splitlines():
+        d = re.match(r"\W*(\d{4}-\d{2}-\d{2})", line)
+        loop = re.search(r"loop=([\w-]+)", line)
+        if not d or not loop or "fired" not in line:
+            continue
+        if (today - datetime.strptime(d.group(1), "%Y-%m-%d").date()).days > 14:
+            continue
+        s = seen.setdefault(loop.group(1), [0, 0, 0])
+        s[0] += 1
+        s[1] += "first=yes" in line
+        s[2] += "taken=yes" in line
+    return [f"{name}: fired {f}, first to know 0, taken 0 in 14 days -> pause it and say why in one line"
+            for name, (f, first, taken) in sorted(seen.items()) if f and not first and not taken]
+
+
 def main(argv):
     if not argv or argv[0].startswith("-"):
         print(__doc__)
@@ -255,7 +292,9 @@ def main(argv):
     today = now.date()
     for title, lines in (("Rules to retire or rewrite", stale_rules(project, today)),
                          ("Roles", role_flags(role_rows(project, today))),
-                         ("Gaps with no owner", unowned_gaps(project))):
+                         ("Gaps with no owner", unowned_gaps(project)),
+                         ("Bets due", bets_due(project, today)),
+                         ("Loops to pause", loops_to_pause(project, today))):
         print(f"## {title}" if lines else f"## {title}: none")
         for line in lines:
             print(f"- {line}")

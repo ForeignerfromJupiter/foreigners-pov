@@ -222,7 +222,10 @@ Retro inputs come from the pull requests themselves (`gh` reviews and comments),
 3. **Recurring findings:** turn each finding seen on 2 pull requests into a `checks.sh` line (section 3).
 4. **Roles:** for each role the script flags, act: demote (it stops being started by default for that tag, and its prompt gets the misses as rules), dormant (left out of staffing until a tag asks for it), and a role at or above plain in both periods stays default. Each change is one line to the person.
 5. **Hire when a gap repeats:** a class the script lists as "hire" (two misses no role owned) gets a drafted role: a one-paragraph prompt in the shape of the plugin's agents, the tags that start it, and one eval case seeded from the misses, as a proposal for section 6. The person merges it (seen: privacy misses that no role owned, found twice by human reviewers).
-6. **At most 3 rule changes**, each a trial with its baseline, and at most 2 improvement proposals. A plugin change still needs the eval gate in section 6; a project rule needs only its trial.
+6. **Bets due:** for each bet the script lists (past its decision date, or over its cap), compare the result with its kill rule and write keep, change or kill on its line; a killed bet goes to the ledger with the reason, so it doesn't come back.
+7. **Loops to pause:** a loop that fired for 14 days but was never first to tell the person and never had a pick taken is paused, with one line saying why; the person can restart it.
+8. **The person as customer:** count sessions where the person corrected or chased the work more than 3 times (the tick lists them). Each is a miss: a postmortem with class `person corrected`, and the week's count is said in the retro line.
+9. **At most 3 rule changes**, each a trial with its baseline, and at most 2 improvement proposals. A plugin change still needs the eval gate in section 6; a project rule needs only its trial.
 A retro that changes nothing writes "no change" and the reason. Tell the person the scorecard row and the changes in at most 5 lines.
 
 **Keeping up.** The monthly `tech-watch` pod runs the researcher's what's new scan for this product's stack and craft. Each role gets 1 to 3 items with "what it means for us". An item becomes a rule only after one low-risk task shows it works.

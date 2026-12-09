@@ -15,6 +15,8 @@ judges only real changes:
   - open pull requests whose state changed since the last stamped tick: head commit, check results,
     or the count of reviews and comments (a fingerprint kept in .foreigners-pov/pr-state.json, written
     only with --stamp). An unchanged pull request is not listed, so it costs nothing to re-check;
+  - sessions where the person corrected or chased the work more than 3 times ("is it done?", "why didn't you"),
+    a miss for the retro;
   - checks that could not run (no `gh`, or it failed), under "## Degraded", so a tick that saw nothing
     because it couldn't look is never logged as quiet;
   - board items another pod finished, and pods approved but not started (`.foreigners-pov/board.md`);
@@ -27,6 +29,7 @@ Reads only (except last-tick with --stamp); sends nothing.
 """
 import importlib.util
 import json
+import re
 import os
 import subprocess
 import sys
@@ -227,6 +230,21 @@ def sessions_since(project, since_utc):
     return found
 
 
+CORRECTION = re.compile(r"\b(is it (done|working|fixed)|why (didn'?t|did|haven'?t) you|i (said|told you|already asked)|"
+                        r"not what i (asked|meant|wanted)|you (missed|forgot|skipped)|did you (even|actually|really)|"
+                        r"that'?s (wrong|not (right|it|what))|still (broken|not|wrong))", re.I)
+
+
+def corrections(sessions):
+    """Sessions where the person corrected or chased the work more than 3 times: a miss for the retro."""
+    out = []
+    for name, msgs in sessions:
+        hits = [(w, t) for w, t in msgs if CORRECTION.search(t)]
+        if len(hits) > 3:
+            out.append((name, hits))
+    return out
+
+
 def board_items(project):
     """Needs marked done but not resumed, and pods approved but not started."""
     path = os.path.join(project, ".foreigners-pov", "board.md")
@@ -363,6 +381,13 @@ def main():
                 t = " ".join(t.split())
                 out.append(f"- {when.astimezone().strftime('%H:%M')} {t[:MAX_MSG]}")
                 kept += 1
+
+    chased = corrections(sessions)
+    if chased:
+        out.append("## The person corrected or chased the work more than 3 times (a miss: postmortem, class 'person corrected')")
+        for name, hits in chased:
+            out.append(f"Session {name[:8]}: {len(hits)} times, e.g. " +
+                       "; ".join(" ".join(t.split())[:80] for _, t in hits[:3]))
 
     if DEGRADED:
         out.append("## Degraded (these checks could not run; log the tick as degraded, not quiet)")
