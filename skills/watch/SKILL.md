@@ -46,7 +46,7 @@ Pick one from the arguments, or from what the person said:
 
 1. **The problem, in one line**, with the size and since when: "Phone signups fell from 41% to 29% since Tuesday's release; web is unchanged."
 2. **Evidence:** 2 to 4 lines, numbers first, then the feedback that backs it, quoted in a few words at most. Say what you ruled out (tracking, mix, unfinished period).
-3. **Likely cause**, marked as a guess unless the evidence shows it. If the cause is plumbing (a provider, an error, a broken event), the fix is the plumbing; say so and don't design screens.
+3. **Likely cause**, marked as a guess unless the evidence shows it. First find the **onset**: the first day (or hour) the number left its range, by platform and app version. Then list every change in the 72 hours before it from the **change ledger**: merges and releases (`git log` on the default branch, tags, store versions), flag and config changes (`watch.md`'s expected moves, the flag tool's history if connected, committed config snapshots), dependency and version bumps. Score each suspect: +2 its time fits the onset, +2 it touches the platform and step that moved, +1 its path is in the change, -2 the number also moved where the change didn't reach. Name a cause only when one suspect leads the next by 2 or more; otherwise write "unexplained" with the top suspects (seen elsewhere: a drop blamed on the latest release that started a day earlier with a config change). A move listed under `watch.md`'s **Expected moves** (a flag ramp that shifts volume from one path to another, a planned price change) is not a problem: say it moved as expected. If the cause is plumbing (a provider, an error, a broken event), the fix is the plumbing; say so and don't design screens.
 4. **2 or 3 fixes** that each move the one number by a different route: the smallest change that could undo the drop, the fix for the cause you think is most likely, and one that tests a different cause. For each: what changes, what it should move and by how much at a guess, and what it risks. Pick one and say why in a line.
 5. **Build them when the code is here.** One branch per fix, named `fpov/<date>-<short-name>-a`, `-b`, `-c`, each a small change on top of the current main branch, using a separate worktree so the person's own work is untouched. Visual changes follow the taste skill. Commit on the branch; never push, merge, deploy, or change live settings or flags. If building fails or the change is too large for a check-in, describe it instead and say so.
 6. **How each will be measured:** behind a flag with a group that doesn't get it, the decision date, and the number that stops it early (the guardrail falling past a set line).
@@ -85,6 +85,9 @@ When the person answers:
 - If a tool or source fails, say which one in one line and carry on with the rest.
 
 ## `watch.md` template
+
+Besides numbers and experiments, keep `## Expected moves`: one line per planned change that will move a number on purpose (a flag ramp, a config change, a migration), with the number, the direction, and the dates.
+
 
 ```
 # Watch
