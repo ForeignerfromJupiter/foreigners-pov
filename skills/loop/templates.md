@@ -326,3 +326,23 @@ set -u; fail=0
 # <command> || { echo "FAIL <finding name>"; fail=1; }
 exit $fail
 ```
+
+## roles.md (each role's record, one row per role per cycle; loop-week.py reads it)
+
+```
+# Role ledger
+| Date | Cycle | Role | Claims | Kept | Contradicted | Caught later |
+|---|---|---|---|---|---|---|
+| <YYYY-MM-DD> | <cycle> | <role, or plain> | <n> | <n> | <n> | <n> |
+```
+
+## postmortems/<date>-<short name>.md (one per miss: a revert, or a human or CI block on something our checks passed)
+
+```
+# <what happened, one line>
+Pull request: <link> | Seen first by: <reviewer role, CI, the person>
+Class: <privacy | crash | lint | base branch | copy | config | ...>
+Should have caught: <role, or none>
+Why not: <not in its brief | in its brief but missed | no role owns it>
+Added: <rule with Check: | checks.sh line | eval case>, or "nothing yet" (not closed)
+```

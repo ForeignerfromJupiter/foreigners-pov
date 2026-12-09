@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 31-loop-retro-acts-on-role-record
+context:
+  scaffold_script: scaffold.sh

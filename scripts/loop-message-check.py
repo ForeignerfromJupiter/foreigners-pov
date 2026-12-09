@@ -8,6 +8,7 @@ Fix a gap by doing the work, never by writing filler: no switch means add the sm
 no split means ask the analyst, one variant means build another route.
 --tiny: a tiny change (one builder) may show a single variant.
 --picked: building the person's picked route, so a single variant is expected.
+--cycle <file>: also needs a `Review:` line in the cycle file and this cycle's rows in roles.md next to it.
 Reads only the given file; changes nothing.
 """
 import re
@@ -58,13 +59,37 @@ def check(text, tiny=False, picked=False):
     return missing
 
 
+def cycle_gaps(cycle):
+    import os
+    gaps = []
+    try:
+        text = open(cycle, encoding="utf-8").read()
+    except OSError:
+        return [f"Cycle file {cycle} can't be read."]
+    if not re.search(r"^\s*-?\s*Review:\s*\S+\s+\S+", text, re.M):
+        gaps.append("No `Review: <skill or agent> <commit> <ids>` line in the cycle file: run the team review on each version first.")
+    name = os.path.basename(cycle)[:-3] if cycle.endswith(".md") else os.path.basename(cycle)
+    roles = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(cycle))), "roles.md")
+    try:
+        rows = [l for l in open(roles, encoding="utf-8") if re.match(r"\|\s*\d{4}-\d{2}-\d{2}\s*\|", l) and name in l]
+    except OSError:
+        rows = []
+    if not rows:
+        gaps.append(f"No rows for {name} in roles.md: add one per role that worked (claims, kept, contradicted, caught later).")
+    return gaps
+
+
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    cycle = argv[argv.index("--cycle") + 1] if "--cycle" in argv and argv.index("--cycle") + 1 < len(argv) else None
+    args = [a for a in argv if not a.startswith("--") and a != cycle]
     if not args:
         print(__doc__)
         sys.exit(2)
     text = open(args[0], encoding="utf-8").read()
     missing = check(text, tiny="--tiny" in sys.argv, picked="--picked" in sys.argv)
+    if cycle:
+        missing += cycle_gaps(cycle)
     if missing:
         for m in missing:
             print("MISSING " + m)

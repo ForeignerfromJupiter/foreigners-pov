@@ -13,6 +13,14 @@ Counts, for the last <days> days:
   - expectations due: lines in .foreigners-pov/expect.md whose date has passed and whose Result is open
   - rule trials: rules in .foreigners-pov/rules.md carrying `Trial: <metric> <baseline> since <date>`,
     with this week's value of that metric, so the retro keeps or reverts each one by the numbers
+  - rules to retire or rewrite: a rule whose `Last fired:` date is over 28 days old (it isn't doing
+    anything), or whose `Missed anyway:` count is 2 or more (the miss came back despite it: make it a check)
+  - roles: rows of .foreigners-pov/roles.md (`| date | cycle | role | claims | kept | contradicted | caught later |`)
+    summed per role for the last 28 days and the 28 before; kept rate = kept / claims. A role below the
+    `plain` row (plain Claude given the same task) or below 0.5 in both periods is flagged to demote; a role
+    with rows before but none in the last 28 days is flagged dormant
+  - gaps with no owner: postmortems (.foreigners-pov/postmortems/*.md) whose `Should have caught:` is none,
+    by `Class:`; a class seen twice is flagged to hire (draft a new role)
 
 Repositories: --repo, else the `Repos:` line in .foreigners-pov/loop.md, else the project's origin.
 Needs `gh` for the pull request counts; without it those print "unknown", never 0.
@@ -118,6 +126,80 @@ def trials(project):
     return out
 
 
+def stale_rules(project, today):
+    out = []
+    for line in read(os.path.join(project, ".foreigners-pov", "rules.md")).splitlines():
+        fired = re.search(r"Last fired:\s*(\d{4}-\d{2}-\d{2})", line)
+        missed = re.search(r"Missed anyway:\s*(\d+)", line)
+        if missed and int(missed.group(1)) >= 2:
+            out.append(f"rewrite as a check (missed anyway {missed.group(1)} times) | {line.strip()[:110]}")
+        elif fired and (today - datetime.strptime(fired.group(1), "%Y-%m-%d").date()).days > 28:
+            out.append(f"retire (last fired {fired.group(1)}) | {line.strip()[:110]}")
+    return out
+
+
+def role_rows(project, today):
+    """{role: [ [claims, kept, contradicted, later] for the last 28 days, the same for the 28 before ]}"""
+    roles = {}
+    for line in read(os.path.join(project, ".foreigners-pov", "roles.md")).splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 7 or not re.match(r"\d{4}-\d{2}-\d{2}$", cells[0]):
+            continue
+        try:
+            age = (today - datetime.strptime(cells[0], "%Y-%m-%d").date()).days
+            nums = [int(re.match(r"\d+", c).group()) for c in cells[3:7]]
+        except (ValueError, AttributeError):
+            continue
+        if age > 56:
+            continue
+        slot = roles.setdefault(cells[2].lower(), [[0, 0, 0, 0], [0, 0, 0, 0]])[0 if age <= 28 else 1]
+        for i, n in enumerate(nums):
+            slot[i] += n
+    return roles
+
+
+def role_flags(roles):
+    def rate(s):
+        return round(s[1] / s[0], 2) if s[0] else None
+    plain = roles.get("plain")
+    out = []
+    for role, (now, before) in sorted(roles.items()):
+        if role == "plain":
+            continue
+        r_now, r_before = rate(now), rate(before)
+        bars = [rate(plain[0]) if plain else None, rate(plain[1]) if plain else None]
+        bars = [b if b is not None else 0.5 for b in bars]
+        if not now[0] and before[0]:
+            flag = "dormant (no work in 28 days)"
+        elif r_now is not None and r_before is not None and r_now < bars[0] and r_before < bars[1]:
+            flag = "demote (below " + ("plain" if plain else "0.5") + " in both periods)"
+        else:
+            flag = "keep"
+        out.append(f"{role}: kept {fmt_rate(r_now)} now, {fmt_rate(r_before)} before; caught later {now[3]} -> {flag}")
+    return out
+
+
+def fmt_rate(v):
+    return "unknown" if v is None else str(v)
+
+
+def unowned_gaps(project):
+    folder = os.path.join(project, ".foreigners-pov", "postmortems")
+    try:
+        names = sorted(n for n in os.listdir(folder) if n.endswith(".md"))
+    except OSError:
+        return []
+    classes = {}
+    for n in names:
+        text = read(os.path.join(folder, n))
+        owner = re.search(r"^Should have caught:\s*(.*)$", text, re.M | re.I)
+        cls = re.search(r"^Class:\s*(.*)$", text, re.M | re.I)
+        if owner and cls and owner.group(1).strip().lower().startswith(("none", "no role", "nobody")):
+            classes.setdefault(cls.group(1).strip().lower(), []).append(n[:-3])
+    return [f"{c}: {len(v)} ({', '.join(v)}) -> " + ("hire: draft a role with one eval seed" if len(v) >= 2 else "watch")
+            for c, v in sorted(classes.items())]
+
+
 def main(argv):
     if not argv or argv[0].startswith("-"):
         print(__doc__)
@@ -170,6 +252,13 @@ def main(argv):
         else:
             verdict = "worse: revert the rule"
         print(f"- {metric} baseline {base} since {start}, now {fmt(now_v)} -> {verdict} | {text}")
+    today = now.date()
+    for title, lines in (("Rules to retire or rewrite", stale_rules(project, today)),
+                         ("Roles", role_flags(role_rows(project, today))),
+                         ("Gaps with no owner", unowned_gaps(project))):
+        print(f"## {title}" if lines else f"## {title}: none")
+        for line in lines:
+            print(f"- {line}")
     if write:
         path = os.path.join(project, ".foreigners-pov", "scorecard.md")
         new = not os.path.exists(path)

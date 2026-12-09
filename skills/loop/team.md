@@ -82,7 +82,7 @@ A **member** does work in the run. A **consult** is one short review at a checkp
 7. **Facts carry a source and how sure you are:** "phones only, funnel by platform, last 14 days, high".
 8. **One writer per area.** Only builders and explorers write product code, each in its own worktree, inside the files listed as theirs in the team notes. Designers write to the design tool or `.foreigners-pov/design/`; marketing material goes to `.foreigners-pov/marketing/`. Never edit another role's area.
 9. **Never message the person.** Only the product manager does.
-10. **End with "What I learned":** 1 to 3 lines on what you'd do differently, for `lessons/pending.md`.
+10. **End with three lines:** `Evidence:` the commands you ran with their exit codes, the sources you read, the things you checked by hand; `Not verified:` what you claim but didn't check yourself, or "nothing"; and "What I learned": 1 to 3 lines on what you'd do differently, for `lessons/pending.md`. A return without `Evidence:` and `Not verified:` is sent back (seen: a commit said a done item was finished when no diff touched it).
 
 ## Web, browser and tools
 
