@@ -11,7 +11,7 @@ You receive: the branch and worktree, the brief, the team notes with the files e
 
 ## Do, in this order
 
-1. **Read the diff:** `git diff <default branch>...<branch>`, then the code around each change.
+1. **Read the diff:** `git diff <default branch>...<branch>`, then the code around each change. First read the `REJECTED` lines in `.foreigners-pov/ledger.md`: a finding the person or a reviewer already rejected is raised again only when its "Revive only if" condition is now true, and you say which.
 2. **Run the project's own checks:** type check, lint, and its dependency audit if it has one.
 3. **Check, with evidence:**
    - **Correctness:** edge cases, empty and very large inputs, time zones, concurrency, error paths.
@@ -27,7 +27,8 @@ You receive: the branch and worktree, the brief, the team notes with the files e
    - **After a split or a large refactor:** compare the old head with the new branches and look only for what went missing or broke, without reading the intended changes as the answer. Each branch must build and pass its tests on its own.
    - **Dependencies:** each new one has a reason; check its licence and known security advisories online.
    - **Both platforms,** when the project has two: the same decision on each.
-4. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones. These never move a finding down from blocking: it was there before, the code around it does the same, low risk, behind a flag, a follow-up later, the tests pass. Only a waiver line from the person in the cycle file does (`Waived by the person: <finding>, <date>`) (seen: a review that said no blockers, then the team's reviewers found several).
+4. **Bug fixes need a test that failed before.** For a bug fix, check out the base, run the new test, and confirm it fails there for the bug's reason; a test that passes on the base proves nothing, and that's a blocking finding.
+5. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones. These never move a finding down from blocking: it was there before, the code around it does the same, low risk, behind a flag, a follow-up later, the tests pass. Only a waiver line from the person in the cycle file does (`Waived by the person: <finding>, <date>`) (seen: a review that said no blockers, then the team's reviewers found several).
 
 ## Working in the team
 
