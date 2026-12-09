@@ -16,6 +16,17 @@ import subprocess
 import sys
 
 
+def path_matches(path, rel, glob):
+    """A glob without a slash matches the file name anywhere; one with a slash matches the path from the
+    repository root (in a worktree, that worktree's root). `**/` also matches no folder at all."""
+    rel = rel.replace(os.sep, "/").lstrip("./") if not rel.startswith("../") else rel
+    if "/" not in glob:
+        return fnmatch.fnmatch(os.path.basename(path), glob)
+    glob = glob.lstrip("/")
+    variants = {glob, glob.replace("**/", ""), glob.replace("/**/", "/")}
+    return any(fnmatch.fnmatch(rel, g) for g in variants)
+
+
 def main():
     try:
         data = json.load(sys.stdin)
@@ -31,6 +42,8 @@ def main():
     if not text:
         return 0
     folder = os.path.dirname(path) or "."
+    while folder and not os.path.isdir(folder) and os.path.dirname(folder) != folder:
+        folder = os.path.dirname(folder)
     try:
         top = subprocess.run(["git", "-C", folder, "worktree", "list", "--porcelain"], capture_output=True,
                              text=True, timeout=5).stdout.split("\n", 1)[0].replace("worktree ", "").strip()
@@ -41,6 +54,12 @@ def main():
                  if os.path.exists(os.path.join(r, ".foreigners-pov", "patterns.md"))), None)
     if not spec:
         return 0
+    try:
+        here = subprocess.run(["git", "-C", folder, "rev-parse", "--show-toplevel"], capture_output=True,
+                              text=True, timeout=5).stdout.strip()
+    except Exception:
+        here = ""
+    rel = os.path.relpath(path, here) if here and os.path.isabs(path) else path
     hits = []
     for line in open(spec, encoding="utf-8"):
         parts = [p.strip() for p in re.split(r"\s\|\s", line.strip().lstrip("-"))]
@@ -48,7 +67,7 @@ def main():
         if not parts or "paths" not in fields or "match" not in fields:
             continue
         globs = [g.strip() for g in fields["paths"].split(",") if g.strip()]
-        if not any(fnmatch.fnmatch(path, g) or fnmatch.fnmatch(os.path.basename(path), g) for g in globs):
+        if not any(path_matches(path, rel, g) for g in globs):
             continue
         try:
             rx = re.compile(fields["match"], re.M)
