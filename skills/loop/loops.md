@@ -59,6 +59,7 @@ The person often builds several features at once, each on more than one platform
 
 **Jobs a feature loop does**, only the ones that fit:
 - **Review** the new commits, with the team's own reviewer agent if the project has one, otherwise the `evaluator`. Review the fix of a review finding as hard as the original code.
+- **Answer a pull request review.** Count the rounds first: how many times this pull request has been reviewed with changes asked. One fix round takes all the reviewer's points together. On the third round, don't start fixing: bring it to the person with what's still open, why points keep arriving (for example, each review covering only part of the change), and a proposal to close it. Before planning any point, check the ledger's `REJECTED` lines; a point the person already rejected is answered with that, not built (seen: a third round fixed silently, while the plain model without the loop raised it).
 - **Parity:** when one platform is ahead, list what the other is missing against the feature's done list: behaviour (gestures, states, motion, haptics, errors), not only looks, and the tracking events, named the same on both.
 - **Feedback points:** track every point of the person's or a reviewer's latest feedback on this feature as done, not done and why, or asked.
 - **Tracking:** check the events the feature needs exist, fire where they should, and match the success measure.
