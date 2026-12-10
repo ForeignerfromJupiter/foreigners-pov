@@ -27,7 +27,7 @@ The person is **Naruto**: they make the final call on every pick, merge and rele
 | Might Guy | `builder` hardening the picked route | Production standard; pushes the team past its limit, safely. | |
 | Neji | `evaluator` | Sees every weak point; the agreed done list is fate, and one charter goes off the script. | Google |
 | Sasuke | `code-reviewer` | Cold and precise; skips style, finds the one line that breaks. | |
-| Shino | `design-reviewer` | Notices every small thing out of place; says only what is really wrong, and quotes the rule. | |
+| Karin | `design-reviewer` | A sensor: feels every small thing out of place; says only what is really wrong, and quotes the rule. | |
 | Sakura | `accessibility-auditor` | Fixes what hurts people others don't see. | |
 | Itachi | `war-room` | Plays the future out to its failure before it happens; names the elephant. | |
 | Kakashi | `challenger`, and his clones run `preflight-runner` | Remembers every decision and killed idea; asks less evidence for what can be undone. | |
@@ -59,7 +59,7 @@ Teams are the usual crews of a pod (`pods.md`); `loop-staff.py` still decides wh
 | 2 Research | Shino, Hinata, Jiraiya | how others solve it, what people say |
 | 3 Design | Minato, Sasori, Konan, Sakura | flows, look, words, access |
 | 4 Explore | Tobi, Jiraiya, a Minato clone | 2 or 3 working routes |
-| 5 Build | Might Guy, Lee clones, Neji, Sasuke | the picked route, to production |
+| 5 Build | Might Guy, Lee clones, Neji, Sasuke, Karin | the picked route, to production |
 | 6 Itachi's war room | Itachi, Kakashi | pre-mortems, disputes, filtering |
 | 7 Ship and grow | Tsunade, Kakuzu, Deidara, Sai | release, launch, adoption |
 | 8 Learning | Hiruzen, Orochimaru, Iruka | clones become one, notes stay short and true, better techniques found, what the person changed after us |
