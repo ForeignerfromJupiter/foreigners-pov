@@ -27,7 +27,7 @@ From choosing the problem to the message. Read `loop.md`, `rules.md`, `playbook.
    - the **done list**: 3 to 8 behaviours, each with an ID (`D1`, `D2`, ...) and checkable by a test, a command, or the running app, including "with the flag off, nothing changes". Commits and test names cite the IDs they cover;
    - the intended side changes (data, settings, other screens the change has to touch), so the checkers don't call them scope creep;
    - the files likely touched, the guardrail, the flag, the holdout share and how people are assigned, the tracking event and the group it records;
-   - the project's commands, a port for its dev server (a different one per builder), the "never touch" list, the project rules;
+   - the project's commands, a port for its dev server (a different one per builder), the "never touch" list, the project rules, quoting any rule that holds something back until later (for example "no new second-language strings until the design is confirmed": seen, two builders added them anyway because the brief didn't say);
    - the installed skill to use for visuals, chosen from the toolbox (see `learn.md`);
    - the plugin folder (absolute path), the cycle file, and the design material (the product designer's notes, frames, the copy table);
    - the **base branch** for each repository, from the person's instruction, the pull request template or contributing notes, with the date it was last verified; a fact older than 7 days is checked again before the brief goes out (seen: four pull requests opened on the wrong base because the project notes still named an old one);
