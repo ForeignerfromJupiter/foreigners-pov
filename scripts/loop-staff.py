@@ -10,6 +10,7 @@ conductor may remove or add a role, and writes why in the team notes.
 Tags: number-moved, feedback, new-concept, open-route, agreed-design, named-means, visible, illustration,
 existing-users, launch, code, data, sensitive, many-findings, two-platforms, marketing, tiny,
 and startup work: market, social, content, lifecycle, paid-ads, support, community, pricing, legal, partnerships.
+A role the team grew for the project (.foreigners-pov/agents/roles/<role>.md, see hiring.md) is a tag by its file name.
 Startup roles join only when the project's `Startup:` line (in .foreigners-pov/loop.md, read with --project)
 is suggest or auto; suggest is the default when there is no line. In suggest they draft a pick; nothing runs alone.
 named-means: the request names a control or a fix ("add a big red Cancel button") rather than a goal.
@@ -79,7 +80,7 @@ CHECKPOINTS = {
 CAPS = {"tiny": (1, 0), "small": (3, 6), "medium": (6, 6), "large": (8, 8)}
 
 
-def staff(tags, size=None, startup="suggest"):
+def staff(tags, size=None, startup="suggest", hired=()):
     t = set(tags)
     members, consults, notes = {}, {}, []
     asked = sorted(t & (set(STARTUP_ROLES) | {"market"}))
@@ -163,6 +164,8 @@ def staff(tags, size=None, startup="suggest"):
     if t & set(STARTUP_ROLES):
         consult("growth-marketer", "leads the marketing seats: one message, one plan")
         notes.append(f"Startup: {startup}. " + ("Draft only: the work goes to the person as a pick." if startup == "suggest" else "Act inside startup.md; money and sensitive messages still ask."))
+    for r in sorted(t & set(hired)):
+        member(f"specialist:{r}", f"a role the team grew: .foreigners-pov/agents/roles/{r}.md (trial until it passes 3 first reviews; hiring.md)")
     if "many-findings" in t:
         member("challenger", "more than three findings: keep only the real ones")
     if "two-platforms" in t:
@@ -213,6 +216,12 @@ def model_for(role, size):
     return ROLE[role][idx]
 
 
+def hired_roles(project):
+    """Roles the team grew for this project: .foreigners-pov/agents/roles/<role>.md."""
+    d = os.path.join(project, ".foreigners-pov", "agents", "roles")
+    return sorted(f[:-3] for f in os.listdir(d) if f.endswith(".md")) if os.path.isdir(d) else []
+
+
 def startup_mode(project):
     """The project's Startup: line; suggest when there is none."""
     try:
@@ -236,10 +245,11 @@ def main():
         found = data_files(args[args.index("--project") + 1])
         if found and "number-moved" not in tags:
             tags.append("number-moved")
-    unknown = [x for x in tags if x not in TAGS]
+    hired = hired_roles(args[args.index("--project") + 1]) if "--project" in args else []
+    unknown = [x for x in tags if x not in TAGS and x not in hired]
     size = args[args.index("--size") + 1] if "--size" in args else None
     mode = startup_mode(args[args.index("--project") + 1]) if "--project" in args else "suggest"
-    r = staff(tags, size, mode)
+    r = staff(tags, size, mode, hired)
     print(f"Size: {r['size']}")
     print("Members (start these; each reads skills/loop/team.md through its brief):")
     order = sorted(r["members"].items(), key=lambda kv: STAGES.index(ROLE.get(kv[0], ("launch",) if kv[0].startswith("specialist:") else ("build",))[0]))
@@ -256,7 +266,7 @@ def main():
     for n in r["notes"]:
         print(f"Note: {n}")
     if unknown:
-        print(f"Unknown tags ignored: {', '.join(unknown)}")
+        print(f"Unknown tags ignored: {', '.join(unknown)}. If no role covers this work, the team can grow one (skills/loop/hiring.md).")
 
 
 if __name__ == "__main__":

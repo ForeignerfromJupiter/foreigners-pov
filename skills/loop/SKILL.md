@@ -20,6 +20,7 @@ Every file you read costs money on every run and crowds out the work. Read by fu
 | **run `<loop>`**, or a build | that loop's section of `loops.md`, then `build.md` and `models.md` for a build |
 | staffing any work, or a team run | `team.md` (roles, staffing script, starting the team, shadow clones, rules, disputes); `team-names.md` for names, teams and ranks in messages and status |
 | the weekly coach note, or a pick with `Coach: on` | `coach.md` |
+| work no role owns keeps coming back, the staffing script prints unknown tags, or the person asks for a new kind of teammate | `hiring.md` |
 | `Startup:` is `suggest` or `auto` and marketing, company or market work is due; a launch on a personal project; the person's own growth project | `startup.md`, then `roles/<role>.md` through the `specialist` agent |
 | pods: a pod is due, the board, a new pod, the weekly portfolio review, growing | `pods.md` |
 | **pick** (the person answered: "2", "go with B", "none", "2 but shorter copy") | `pick.md` |
