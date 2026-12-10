@@ -14,7 +14,7 @@ Lessons (--staged) must be:
   - safe: no emails, links, file paths, commit ids, money, percentages, large raw numbers, code names,
     or any word listed in ~/.foreigners-pov/private-words.txt (one per line: product, company and
     colleague names; that file stays on the computer);
-  - shaped: a miss says the situation, what the loop did and what the person wanted; a rule carries
+  - shaped: a miss says the situation, what Akatsuki did and what the person wanted; a rule carries
     its evidence ("Seen at <n> job", or the person's own rule) and when it applies; a craft, decision
     or handoff lesson carries its evidence count;
   - new: not a near copy of an entry already in that file (add a count to the old one instead);
@@ -100,7 +100,7 @@ def shape_problems(name, text):
         # A line added inside an existing miss (a "Fixed in" note, a follow-up) is checked for safety only.
         if not (low.startswith("- situation:") or text.startswith("## ")):
             return []
-        need = [k for k in ("situation:", "the loop did:", "the person wanted:") if k not in low]
+        need = [k for k in ("situation:", "Akatsuki did:", "the person wanted:") if k not in low]
         return [f"a miss needs {', '.join(need)}"] if need else []
     if name == "rules.md":
         probs = []

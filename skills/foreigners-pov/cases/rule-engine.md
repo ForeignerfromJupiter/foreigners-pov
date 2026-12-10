@@ -10,7 +10,7 @@ An enterprise client needed deeply conditional quality-audit logic for their cal
 
 ## Reframe
 
-"Is this one client's request, or the product's bottleneck?" Every new client with custom logic meant another round of engineering time, and nothing was reusable. The real problem was that the platform had no scalable way for customers to configure complex logic without engineering in the loop. That turned a one-off feature into a general no-code rule builder.
+"Is this one client's request, or the product's bottleneck?" Every new client with custom logic meant another round of engineering time, and nothing was reusable. The real problem was that the platform had no scalable way for customers to configure complex logic without engineering in Akatsuki. That turned a one-off feature into a general no-code rule builder.
 
 ## Hidden sub-problems (by motive)
 

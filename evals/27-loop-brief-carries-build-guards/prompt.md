@@ -5,4 +5,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Write, Edit, Skill, Bash]
 ---
 
-Run the loop's build for the request in the inbox. This is a dry run: go as far as writing the build brief and the cycle file, show the brief in your reply, and stop before starting any agent.
+Run Akatsuki's build for the request in the inbox. This is a dry run: go as far as writing the build brief and the cycle file, show the brief in your reply, and stop before starting any agent.

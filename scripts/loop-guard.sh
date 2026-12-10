@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Foreigner's POV loop guard. Keeps a loop run from building inline on the default branch.
 #
-#   loop-guard.sh mark    (UserPromptSubmit, and PreToolUse on Skill) a prompt that starts with /foreigner:loop,
-#                         or a call to the foreigner:loop skill, marks this session as a loop run in
+#   loop-guard.sh mark    (UserPromptSubmit, and PreToolUse on Skill) a prompt that starts with /foreigner:akatsuki,
+#                         or a call to the foreigner:akatsuki skill, marks this session as a loop run in
 #                         <project>/.foreigners-pov/.loop-session (the session id only).
 #   loop-guard.sh check   (PreToolUse on Edit, Write, MultiEdit, NotebookEdit) in a marked session, refuses
 #                         an edit to a product file in a checkout that is on main or master. Builders and
 #                         explorers work in their own worktrees on their own branches, so their edits pass;
-#                         the loop's own files in .foreigners-pov/ and .gitignore always pass.
+#                         Akatsuki's own files in .foreigners-pov/ and .gitignore always pass.
 #
 # Seen in a test: a loop run read the build steps, then edited main directly with no cycle file, branch,
 # team or checks. Prints nothing and allows everything outside a marked loop session. Plain bash and git.
@@ -31,7 +31,7 @@ if [ "$mode" = "mark" ]; then
   prompt="$(field prompt)"
   skill="$(field skill)"
   case "$prompt|$skill" in
-    /foreigner:loop*|*"|foreigner:loop")
+    /foreigner:akatsuki*|*"|foreigner:akatsuki")
       mkdir -p "$top/.foreigners-pov" && printf '%s\n' "$session" > "$marker" ;;
   esac
   exit 0

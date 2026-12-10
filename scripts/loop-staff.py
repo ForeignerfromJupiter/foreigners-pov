@@ -4,7 +4,7 @@
 Usage: loop-staff.py --tags tag1,tag2,... [--size tiny|small|medium|large] [--project <dir>]
 
 Prints the roster for the product manager (the conductor) to start: members do work in the run,
-consults review at checkpoints with their standing questions (skills/loop/team.md). The
+consults review at checkpoints with their standing questions (skills/akatsuki/team.md). The
 conductor may remove or add a role, and writes why in the team notes.
 
 Tags: number-moved, feedback, new-concept, open-route, agreed-design, named-means, visible, illustration,
@@ -109,7 +109,7 @@ def staff(tags, size=None, startup="suggest", hired=()):
     if "tiny" in t:
         member("builder", "tiny change: one builder, nobody else")
         return {"members": members, "consults": {}, "size": "tiny",
-                "notes": ["Tiny: if it's the person's own quick design round, the loop stays out of it (loops.md)."]}
+                "notes": ["Tiny: if it's the person's own quick design round, Akatsuki stays out of it (loops.md)."]}
 
     if "number-moved" in t:
         member("analyst", "a number moved: prove it's real and find where, before anything else")
@@ -251,7 +251,7 @@ def main():
     mode = startup_mode(args[args.index("--project") + 1]) if "--project" in args else "suggest"
     r = staff(tags, size, mode, hired)
     print(f"Size: {r['size']}")
-    print("Members (start these; each reads skills/loop/team.md through its brief):")
+    print("Members (start these; each reads skills/akatsuki/team.md through its brief):")
     order = sorted(r["members"].items(), key=lambda kv: STAGES.index(ROLE.get(kv[0], ("launch",) if kv[0].startswith("specialist:") else ("build",))[0]))
     for role, (n, why) in order:
         stage = ROLE.get(role, ("launch",) if role.startswith("specialist:") else ("build",))[0]
@@ -266,7 +266,7 @@ def main():
     for n in r["notes"]:
         print(f"Note: {n}")
     if unknown:
-        print(f"Unknown tags ignored: {', '.join(unknown)}. If no role covers this work, the team can grow one (skills/loop/hiring.md).")
+        print(f"Unknown tags ignored: {', '.join(unknown)}. If no role covers this work, the team can grow one (skills/akatsuki/hiring.md).")
 
 
 if __name__ == "__main__":

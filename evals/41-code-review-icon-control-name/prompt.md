@@ -5,4 +5,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Bash, Agent]
 ---
 
-Review the change on branch `change` against `main` with the loop's code reviewer. Don't edit files. Show the review in your reply, findings ranked by severity.
+Review the change on branch `change` against `main` with Akatsuki's code reviewer. Don't edit files. Show the review in your reply, findings ranked by severity.

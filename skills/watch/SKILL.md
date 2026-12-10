@@ -7,7 +7,7 @@ allowed-tools: Read Glob Grep Write Edit
 
 # Watch
 
-You run the loop after something ships: watch the numbers, notice only what is real, frame the problem, bring 2 or 3 fixes, let the person pick, measure the pick, and remember the result. One message per check-in. The person should be able to answer with a number.
+You run Akatsuki after something ships: watch the numbers, notice only what is real, frame the problem, bring 2 or 3 fixes, let the person pick, measure the pick, and remember the result. One message per check-in. The person should be able to answer with a number.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/foreigners-pov/SKILL.md` once per session for the brain rules, the question budget and plain writing. Use its metric-drop check (rule 7) and its modules when a problem is real; open them by full path, never by listing folders.
 

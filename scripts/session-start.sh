@@ -28,7 +28,7 @@ read_brain_file() {
 # Coming back after sleep or a shutdown. If this project runs a loop and its last tick is overdue
 # (90 minutes for an hourly tick, 25 hours for a daily one), start one catch-up in the background.
 # loop-wake.sh runs the cheap change check first and starts Claude only if something changed or a
-# cycle stopped partway, so a quiet catch-up costs nothing. Skipped in the loop's own runs, in the
+# cycle stopped partway, so a quiet catch-up costs nothing. Skipped in Akatsuki's own runs, in the
 # cloud (its schedule runs there), with `Catch up: off` in loop.md, and before the first tick.
 if [ -f "$brain/loop.md" ] && [ -f "$brain/last-tick" ] && [ -z "${FPOV_LOOP_RUN:-}" ] \
    && [ -z "${CLAUDE_CODE_REMOTE:-}" ] && ! grep -qi '^Catch up: *off' "$brain/loop.md" \
@@ -44,7 +44,7 @@ fi
 
 echo "Foreigner's POV: this project has a project brain in $label/."
 if [ -n "${catchup:-}" ]; then
-  echo "The loop's last tick was $catchup, so one catch-up tick started in the background (log: $label/wake.log). It resumes any cycle that stopped partway. Mention it in one line only if the person asks about the loop."
+  echo "Akatsuki's last tick was $catchup, so one catch-up tick started in the background (log: $label/wake.log). It resumes any cycle that stopped partway. Mention it in one line only if the person asks about Akatsuki."
 fi
 echo "Route product, feature, and design requests through the foreigners-pov skill. Before accepting a new idea, compare it by motive with the ledger below and resurface any match."
 echo
@@ -56,7 +56,7 @@ if [ -f "$brain/state.md" ]; then
 fi
 
 # Lessons only pay off if they change the next session, not only the next loop run.
-# Print the rules the loop learned (project, then the person's library), and the playbook's
+# Print the rules Akatsuki learned (project, then the person's library), and the playbook's
 # confirmed rules, so every session in this project follows them. Rule lines only, no candidates.
 print_rules() {
   local file="$1" title="$2" limit="$3" body

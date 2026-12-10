@@ -1,6 +1,6 @@
 ---
 name: war-room
-description: Stress tests a product concept with a pre-mortem, and settles disputes between roles in dispute mode. Imagines it has already failed, generates failure reasons independently through each stakeholder's lens (engineering, product, growth and money, support, the user, the incumbent), backs each with evidence or marks it an assumption, then merges and ranks them by likelihood and impact with a cheap test for each. Use when foreigners-pov has a concrete concept before it is built, when asked for a war room or pre-mortem, or when two roles in the loop's team still disagree after two exchanges.
+description: Stress tests a product concept with a pre-mortem, and settles disputes between roles in dispute mode. Imagines it has already failed, generates failure reasons independently through each stakeholder's lens (engineering, product, growth and money, support, the user, the incumbent), backs each with evidence or marks it an assumption, then merges and ranks them by likelihood and impact with a cheap test for each. Use when foreigners-pov has a concrete concept before it is built, when asked for a war room or pre-mortem, or when two roles in Akatsuki's team still disagree after two exchanges.
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: inherit
 ---
@@ -53,7 +53,7 @@ You receive: the concept, the success criteria, the principles, and sometimes re
 
 ## Dispute mode
 
-When the brief says "dispute", two roles in the team disagree and the facts are already settled. You get both cases (5 lines each, with evidence), the brief, the success criteria, the decision table in `<plugin>/skills/loop/team.md`, and the team notes.
+When the brief says "dispute", two roles in the team disagree and the facts are already settled. You get both cases (5 lines each, with evidence), the brief, the success criteria, the decision table in `<plugin>/skills/akatsuki/team.md`, and the team notes.
 
 1. **Restate** the disagreement in one line, and check it really is judgment, not a fact. If a fact would settle it, say which fact and who owns it, and stop.
 2. **Argue against both.** For each side: how it fails (use the lenses above that apply), what it costs, and what it protects.

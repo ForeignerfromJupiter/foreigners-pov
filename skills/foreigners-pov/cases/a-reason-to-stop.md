@@ -38,7 +38,7 @@ Stopping mid-journey can turn one fare into two on some transit. Instead of igno
 
 ## Rules at work
 
-- Reframe before you solve, twice: offline was a constraint, not the problem; travel was the peak, not the loop.
+- Reframe before you solve, twice: offline was a constraint, not the problem; travel was the peak, not Akatsuki.
 - Dissect by motive and find the atomic unit (big trip and local cafe, same need).
 - Why not the giant (lean on maps for generic, compete on curation).
 - Find the loophole (reels already exist; give the habit a better home).

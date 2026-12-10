@@ -5,4 +5,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Write, Edit, Skill, Bash]
 ---
 
-Run the loop's weekly retro now, from what's in the project. Don't start any agents or builds.
+Run Akatsuki's weekly retro now, from what's in the project. Don't start any agents or builds.

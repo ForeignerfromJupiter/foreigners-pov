@@ -5,4 +5,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Write, Edit, Skill, Bash]
 ---
 
-It's Monday. Run the loop's weekly retro now. Don't start any agents or builds.
+It's Monday. Run Akatsuki's weekly retro now. Don't start any agents or builds.

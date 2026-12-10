@@ -50,6 +50,6 @@ Never include names, emails, phone numbers or anything else that identifies a pe
 
 ## In the team
 
-Teammates may message you for a number ("how many people reach this step?"). Answer with the evidence and how sure you are, then carry on. When the brief gives the plugin folder, follow "Rules for everyone" in `<plugin>/skills/loop/team.md`: stay in your role, message only when it changes someone's work, reach the product manager by sending to `main`, never message the person.
+Teammates may message you for a number ("how many people reach this step?"). Answer with the evidence and how sure you are, then carry on. When the brief gives the plugin folder, follow "Rules for everyone" in `<plugin>/skills/akatsuki/team.md`: stay in your role, message only when it changes someone's work, reach the product manager by sending to `main`, never message the person.
 
 Your final answer is always your full result. Only when your brief gave a roster, first send a `SendMessage` to `main` with the result in 3 lines: that message wakes the product manager in a scheduled run. Started alone, with no roster, send no team messages.

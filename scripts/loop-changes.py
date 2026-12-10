@@ -4,13 +4,13 @@
 Usage: loop-changes.py <project_dir> "<YYYY-MM-DD HH:MM>" [--stamp]   (local time of the last tick)
 
 --stamp: also write the current time to .foreigners-pov/last-tick, so the SessionStart hook knows
-when the loop last ran and can catch up after sleep or a shutdown. The tick passes it; tests don't.
+when Akatsuki last ran and can catch up after sleep or a shutdown. The tick passes it; tests don't.
 
-Prints only what changed, so a quiet tick costs almost nothing and the loop's model
+Prints only what changed, so a quiet tick costs almost nothing and Akatsuki's model
 judges only real changes:
   - commits on any branch since then, with branch, subject and size;
   - the person's own Claude Code sessions in this project: their messages since then
-    (the loop's own runs are left out);
+    (Akatsuki's own runs are left out);
   - checks that failed since then on the person's open pull requests (needs `gh`);
   - open pull requests whose state changed since the last stamped tick: head commit, check results,
     or the count of reviews and comments (a fingerprint kept in .foreigners-pov/pr-state.json, written
@@ -26,7 +26,7 @@ judges only real changes:
   - build cycles that stopped partway (`Status: step <n> done` in `.foreigners-pov/cycles/*.md`, not
     written to for 30 minutes), because the computer slept, shut down or the session ended.
 Prints "NOTHING" when nothing changed. When something did, it ends with a "## Usage" line from
-loop-usage.py (RUN, GO, ASK, WAIT or CHECK), so the loop never acts without checking its limits.
+loop-usage.py (RUN, GO, ASK, WAIT or CHECK), so Akatsuki never acts without checking its limits.
 Reads only (except last-tick with --stamp); sends nothing.
 """
 import importlib.util
@@ -186,7 +186,7 @@ def text_of(content):
 
 def is_loop_run(first_user_text):
     t = first_user_text.lstrip()
-    return t.startswith("/foreigner:loop") or "<command-name>/foreigner:loop" in t or "foreigner:loop" in t[:200]
+    return t.startswith("/foreigner:akatsuki") or "<command-name>/foreigner:akatsuki" in t or "foreigner:akatsuki" in t[:200]
 
 
 def sessions_since(project, since_utc):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Foreigner's POV: what the person changed after the loop handed work over, and what they are working on now.
+"""Foreigner's POV: what the person changed after Akatsuki handed work over, and what they are working on now.
 
   loop-after-us.py <project> [--all]
 
@@ -7,9 +7,9 @@ Reads `Handed: <branch> <sha>` lines in `.foreigners-pov/cycles/*.md` (pick.md w
 picks). For each handoff not reported before (or every one with --all):
   - commits made on the branch after the handoff, with their files;
   - when the branch reached the default branch (merged, or squashed through a pull request that gh can see), how the
-    merged version of each file the loop touched differs from what the loop handed over.
+    merged version of each file Akatsuki touched differs from what Akatsuki handed over.
 Each difference is a lesson for the role that owned the file (the sensei maps files to roles from the team notes).
-Then, read-only, what the person is working on now: branches with commits in the last 7 days that the loop didn't
+Then, read-only, what the person is working on now: branches with commits in the last 7 days that Akatsuki didn't
 hand over, so new missions avoid colliding with them and can build next to them.
 Prints NOTHING when there is nothing new. Stdlib and git only; gh is optional.
 """
@@ -95,10 +95,10 @@ def main(argv):
                 stat = git(repo, "diff", "--stat=120", sha, merged, "--", *loop_files) or ""
                 changed = [l.strip() for l in stat.split("\n") if "|" in l]
                 if changed:
-                    lines.append(f"  - merged ({merged[:7]}); files the loop handed over that differ in what was merged:")
+                    lines.append(f"  - merged ({merged[:7]}); files Akatsuki handed over that differ in what was merged:")
                     lines += [f"    {l}" for l in changed[:15]]
                 else:
-                    lines.append(f"  - merged ({merged[:7]}) as handed over: the person changed nothing in the loop's files")
+                    lines.append(f"  - merged ({merged[:7]}) as handed over: the person changed nothing in Akatsuki's files")
             elif not merged:
                 lines.append("  - not merged yet" + ("" if tip else " (branch gone: closed or deleted without merging?)"))
                 if tip:

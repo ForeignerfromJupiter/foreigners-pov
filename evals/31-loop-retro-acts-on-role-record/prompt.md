@@ -5,4 +5,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Write, Edit, Skill, Bash]
 ---
 
-It's Monday: run the loop's weekly retro.
+It's Monday: run Akatsuki's weekly retro.

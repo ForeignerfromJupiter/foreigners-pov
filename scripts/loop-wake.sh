@@ -7,7 +7,7 @@
 # Otherwise starts one headless loop tick in the project. Schedule this with cron or launchd
 # instead of a scheduled Claude session (docs/setup.md). Reads the time of the last tick from
 # .foreigners-pov/last-tick (written here), so the check covers everything since the last real tick.
-# Also started by the SessionStart hook when the loop is overdue (after sleep or a shutdown), so a
+# Also started by the SessionStart hook when Akatsuki is overdue (after sleep or a shutdown), so a
 # lock keeps two catch-ups from running at once; a lock older than 2 hours is from a run that died.
 set -euo pipefail
 
@@ -36,8 +36,8 @@ fi
 
 cd "$project"
 printf '%s\n' "$now" > "$stamp"
-# Marks the run as the loop's own, so its SessionStart hook doesn't start another catch-up.
+# Marks the run as Akatsuki's own, so its SessionStart hook doesn't start another catch-up.
 export FPOV_LOOP_RUN=1
-claude -p "/foreigner:loop tick. The change check since $since already ran; its output follows, so don't run it again.
+claude -p "/foreigner:akatsuki tick. The change check since $since already ran; its output follows, so don't run it again.
 
 $changes" "$@"

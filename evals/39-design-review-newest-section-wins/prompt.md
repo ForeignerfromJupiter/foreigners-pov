@@ -5,4 +5,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Bash, Agent]
 ---
 
-Review the UI change on branch `change` against `main` with the loop's design reviewer, against the design source in `design/`. Don't edit files. Show the review in your reply.
+Review the UI change on branch `change` against `main` with Akatsuki's design reviewer, against the design source in `design/`. Don't edit files. Show the review in your reply.

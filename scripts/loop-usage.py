@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Foreigner's POV loop: may the loop spend now? Checked before every tick and every build.
+"""Foreigner's POV loop: may Akatsuki spend now? Checked before every tick and every build.
 
 Usage: loop-usage.py <project_dir> [--probe-file FILE]
 (loop-changes.py runs this itself whenever something changed.)
@@ -10,7 +10,7 @@ no tools, no connectors), and compares it with the limits in `.foreigners-pov/lo
   Limits: plan 5-hour 80% | plan weekly 80% | API $30 a day
 
   - On a plan (Pro, Max, Team): the 5-hour and weekly usage Claude Code reports.
-  - On an API key: the loop's own spend in `spend.md`, today (or this week if the line says
+  - On an API key: Akatsuki's own spend in `spend.md`, today (or this week if the line says
     "a week").
 
 Prints one line, first word:
@@ -20,7 +20,7 @@ Prints one line, first word:
   GO    a limit is reached but the person said run for this window.
   CHECK the check itself failed: run only what's cheap and read-only, and say so.
 
-The loop records asks and go-aheads in `spend.md` with the exact tokens this script prints,
+Akatsuki records asks and go-aheads in `spend.md` with the exact tokens this script prints,
 so a window is asked about once and a go-ahead lasts until that window resets.
 Reads only; never reads keys or credential files.
 """
@@ -150,7 +150,7 @@ def verdict(project, probe_file=None):
     summary = "; ".join(parts)
     if not over:
         return f"RUN {summary}"
-    # The window that resets last decides how long the loop waits.
+    # The window that resets last decides how long Akatsuki waits.
     name, _, reset, said = max(over, key=lambda o: o[2])
     token = f"usage {name} {reset}"
     if f"go-ahead {token}" in spend_md:

@@ -1,0 +1,1 @@
+{ "name": "tally", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.js", "dev": "npx -y serve -l 5175 ." } }

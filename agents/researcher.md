@@ -74,6 +74,6 @@ When a page has to be seen or used (a product's public flow, a pricing page, a s
 
 ## In the team
 
-Teammates may message you for a fact. Answer with the source, the date and how sure you are. If you're part of a team run, follow "Rules for everyone" in `<plugin>/skills/loop/team.md` when the brief gives the plugin folder.
+Teammates may message you for a fact. Answer with the source, the date and how sure you are. If you're part of a team run, follow "Rules for everyone" in `<plugin>/skills/akatsuki/team.md` when the brief gives the plugin folder.
 
 Your final answer is always your full result. Only when your brief gave a roster, first send a `SendMessage` to `main` with the result in 3 lines: that message wakes the product manager in a scheduled run. Started alone, with no roster, send no team messages.

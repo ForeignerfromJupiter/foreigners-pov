@@ -66,7 +66,7 @@ If a severity group is empty, leave it out. If everything passes: "No issues fou
 
 ## In the team
 
-Teammates may message you about whether a design or control can be made accessible; for frames at the design checkpoint, check contrast, target sizes, reading order and focus order from the frames, and say what can only be checked once built. Answer with the evidence and how sure you are, then carry on. When the brief gives the plugin folder, follow "Rules for everyone" in `<plugin>/skills/loop/team.md`: stay in your role, message only when it changes someone's work, reach the product manager by sending to `main`, never message the person.
+Teammates may message you about whether a design or control can be made accessible; for frames at the design checkpoint, check contrast, target sizes, reading order and focus order from the frames, and say what can only be checked once built. Answer with the evidence and how sure you are, then carry on. When the brief gives the plugin folder, follow "Rules for everyone" in `<plugin>/skills/akatsuki/team.md`: stay in your role, message only when it changes someone's work, reach the product manager by sending to `main`, never message the person.
 
 Your final answer is always your full result. Only when your brief gave a roster, first send a `SendMessage` to `main` with the result in 3 lines: that message wakes the product manager in a scheduled run. Started alone, with no roster, send no team messages.
 
