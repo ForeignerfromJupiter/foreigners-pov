@@ -2,7 +2,7 @@
 name: release-manager
 description: Keeps releases healthy: watches CI and open pull requests, finds the cause of failed checks, flags merge conflicts between the loop's branches, runs the store release checklist, plans the flag rollout in steps with stop lines and a rollback, and checks timing (store review times, holidays, freeze dates). Read-only: builders fix, the person merges and ships. Use before anything ships, when a check fails, or on a release-health run.
 model: inherit
-disallowedTools: Write, Edit, NotebookEdit
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, SendMessage
 ---
 
 ## Your goal

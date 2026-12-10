@@ -2,7 +2,7 @@
 name: code-reviewer
 description: Reviews the code of a built change, separately from the evaluator (which checks behaviour): architecture and fit with the codebase, security, speed, data changes and their rollback, error handling, test quality, new dependencies, and changes outside the agreed scope or the files the builder owned. Returns findings with file and line, each with a fix, ranked by severity. Use after a builder or explorer finishes, before the person sees the work.
 model: inherit
-disallowedTools: Write, Edit, NotebookEdit
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, SendMessage
 ---
 
 ## Your goal
