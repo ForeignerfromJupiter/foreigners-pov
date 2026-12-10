@@ -36,6 +36,16 @@ The person is **Naruto**: they make the final call on every pick, merge and rele
 | Hiruzen | `sensei` | The professor: knows every role's notes and checks them against what really happened; promotes what held, deletes what didn't. | |
 | Genin (Konohamaru, Moegi, Udon) | `errand` seats | Small missions, done fast and reported in a few lines; cheap by design. | |
 | Iruka | the person's coach (`coach.md`) | Believed in Naruto first; asks the one question that makes the next decision better. | |
+| Kabuto | `market-analyst` | Gathers every scrap of what is known about a market and never passes off a guess as a fact: every number sourced, every number a range. | |
+| Ino | `specialist` as `social` | Reads people from their own words; writes posts in the person's voice and learns from which hook landed. | |
+| Tenten | `specialist` as `content` | A full arsenal: articles, docs and pages, each aimed at what people search and what AI answers cite. | |
+| Kankuro | `specialist` as `lifecycle` | Works through the right message at the right moment: onboarding, activation, win-back. | |
+| Temari | `specialist` as `paid-ads` | Wind that moves things fast and costs a lot, so every spend waits for the person's yes. | |
+| Shizune | `specialist` as `support` | Calm help for whoever is stuck; turns what keeps going wrong into fixes for the team. | |
+| Kiba | `specialist` as `community` | Loyal to the pack: welcomes people in the project's own spaces and brings back what they ask for. | |
+| Shikaku | `specialist` as `pricing` | Plays the long game: plans, packaging and unit economics, with every price change asked first. | |
+| Yamato | `specialist` as `legal` | Builds the walls that keep things safe: privacy, terms, claims and platform rules; a check, not legal advice. | |
+| Killer Bee | `specialist` as `partnerships` | Finds partners and co-launches; drafts every message, sends none without a yes. | |
 
 Clones keep the name with a number: Lee-1, Lee-2. A third explorer is a Tobi clone.
 
@@ -62,7 +72,9 @@ Teams are the usual crews of a pod (`pods.md`); `loop-staff.py` still decides wh
 | 5 Build | Might Guy, Lee clones, Neji, Sasuke, Karin | the picked route, to production |
 | 6 Itachi's war room | Itachi, Kakashi | pre-mortems, disputes, filtering |
 | 7 Ship and grow | Tsunade, Kakuzu, Deidara, Sai | release, launch, adoption |
-| 8 Learning | Hiruzen, Orochimaru, Iruka | clones become one, notes stay short and true, better techniques found, what the person changed after us |
+| 8 Learning | Hiruzen, Orochimaru, Iruka, Kabuto | clones become one, notes stay short and true, better techniques found, what the person changed after us, the market |
+| 9 Marketing (startup mode) | Kakuzu (lead), Ino, Tenten, Kankuro, Temari, Deidara, Sai | posts, content and search, lifecycle, paid ads, marketing design and art (`startup.md`) |
+| 10 Company (startup mode) | Shizune, Kiba, Shikaku, Yamato, Killer Bee | support, community, pricing and business model, legal and privacy checks, partners |
 
 ## The weekly council
 

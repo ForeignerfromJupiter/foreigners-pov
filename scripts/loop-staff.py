@@ -8,7 +8,10 @@ consults review at checkpoints with their standing questions (skills/loop/team.m
 conductor may remove or add a role, and writes why in the team notes.
 
 Tags: number-moved, feedback, new-concept, open-route, agreed-design, named-means, visible, illustration,
-existing-users, launch, code, data, sensitive, many-findings, two-platforms, marketing, tiny.
+existing-users, launch, code, data, sensitive, many-findings, two-platforms, marketing, tiny,
+and startup work: market, social, content, lifecycle, paid-ads, support, community, pricing, legal, partnerships.
+Startup roles join only when the project's `Startup:` line (in .foreigners-pov/loop.md, read with --project)
+is suggest or auto; suggest is the default when there is no line. In suggest they draft a pick; nothing runs alone.
 named-means: the request names a control or a fix ("add a big red Cancel button") rather than a goal.
 It counts as open-route: one route builds the named means well, another aims at the cause the evidence shows.
 --project: looks for data files (data/, *.csv, analytics exports) and adds number-moved when it finds any.
@@ -22,7 +25,19 @@ DATA_HINTS = ("data", "analytics", "metrics", "exports")
 
 TAGS = ["number-moved", "feedback", "new-concept", "open-route", "agreed-design", "visible",
         "illustration", "named-means", "existing-users", "launch", "code", "data", "sensitive", "many-findings",
-        "two-platforms", "marketing", "tiny"]
+        "two-platforms", "marketing", "tiny"] + ["market", "social", "content", "lifecycle", "paid-ads", "support",
+        "community", "pricing", "legal", "partnerships"]
+STARTUP_ROLES = {
+    "social": "posts on the person's own accounts, in their voice",
+    "content": "content and search pages, cited by AI answers",
+    "lifecycle": "onboarding, activation and win-back messages",
+    "paid-ads": "an ads plan and creatives; every spend asks",
+    "support": "tickets and reviews into replies and fixes",
+    "community": "the project's own spaces",
+    "pricing": "plans, packaging, unit economics; changes ask",
+    "legal": "privacy, terms, claims and platform rules (a check, not legal advice)",
+    "partnerships": "partners and outreach, drafts only",
+}
 
 # role -> (stage, model at small, medium, large); stages run in this order.
 STAGES = ["understand", "design", "build", "check", "launch"]
@@ -45,6 +60,7 @@ ROLE = {
     "challenger": ("check", "Sonnet, medium", "Sonnet, high", "Opus, medium"),
     "release-manager": ("launch", "Sonnet, medium", "Sonnet, medium", "Sonnet, high"),
     "growth-marketer": ("launch", "Sonnet, medium", "Sonnet, high", "Opus, medium"),
+    "market-analyst": ("understand", "Sonnet, medium", "Sonnet, high", "Opus, medium"),
 }
 CONSULT_MODEL = "Haiku for a yes/no checklist, Sonnet medium when it must read a design or diff"
 CHECKPOINTS = {
@@ -63,9 +79,13 @@ CHECKPOINTS = {
 CAPS = {"tiny": (1, 0), "small": (3, 6), "medium": (6, 6), "large": (8, 8)}
 
 
-def staff(tags, size=None):
+def staff(tags, size=None, startup="suggest"):
     t = set(tags)
     members, consults, notes = {}, {}, []
+    asked = sorted(t & (set(STARTUP_ROLES) | {"market"}))
+    if asked and startup == "off":
+        t -= set(asked)
+        notes.append(f"Startup: off in loop.md, so {', '.join(asked)} left out.")
 
     def member(role, why, count=1):
         members[role] = (max(count, members.get(role, (0, ""))[0]), why)
@@ -136,6 +156,13 @@ def staff(tags, size=None):
     if "sensitive" in t:
         member("war-room", "sensitive area: a risk view at framing")
         member("researcher", "the rules for this area in the person's region")
+    if "market" in t:
+        member("market-analyst", "the market and the business: size as sourced ranges, competitors, pricing")
+    for r in sorted(t & set(STARTUP_ROLES)):
+        member(f"specialist:{r}", STARTUP_ROLES[r])
+    if t & set(STARTUP_ROLES):
+        consult("growth-marketer", "leads the marketing seats: one message, one plan")
+        notes.append(f"Startup: {startup}. " + ("Draft only: the work goes to the person as a pick." if startup == "suggest" else "Act inside startup.md; money and sensitive messages still ask."))
     if "many-findings" in t:
         member("challenger", "more than three findings: keep only the real ones")
     if "two-platforms" in t:
@@ -178,10 +205,24 @@ def data_files(project):
 
 
 def model_for(role, size):
+    if role.startswith("specialist:"):
+        return {"large": "Sonnet, high"}.get(size, "Sonnet, medium")
     if role not in ROLE:
         return "inherit"
     idx = {"tiny": 1, "small": 1, "medium": 2, "large": 3}[size]
     return ROLE[role][idx]
+
+
+def startup_mode(project):
+    """The project's Startup: line; suggest when there is none."""
+    try:
+        for line in open(os.path.join(project, ".foreigners-pov", "loop.md")):
+            if line.startswith("Startup:"):
+                v = line.split(":", 1)[1].strip().split()[0].lower()
+                return v if v in ("auto", "suggest", "off") else "suggest"
+    except OSError:
+        pass
+    return "suggest"
 
 
 def main():
@@ -197,12 +238,13 @@ def main():
             tags.append("number-moved")
     unknown = [x for x in tags if x not in TAGS]
     size = args[args.index("--size") + 1] if "--size" in args else None
-    r = staff(tags, size)
+    mode = startup_mode(args[args.index("--project") + 1]) if "--project" in args else "suggest"
+    r = staff(tags, size, mode)
     print(f"Size: {r['size']}")
     print("Members (start these; each reads skills/loop/team.md through its brief):")
-    order = sorted(r["members"].items(), key=lambda kv: STAGES.index(ROLE.get(kv[0], ("build",))[0]))
+    order = sorted(r["members"].items(), key=lambda kv: STAGES.index(ROLE.get(kv[0], ("launch",) if kv[0].startswith("specialist:") else ("build",))[0]))
     for role, (n, why) in order:
-        stage = ROLE.get(role, ("build",))[0]
+        stage = ROLE.get(role, ("launch",) if role.startswith("specialist:") else ("build",))[0]
         count = f" x{n}" if n > 1 else ""
         print(f"  - {role}{count} [{stage}; {model_for(role, r['size'])}]: {why}")
     if r["consults"]:

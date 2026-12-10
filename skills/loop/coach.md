@@ -37,6 +37,10 @@ With the weekly scorecard (`tick.md` section 7), at most 8 lines, plain words, f
 
 Once a month, on a decision that can be undone, send the options without the loop's pick and recommendation, and ask the person to pick first; then show the loop's pick and reasons. Record both in the journal. People who always see a recommendation first stop practising the judgment it replaces; this keeps it in use. Skip it when the decision is urgent or hard to undo.
 
+## You as a project
+
+The person can turn their own growth into a personal project they set up themselves (a learnings journal, a resume and LinkedIn kept current as drafts, a weekly LinkedIn plan). The coach owns it; the setup, the hard gate before any post and the private-words check are in `startup.md`, "You as a project (Iruka)". The loop never creates that project or links an account.
+
 ## Rules
 
 - Only the person's own decisions and results, never a lecture. No name-dropping: say what to do, not who said it.

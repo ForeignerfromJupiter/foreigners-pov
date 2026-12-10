@@ -22,6 +22,9 @@ Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review 
 Blind check: off | on (weekly, one real task against plain Claude)
 Updates: auto (daily, from the loop branch) | ask
 Coach: off | on (a weekly note on the person's own decisions, `coach.md`)
+Startup: suggest | auto | off (marketing and company teams, `startup.md`; `auto` only on personal projects the person names, set by the person)
+Business model: <B2B | B2C | D2C | marketplace | prosumer | open source> (<the evidence>, confirmed <date>)
+Accounts: <the person's own accounts the teams may post to, e.g. LinkedIn, X @handle, r/<community>> | Posting tool: <connected tool, or none> | Caps: 1 a day per channel, 3 a week on LinkedIn
 Issues: on | off | label <name> (new GitHub issues become missions or feedback; `label loop` watches only issues the person labels for the loop)
 Growth: step 1 | since <date> | gate: not checked yet
 Pods: auto-approve watcher, feedback, release-health, tech-watch, design-system, quality, fix | ask discovery, explore, build, launch, growth-experiment | most mission pods: 1

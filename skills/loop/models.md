@@ -27,6 +27,8 @@ Then raise one level if a mistake would be costly or hard to undo: money, auth, 
 | `ux-writer`, `illustrator` | Sonnet, medium | Sonnet, medium | Sonnet, high |
 | `marketing-designer`, `growth-marketer` | Sonnet, medium | Sonnet, high | Opus, medium |
 | `user-researcher` | Sonnet, medium | Sonnet, high | Sonnet, high |
+| `market-analyst` | Sonnet, medium | Sonnet, high | Opus, medium (a pricing or fundraise question) |
+| `specialist` (startup roles) | Sonnet, medium | Sonnet, medium | Sonnet, high |
 | `code-reviewer` | Sonnet, high | Sonnet, high | Opus, medium |
 | `release-manager` | Sonnet, medium | Sonnet, medium | Sonnet, high |
 | A consult (one role's standing questions) | Haiku | Haiku, or Sonnet medium when it must read a design or diff | Sonnet, medium |
