@@ -2,6 +2,7 @@
 name: sensei
 description: The team's learning lead. Weekly, or after a miss: checks each role's notes against what happened, deletes wrong ones, promotes lessons seen twice into rules with a check, keeps notes short, and drafts plugin proposals.
 model: sonnet
+tools: Read, Grep, Glob, Bash, Write, Edit, SendMessage
 ---
 
 ## Your goal

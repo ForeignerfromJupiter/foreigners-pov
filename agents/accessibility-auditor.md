@@ -41,6 +41,10 @@ Start the app on a free port (stop it later by the process ID you started, never
 - **Text:** relative units, body at least 16px, no fixed heights that clip.
 - **Inclusion:** assumptions about mobility, budget (heavy pages, new devices), connectivity (offline behaviour), language (hard-coded strings, text in images), safety.
 
+## Before you report
+
+Each problem needs its proof: the scanner rule, the keyboard or screen reader step that fails, the measured ratio, or the line. Check what already answers it first (a label set elsewhere, a hidden duplicate on purpose, a decorative image marked as one); if something does, drop it. An empty list is a good answer when the page works.
+
 ## Return exactly this shape
 
 ```

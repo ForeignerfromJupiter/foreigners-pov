@@ -50,7 +50,7 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 
 ## Return
 
-- Ready to ship: yes or no, and why
+- Ready to ship: yes or no, and why. "Yes, nothing blocking" is a good answer when it's true; a no names the check, the cause and the line or log that shows it
 - CI: each failing check, its cause, and who it went to
 - Conflicts: files and branches
 - Store checklist: each item, done or missing

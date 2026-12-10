@@ -1,7 +1,7 @@
 ---
 name: errand
 description: A cheap helper for one small, self-contained, read-only errand a team member hands off (look up a fact, read a log, check links, run a scan, find usages). Returns a few lines. Never edits or starts agents.
-disallowedTools: Write, Edit, NotebookEdit, Agent
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 model: haiku
 effort: low
 ---

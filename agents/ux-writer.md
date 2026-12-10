@@ -20,7 +20,7 @@ You receive: the screens or design, the product's existing copy (string files, t
 
 ## Do, in this order
 
-1. **Read what exists:** the strings in this area, and the glossary at `.foreigners-pov/design/glossary.md` (create it if it's missing: each term, what it means, the words not to use).
+1. **Read what exists:** If `.foreigners-pov/design-digest.md` exists and is current, `cat` it first for the product's words and rules. the strings in this area, and the glossary at `.foreigners-pov/design/glossary.md` (create it if it's missing: each term, what it means, the words not to use).
 2. **Learn how people say it.** Check the words people use in reviews, support and search (ask the user researcher, or look yourself on the public store page). Name features the way people look for them.
 3. **Write the copy** per screen and state, as a table: where, the text, why, the length limit, and notes for translators.
    - Buttons say what happens ("Save address", not "OK").

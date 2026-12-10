@@ -72,7 +72,7 @@ Send only what changes what the person does today: a pick waiting, a usage pause
 - One line in `spend.md`: time, what ran, and for a loop that fired, `loop=<name> fired first=<yes if the person hadn't already seen it, from their messages> taken=<yes once they act on it>`, then the cost: the measured figure from the agents' results when they report one, otherwise an estimate marked `est.` (a quiet tick about $0.20; a read-only run $0.50 to $2; a build about $3 per variant; use a reported cost if there is one).
 - A run that did work writes a run report (`learn.md`, section 7).
 - Every tick, with `Share: auto`: if `lessons/pending.md` or a run report hasn't been shared yet, share it now, whichever run wrote it.
-- If the person isn't in the session and nothing needs them, the output is one line.
+- If the person isn't in the session and nothing needs them, the output is one line. When checks were blocked, add at most one more line that names all of them together and what to allow (for example: "Not checked: pull requests and commits; allow `gh auth login` and git."), never a sentence per check.
 
 ## 7. Once a week: scorecard and retro
 

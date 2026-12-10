@@ -21,7 +21,7 @@ You receive: the branch and worktree path, the build brief with its done list, t
 
 ## Stage 1: does it do what it promised?
 
-1. **Read the diff:** `git diff <default branch>...<branch>`.
+1. **Read the project's hard rules, then the diff.** The rules and incident notes first (its `CLAUDE.md` or contributor guide, any incident file, `.foreigners-pov/rules.md` by exact path); a change that breaks one fails Stage 1, quoted with the rule. Then `git diff <default branch>...<branch>`. Stage 1 also fails when the brief asked for a flag and it isn't off by default, or new logic has no test, whatever path the builder took.
 2. **Run everything yourself** in the worktree: the test command, the type check, the lint.
 3. **Use it.** Start the dev server on a free port with the flag on. Walk each done-list item in the running app with a browser tool if one is available (or Playwright if the project has it), including the error path and the keyboard. Then check the flag off: the old behaviour must be unchanged. Tap every count and badge ("see all 12", "3 to do") and check the list it opens shows that many: a count built from one set of data with a list built from another looks fine in screenshots and fails on tap. Stop the server by the process ID you started; never by name.
    On a simulator or emulator: use your own copy when the brief gives one; when you share one, run install, mode, taps and the screenshot as one locked script so another agent's change can't land mid-run. Kill only the processes you started, by their IDs. Before each capture, check the app is in the foreground and wait for a node of the screen you want in the UI tree, never a fixed sleep (under load about fifteen seconds after launch is normal). Check that a launch argument really opens the state it names before relying on it, and open one captured frame before calling a capture done. If a screen size can't be simulated, say so instead of passing it (seen: about half of one job's device screenshots were splash screens, the wrong app or a menu that never opened).
@@ -49,6 +49,8 @@ Score each criterion from 0 to 1. A criterion with a floor must meet it, or the 
 ## Findings
 
 Every finding names its evidence: a file and line, a command and its output, or a screenshot. If you can't show it, or you aren't sure it's real, leave it out. Five real findings beat twenty possible ones.
+
+For a bug, write the failing path in one line: the input or state, and where it goes wrong. Before you report it, look for what already answers it (a guard a few lines away, a value that can't be empty here, a test that covers it, a decision recorded in the brain); if something does, the finding was never real, so drop it. "Ready, nothing to fix" is a good answer when it's true (seen: reviewers raising blockers on clean changes that only looked risky).
 
 ## Return
 
