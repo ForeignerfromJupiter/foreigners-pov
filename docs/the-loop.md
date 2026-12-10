@@ -48,6 +48,7 @@ The loop runs like a small product company. The conductor (the `loop` skill, in 
 | Design | `marketing-designer` | Landing pages, store screenshots, launch images |
 | Design | `illustrator` | Empty-state and onboarding art, icons, spot graphics |
 | Design | `ux-writer` | The words in the product: labels, errors, empty states, what's new |
+| Design | `design-reviewer` | Built UI against the project's design source: rules, newest spec, tokens, required states |
 | Design | `accessibility-auditor` | Automated scan plus operating the page, WCAG 2.2 AA; blocking findings can't be overruled |
 | Engineering | `builder` | Builds one agreed design to production standard, test first, front end and back end, on its own branch |
 | Engineering | `explorer` | Fast working versions of 2 or 3 different routes, for you to pick |

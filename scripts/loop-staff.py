@@ -41,6 +41,7 @@ ROLE = {
     "evaluator": ("check", "Sonnet, high", "Sonnet, high", "Opus, high"),
     "code-reviewer": ("check", "Sonnet, high", "Sonnet, high", "Opus, medium"),
     "accessibility-auditor": ("check", "Sonnet, medium", "Sonnet, high", "Sonnet, high"),
+    "design-reviewer": ("check", "Sonnet, medium", "Sonnet, medium", "Sonnet, high"),
     "challenger": ("check", "Sonnet, medium", "Sonnet, high", "Opus, medium"),
     "release-manager": ("launch", "Sonnet, medium", "Sonnet, medium", "Sonnet, high"),
     "growth-marketer": ("launch", "Sonnet, medium", "Sonnet, high", "Opus, medium"),
@@ -54,6 +55,7 @@ CHECKPOINTS = {
     "product-designer": "framing, built",
     "visual-designer": "built",
     "accessibility-auditor": "design, built",
+    "design-reviewer": "built",
     "code-reviewer": "built",
     "release-manager": "before ship",
     "war-room": "framing",
@@ -109,6 +111,7 @@ def staff(tags, size=None):
             consult("visual-designer", "check the built screens against the system")
         consult("ux-writer", "the words on every screen")
         member("accessibility-auditor", "people see it: scan and operate every state")
+        member("design-reviewer", "built UI against the project's design source")
         consult("product-designer", "all states, another way")
     if "illustration" in t:
         member("illustrator", "art is needed")
@@ -147,7 +150,7 @@ def staff(tags, size=None):
     if members.get("analyst") is None and ("code" in t or "agreed-design" in t or "open-route" in t):
         consult("analyst", "tracking and the guardrail")
 
-    working = sum(n for r, (n, _) in members.items() if r not in ("evaluator", "challenger", "accessibility-auditor", "code-reviewer"))
+    working = sum(n for r, (n, _) in members.items() if r not in ("evaluator", "challenger", "accessibility-auditor", "code-reviewer", "design-reviewer"))
     if not size:
         size = "small" if working <= 2 else "medium" if working <= 5 else "large"
     cap_w, cap_c = CAPS[size]

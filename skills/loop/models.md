@@ -32,6 +32,7 @@ Then raise one level if a mistake would be costly or hard to undo: money, auth, 
 | A consult (one role's standing questions) | Haiku | Haiku, or Sonnet medium when it must read a design or diff | Sonnet, medium |
 | `evaluator` | Sonnet, high | Sonnet, high | Opus, high (also any comparison of variants) |
 | `accessibility-auditor` | Sonnet, medium | Sonnet, high | Sonnet, high |
+| `design-reviewer` | Sonnet, medium | Sonnet, medium | Sonnet, high |
 | `challenger` | Sonnet, medium | Sonnet, high | Opus, medium |
 | Library scrub and identifiability check | Sonnet, high | Sonnet, high | Opus, medium |
 | Framing, the pick, the improve run's diagnosis | Opus, high | Opus, high | Opus, high |

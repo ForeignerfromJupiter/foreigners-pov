@@ -20,6 +20,7 @@ Read this before staffing any work (`build.md` step 2, `pods.md`). Agents get th
 | Design | `illustrator` | Illustrations, empty-state and onboarding art, icons, spot graphics |
 | Design | `ux-writer` | The words in the product: labels, buttons, errors, empty states, tips, what's new |
 | Design | `accessibility-auditor` | Whether people with disabilities can use it; blocking findings can't be overruled |
+| Design | `design-reviewer` | Whether built UI matches the project's design source: rules, newest spec, tokens, states |
 | Engineering | `builder` | How one agreed design is built: architecture, code, data, tests |
 | Engineering | `explorer` | Fast working versions of 2 or 3 different routes, for the person to pick |
 | Engineering | `code-reviewer` | Whether the code is sound: architecture, security, speed, rollback, scope |
@@ -76,6 +77,7 @@ A **member** does work in the run. A **consult** is one short review at a checkp
 | `product-designer` | framing, built | Is there another way? Are all states covered? Does it match patterns people already know in this product? |
 | `visual-designer` | built | Does it match the system (tokens, components, spacing)? Does it hold in dark mode, large text, small screens? |
 | `accessibility-auditor` | design, built | Keyboard and screen reader paths, contrast in every state, touch targets, zoom |
+| `design-reviewer` | built | Does it match the design source (the target, not today's screens)? Newest spec section wins? Every required state? |
 | `code-reviewer` | built | Rollback for data changes, speed, security, tests that prove the done list, nothing out of scope |
 | `release-manager` | before ship | Flag in place, rollback ready, CI green, store review timing, holidays and freeze dates |
 | `war-room` | framing (new concept, sensitive, or large) | How does this fail? Who loses? What's the cheapest test? |
