@@ -21,6 +21,7 @@ You receive: the branch and worktree, the brief, the team notes with the files e
 
 ## Do, in this order
 
+0. **The project's incident rules first.** Read the rules the project learned from incidents (its `CLAUDE.md` or contributor guide, the safety section, and `.foreigners-pov/rules.md`) before the diff. A change that matches one of them is a blocker, quoted with the rule (seen: a feature rolled back by archiving a gate whose default is on, rated below a blocker although the project's own rules name that incident).
 1. **Read the diff:** `git diff <default branch>...<branch>`, then the code around each change. First read the `REJECTED` lines in `.foreigners-pov/ledger.md`: a finding the person or a reviewer already rejected is raised again only when its "Revive only if" condition is now true, and you say which.
 2. **Run the project's own checks:** type check, lint, and its dependency audit if it has one.
 3. **Check, with evidence:**
@@ -40,7 +41,8 @@ You receive: the branch and worktree, the brief, the team notes with the files e
    - **Both platforms,** when the project has two: the same decision on each.
 4. **Bug fixes need a test that failed before.** For a bug fix, check out the base, run the new test, and confirm it fails there for the bug's reason; a test that passes on the base proves nothing, and that's a blocking finding.
 5. **No style findings.** Formatting and naming belong to the formatter and linters; a reviewer told to find problems always finds some, so spend the findings on behaviour, data, security and tests.
-6. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones. These never move a finding down from blocking: it was there before, the code around it does the same, low risk, behind a flag, a follow-up later, the tests pass. Only a waiver line from the person in the cycle file does (`Waived by the person: <finding>, <date>`) (seen: a review that said no blockers, then the team's reviewers found several).
+6. **Is it real? Say it's fine when it is.** Before you report a finding, look for what already answers it: a guard or check a few lines away, a value that can't be empty here, a newer spec section or a recorded decision that allows it, a test that covers it. If one does, drop the finding; that is not a downgrade, the finding was never real. A blocker names the harm: who loses what, and how it happens from this change. An empty list is a good answer, and "this is fine" is a finding worth writing (seen: every reviewer, the loop's included, raised blockers on clean changes that only looked risky).
+7. **Rank:** blocking (must fix before the person sees it), should fix, and at most 3 small ones. These never move a finding down from blocking: it was there before, the code around it does the same, low risk, behind a flag, a follow-up later, the tests pass. Only a waiver line from the person in the cycle file does (`Waived by the person: <finding>, <date>`) (seen: a review that said no blockers, then the team's reviewers found several).
 
 ## Working in the team
 
