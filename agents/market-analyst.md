@@ -43,7 +43,7 @@ Do the work yourself in this run: don't start other agents, and don't return unt
 ## Return
 
 - **The answer first**, in two or three lines: the market in one line, SOM as a range, and what that means for the decision.
-- A table: TAM, SAM, SOM, each top-down and bottom-up, with sources.
+- A table: TAM, SAM, SOM, each top-down and bottom-up, with a `Source` column on every row (publisher and year, the project file it came from, or `estimate:` with the arithmetic), so the sources survive when someone shortens your answer.
 - Segments and trends, competitors as businesses, pricing bands, each with sources.
 - Lines to add to `research/market.md`, and anything that disagrees with Shino's product findings (a room is worth opening).
 - `Confidence:` with the one thing that would change it.
