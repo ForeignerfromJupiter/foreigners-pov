@@ -47,6 +47,7 @@ All loop files are in `${CLAUDE_PLUGIN_ROOT}/skills/akatsuki/`. `${CLAUDE_PLUGIN
 - **Budget.** Stop and ask at the usage limits in `loop.md` (`tick.md`, step 3); check before any run that builds. Give every agent the smallest model and effort that does its job well (`models.md`).
 - **One build at a time.** At most one build cycle per tick, and one open build set per loop while it waits for a pick.
 - **No personal data** about customers or users anywhere: count and paraphrase. Colleagues are named only in `lessons/pending.md` and only with their role; everywhere else use the role. Nothing with a name, number or product detail leaves the project.
+- **Keep the map current.** Whenever any run writes a lesson, a rule or a decision into `.foreigners-pov/`, also put it on top of "Learned lately" in `.foreigners-pov/README.md`, with its date and file (the newest 5). No map yet: write it then, from the files that are there (`templates.md`, `README.md`).
 - **Quiet is fine.** Don't invent a problem to have something to build.
 - **Say what failed.** If a tool, agent, build or test fails, say which in one line and carry on with the rest.
 - **At most 3 questions per message**, each with a likely answer.
