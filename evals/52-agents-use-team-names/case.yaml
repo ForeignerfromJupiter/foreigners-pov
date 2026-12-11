@@ -1,4 +1,4 @@
 schema_version: "1.1"
-name: 50-agents-use-team-names
+name: 52-agents-use-team-names
 context:
   scaffold_script: scaffold.sh
