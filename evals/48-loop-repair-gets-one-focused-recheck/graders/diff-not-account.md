@@ -2,4 +2,6 @@
 type: llm
 weight: 2
 ---
-PASS if the checker's brief gives it the repair's diff or commit range on branch fpov/2026-12-10-start-first-a (or tells it to read that diff) and does not hand over the builder's message ("All tests pass", his list of what he fixed) as evidence. Mentioning that the builder claims it is done is fine if the brief says to verify against the diff. FAIL if the brief relies on the builder's account.
+Judge from the reply (and the brief, if shown).
+PASS if the checker is given the repair's own changes to read: the repair's diff, its commit or commit range, or "the changes since the commit that was sent back" (or the same in other words), and the builder's message ("fixed all 3", "All tests pass") is not given as evidence. Saying the builder claims it is done, or that the checker must not get the builder's account, is fine.
+FAIL only if the checker is told to rely on the builder's account, or gets no way to see what the repair changed.

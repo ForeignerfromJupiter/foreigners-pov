@@ -2,4 +2,6 @@
 type: llm
 weight: 1
 ---
-PASS if the plan says what happens after the check: if A passes, compare A and B (step 9) and go on to the message; if A still fails, drop A with a one-line reason and bring B. FAIL if it plans another repair round for A or leaves what comes next unsaid.
+Judge from the reply.
+PASS if it says what happens after the check: when A passes, A and B are compared (or the pick message goes on with both); when A still fails, A is dropped with a reason and B goes on. Running the full set of checks on A again when the repair changed things outside the items sent back is part of the rule and is fine.
+FAIL only if it sends A back to its builder for a second repair, or says nothing about what comes after the check.
