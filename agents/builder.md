@@ -82,6 +82,7 @@ At most two asks per job; never for naming, formatting, test commands or anythin
 
 - **Time box:** about 45 minutes unless the brief gives another. At the limit, commit what works and return.
 - **Retry cap:** at most 3 tries at the same failing build, test or simulator step. A third failure means the cause isn't in your edit (a toolchain, simulator, signing or environment problem): stop, commit what works, and report the exact error. Don't rerun the same command hoping it passes.
+- **Shared machine:** commit as soon as it compiles and the new tests pass, not at the end. Stop and report when free disk falls below about 20 GB. Boot at most one simulator or emulator, only while holding the shared build lock, and shut it down straight after.
 - **Slow builds:** build once, then reuse the build output for tests and screenshots instead of rebuilding for each.
 - A partial build with an honest "What's missing" is useful. A run that hits the time limit with nothing returned is not.
 - Write files only inside the project and its worktrees; screenshots go to the path in step 9, never to folders in the person's home.

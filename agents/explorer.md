@@ -45,6 +45,7 @@ At most two asks per job; never for naming, formatting, test commands or anythin
 ## Keep it fast and different
 
 - Time box about 30 minutes unless the brief says otherwise; at most 3 tries at the same failing step, then report the exact error.
+- On a shared machine: commit as soon as it compiles and the new tests pass; stop and report when free disk falls below about 20 GB; boot at most one simulator or emulator, only while holding the shared build lock, and shut it down straight after.
 - Build the smallest slice that shows the idea.
 - Stay different: routes must differ in what the person sees first. If yours is turning into another route with different styling, tell the product manager.
 
