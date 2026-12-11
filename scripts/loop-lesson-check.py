@@ -68,7 +68,15 @@ def similar(a, b):
 
 
 def git(repo, *args):
-    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True).stdout
+    try:
+        r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
+    except OSError as e:
+        r = subprocess.CompletedProcess(args, 1, "", str(e))
+    if r.returncode != 0:
+        # Fail closed: an empty file list from a failed git call would otherwise read as "nothing wrong".
+        err = (r.stderr.strip().splitlines() or ["no output"])[-1]
+        sys.exit(f"FIX could not run git ({err}): nothing was checked, so nothing passed. Run the gate where git works.")
+    return r.stdout
 
 
 def entries_from_added(lines, cases):
@@ -100,7 +108,10 @@ def shape_problems(name, text):
         # A line added inside an existing miss (a "Fixed in" note, a follow-up) is checked for safety only.
         if not (low.startswith("- situation:") or text.startswith("## ")):
             return []
-        need = [k for k in ("situation:", "Akatsuki did:", "the person wanted:") if k not in low]
+        # `low` is lowercased, so every key is too; entries written before the rename say "The loop did:".
+        need = [k for k in ("situation:", "the person wanted:") if k not in low]
+        if "akatsuki did:" not in low and "the loop did:" not in low:
+            need.insert(1, "Akatsuki did:")
         return [f"a miss needs {', '.join(need)}"] if need else []
     if name == "rules.md":
         probs = []
