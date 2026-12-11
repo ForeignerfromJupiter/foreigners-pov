@@ -11,6 +11,7 @@ The desk lives on this computer in `~/.foreigners-pov/desk/`. It is never in a r
 - `waiting.md`: what other people owe the person or the team, with dates.
 - `seen.md`: where each source was last read (a time or an id), so each sweep reads only what's new.
 - `done.md`: closed items, kept 30 days, then deleted.
+- `README.md`: the map, in the shape of the project map (`templates.md`): these files, the projects in `Projects`, what the desk learned lately (a sender that's always noise, a group that always matters), and what waits for the person.
 
 `desk.md`, written once with the person at setup and kept current:
 ```

@@ -19,6 +19,8 @@ When a 16th rule arrives, merge it with a close one or retire the weakest (fewes
 
 **2. Looked up when needed.** `decisions.md`, `learnings.md`, `ledger.md` details, `toolbox.md`, playbook candidates, loop files, cycle files, `lessons/pending.md`, and the library's other files. Find the entries that fit by searching (the feature's name, the screen, the kind of problem), and read those entries, never the whole file.
 
+**The map.** `README.md` in `.foreigners-pov/` lists every file there and what it's for, then the newest 5 lessons and what waits for the person (`templates.md`). Whenever any run writes a lesson, a rule or a decision, put it on top of the map's "Learned lately" with its date and file; whenever a file is added or removed, fix the list. No map yet: write it then.
+
 **3. Archived.** `.foreigners-pov/archive/`, with `archive/index.md` holding one line per archived item. Nothing is deleted: git and the archive keep it, but no run reads it unless asked.
 
 ## What to keep, and what to let go

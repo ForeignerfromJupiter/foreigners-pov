@@ -57,6 +57,7 @@ if [ -f "$brain/loop.md" ] && [ -f "$brain/last-tick" ] && [ -z "${FPOV_LOOP_RUN
 fi
 
 echo "Foreigner's POV: this project has a project brain in $label/."
+[ -f "$brain/README.md" ] && echo "Its map, with what was learned lately, is $label/README.md: read it before opening other files there."
 if [ -n "${catchup:-}" ]; then
   echo "Akatsuki's last tick was $catchup, so one catch-up tick started in the background (log: $label/wake.log). It resumes any cycle that stopped partway. Mention it in one line only if the person asks about Akatsuki."
 fi

@@ -2,6 +2,28 @@
 
 Files Akatsuki keeps in `.foreigners-pov/`. Copy the shape; fill only what you know.
 
+`README.md`, the map: the first file anyone opens, the person or any AI (Claude, another assistant, a local model), to find their way without reading everything. At most 40 lines. Rewritten whenever a file is added or removed, and its "Learned lately" whenever a lesson is written (`tick.md`, step 6):
+```
+# <product>: project memory
+
+Start here. One line per file: what it holds and when to read it.
+
+## Map
+- `state.md`: the one number, the success criteria, what's parked. Read first.
+- `rules.md`: what this project has learned to always or never do.
+- `playbook.md`: how the person decides, confirmed and candidate.
+- `decisions.md`: what was decided, by whom, why.
+- `inbox.md`: what waits for the person. `board.md`: what the team is doing.
+- `loop.md`: settings. `toolbox.md`: connected tools. `spend.md`: cost per run.
+- <every other file and folder here, one line each>
+
+## Learned lately
+- <date>: <the newest lesson, one line, where it is kept> (the newest 5; older ones live in their files)
+
+## Waiting on the person
+- <top 3 from inbox.md, one line each, or "nothing">
+```
+
 `loop.md`:
 ```
 # Loop settings
@@ -19,7 +41,7 @@ Mode: prototype | live | both (per feature)
 Sessions: on (read the person's Claude Code sessions in this project for corrections and picks) | off
 Context: <sources read, e.g. Granola, Google Calendar, Linear> | Brief: daily before the first meeting | off
 Library: ~/.foreigners-pov/library/ | Share: auto <owner/private-repo> | review <owner/private-repo> | paste | Last shared: <date>
-Blind check: off | on (weekly, one real task against plain Claude)
+Blind check: on (weekly, one real task against plain Claude; on by default for the first 2 weeks, then the person's choice) | off
 Updates: auto (daily, from the `akatsuki` branch) | ask
 Coach: off | on (a weekly note on the person's own decisions, `coach.md`)
 Startup: suggest | auto | off (marketing and company teams, `startup.md`; `auto` only on personal projects the person names, set by the person)

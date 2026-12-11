@@ -147,9 +147,11 @@ Also count, from the person's sessions and the reviews, the signs that matter mo
 
 **Judge it in 10 days, not months.** Day 1: the back-test. Days 1 to 10: the counts above, and two blind checks in the first week (the person can also say "blind check" on any task to run one). On day 10, give a plain verdict: keep, narrow (which loops to pause), or stop. Keep only if repeat mistakes are falling and it wins or ties the blind checks for less than it costs. Then check again every two weeks. The person shouldn't pay for a loop that isn't earning it.
 
-### Blind check against plain Claude: weekly, when switched on
+### Blind check against plain Claude: weekly, on by default for the first 2 weeks
 
 The real test of Akatsuki is the person's own work, judged by the person. Once a week (twice in the first week, and whenever the person says "blind check"), take one real task Akatsuki did: a diagnosis, a decision, or a build brief. Give the same task, files and code to a `general-purpose` agent briefed with only the task, told not to use this plugin's skills or read `.foreigners-pov/` or the library. Show the person both answers as A and B, in random order, without saying which is which, and ask which they'd use. Record won, tied or lost in the scoreboard. It costs one extra agent run a week, so it runs only when `loop.md` says `Blind check: on`.
+
+Why it's on at the start: more agents don't by themselves make better work, least of all in design and strategy, where the person's judgment at the right moment counts for more. Until the team has beaten plain Claude on the person's own work, every role it adds is unproven. After 2 weeks, tell the person the wins, ties and losses in one line and ask whether to keep it on. A team that loses or ties most checks gets fewer roles on that kind of work, not more.
 
 ### Share: how lessons and reports leave the project
 
