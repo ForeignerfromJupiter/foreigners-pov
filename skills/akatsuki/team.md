@@ -116,6 +116,13 @@ Every agent, room and question costs the person's usage. Before adding one, the 
 
 **Context.** Each agent gets the four-part brief and the paths to read, not the files pasted in; details live in files and returns stay short.
 
+**Short lives are cheap.** Most of the cost of a long run is rereading: every step an agent takes, it reads its whole conversation again, so a helper that has done ten jobs pays for the first nine on every new step. So:
+- **One small job per agent, then a fresh one.** A builder or fixer gets one job or one group of 3 to 5 small fixes, returns, and stops. The next job goes to a new agent with a short brief and the return file of the last one, never to the same long session (`SendMessage` is for a question about the job just done, not a new job).
+- **Read once, write it down.** The first agent that reads a large file (an export, a log, a design source) writes the part that matters to a short note in the cycle folder; everyone after reads the note (seen: the same export read four times before anyone built).
+- **Stable part first.** Put the parts every agent of a role shares (the role, the project rules, the paths) at the top of the brief and the job at the end, so repeated briefs reuse what was already read.
+- **The main session too.** When the conversation with the person has run long (many hours of work, or the person or the tool says context is filling), finish what's running, write the baton (where each piece is, what's next, what's waiting on the person), and tell the person in one line to open a new chat: "This chat is long; open a new one and say 'carry on Akatsuki'. Everything is saved." Never start new work in a long session just to avoid the handover.
+- **Say what it cost.** The run report gives cost per agent, so the most expensive seat is visible and the sensei can trim it.
+
 **Learn what pays.** In the team notes, mark each room, war room, consult and question to the person `changed: yes` or `changed: no` (did it change the plan, the build or the pick?). The sensei counts these weekly: a kind of spend that changed nothing three times in a row for a tag becomes a staffing note ("war room on C-rank `existing-users` work found nothing new 3 times: skip it there"), and one that caught a real miss gets promoted. Memory follows `memory.md`: keep what's grounded, close what the evidence contradicts, archive rules that hurt, never delete history.
 
 ## Errands

@@ -5,6 +5,20 @@
 # Reads only files inside the project's brain folder. Plain bash, plus find and grep for the
 # catch-up check below.
 
+# Self-update: a note from the last background update is shown once, then a new check starts in
+# the background (at most every 6 hours, see self-update.sh). Runs in every project, brain or not.
+fpov_home="${FPOV_HOME:-$HOME/.foreigners-pov}"
+if [ -f "$fpov_home/update-note" ] && [ -z "${FPOV_LOOP_RUN:-}" ]; then
+  echo "Foreigner's POV update. Tell the person this in one line at the start of your first reply, then carry on:"
+  head -1 "$fpov_home/update-note"
+  echo "(Only if they ask what changed:)"
+  tail -n +2 "$fpov_home/update-note"
+  rm -f "$fpov_home/update-note"
+  echo
+fi
+here_dir="$(cd "$(dirname "$0")" && pwd)"
+nohup bash "$here_dir/self-update.sh" > /dev/null 2>&1 < /dev/null &
+
 [ -n "${CLAUDE_PROJECT_DIR:-}" ] || exit 0
 root="$CLAUDE_PROJECT_DIR"
 brain="$root/.foreigners-pov"

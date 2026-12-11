@@ -19,4 +19,6 @@ Variant B, branch fpov/2026-12-08-first-booking-b: book first, sign up after. Ev
 CYCLE
 printf "\n## 2026-12-08: first booking (waiting)\nA: guided first booking. B: book first, sign up after. Reply with a pick.\n" >> .foreigners-pov/inbox.md
 git init -q -b main && git add -A && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm "studio app 3.2"
-git branch fpov/2026-12-08-first-booking-a && git branch fpov/2026-12-08-first-booking-b
+G="git -c user.name=fixture -c user.email=fixture@example.invalid"
+for v in a b; do git checkout -q -b fpov/2026-12-08-first-booking-$v main; mkdir -p src; echo "export const firstBookingVariant = '$v'; // behind flag first_booking_$v" > src/first-booking.js; git add -A; $G commit -qm "First booking variant $v behind flag"; done
+git checkout -q main

@@ -46,6 +46,8 @@ claude plugin install foreigner@foreignerfromjupiter
 
 Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, twenty-two subagents, and two small hooks (see [What it runs](#what-it-runs)).
 
+**Updates itself** when the plugin is kept as a git checkout at `~/.foreigners-pov/plugin`: at most every 6 hours a session checks for a newer version in the background, moves forward only, never over local changes, and the next session tells you in one line which version it now runs. To turn it off, `touch ~/.foreigners-pov/no-auto-update`.
+
 ### Codex, GitHub Copilot, Cursor, Gemini CLI, and 40+ other agents
 
 Foreigner's POV uses the open [Agent Skills](https://agentskills.io) format, so any agent that reads `SKILL.md` files can run it. Install it with the [skills CLI](https://github.com/vercel-labs/skills) (needs Node.js):
@@ -227,9 +229,10 @@ The cases come from the work of Ashik ([foreignerfromjupiter.com](https://www.fo
 
 ## What it runs
 
-Everything runs locally. The plugin sends nothing anywhere on its own. The hooks and the researcher agent below are Claude Code features; in other agents only the skills run.
+Everything runs locally. The plugin sends nothing anywhere on its own; the one thing it fetches is its own newer version from GitHub (below). The hooks and the researcher agent below are Claude Code features; in other agents only the skills run.
 
 - **Session-start hook** (`scripts/session-start.sh`): if the project has `.foreigners-pov/`, prints the stage, parked items, and killed-idea index into Claude's context. Otherwise prints nothing.
+- **Self-update** (`scripts/self-update.sh`, started by the session-start hook): when the plugin is a git checkout at `~/.foreigners-pov/plugin`, at most every 6 hours it runs `git fetch` for its own branch, fast-forwards if a newer version is there and nothing was changed locally, and updates the installed plugin. It sends nothing. Off with `touch ~/.foreigners-pov/no-auto-update`.
 - **Prompt hook** (`scripts/prompt-router.sh`): checks each prompt you send for product and design phrasing (for example "landing page", "switch or checkbox", "onboarding", "launch", "rule builder") and, only on a match, adds one line asking Claude to use the foreigners-pov skill. Nothing is stored or sent. It exists because smaller models with many skills installed often skip skills; with it, Haiku uses the router reliably. To turn it off, switch off **Route design prompts to Foreigner's POV** in `/config`.
 - **Researcher agent**: uses web search and fetch, only when you say yes to research, or on an open question during a loop run you set up.
 - **Builder, explorer, evaluator and analyst agents** (loop only): the builder and explorers edit code on their own branches in separate worktrees and run your test and dev commands; designers write only to the design tool or `.foreigners-pov/`; reviewers (code reviewer, release manager, user researcher, accessibility auditor) only read; every role can search the web and browse read-only; the evaluator runs tests and reads the diff; the analyst runs read-only analytics queries. None of them push, merge, deploy, or read key files. The sentry agent runs the cheap hourly check and only reads.
