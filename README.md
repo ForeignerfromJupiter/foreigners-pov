@@ -44,7 +44,7 @@ claude plugin marketplace add ForeignerfromJupiter/foreigners-pov
 claude plugin install foreigner@foreignerfromjupiter
 ```
 
-Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, twenty-two subagents, and two small hooks (see [What it runs](#what-it-runs)).
+Start a new session (or run `/reload-plugins`) and describe a product problem. You get the router skill, the taste skill, twelve commands, twenty-six subagents, and two small hooks (see [What it runs](#what-it-runs)).
 
 **Updates itself** when the plugin is kept as a git checkout at `~/.foreigners-pov/plugin`: at most every 6 hours a session checks for a newer version in the background, moves forward only, never over local changes, and the next session tells you in one line which version it now runs. To turn it off, `touch ~/.foreigners-pov/no-auto-update`.
 

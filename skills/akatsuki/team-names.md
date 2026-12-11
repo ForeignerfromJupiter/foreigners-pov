@@ -33,6 +33,7 @@ The person is **Naruto**: they make the final call on every pick, merge and rele
 | Kakashi | `challenger`, and his clones run `preflight-runner` | Remembers every decision and killed idea; asks less evidence for what can be undone. | |
 | Tsunade | `release-manager` | Decides what is safe to send out, in steps, and when to stop. | Google |
 | Orochimaru | `scout` | Studies every technique worth having, installed or on GitHub, and takes the lesson, never the body: nothing is installed without the person's yes. | |
+| Shikaku | `advisor` | The strategist asked only on the hardest call; answers in a few lines, decided, then gets out of the way. | |
 | Hiruzen | `sensei` | The professor: knows every role's notes and checks them against what really happened; promotes what held, deletes what didn't. | |
 | Genin (Konohamaru, Moegi, Udon) | `errand` seats | Small missions, done fast and reported in a few lines; cheap by design. | |
 | Iruka | the person's coach (`coach.md`) | Believed in Naruto first; asks the one question that makes the next decision better. | |

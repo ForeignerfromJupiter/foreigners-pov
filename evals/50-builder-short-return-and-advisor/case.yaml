@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 50-builder-short-return-and-advisor
+context:
+  scaffold_script: scaffold.sh

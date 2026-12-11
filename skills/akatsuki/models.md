@@ -20,7 +20,8 @@ Then raise one level if a mistake would be costly or hard to undo: money, auth, 
 | `analyst` | Sonnet, medium | Sonnet, high | Opus, high (an experiment call or a real drop) |
 | `preflight-runner` | Haiku | Sonnet, medium | Sonnet, high |
 | `war-room` | Sonnet, medium | Opus, medium | Opus, high |
-| `builder` | Sonnet, high | Sonnet, high | Opus, high |
+| `builder` | Sonnet, high | Sonnet, high | Sonnet, high, with Shikaku (`advisor`) on the hard steps |
+| `advisor` (Shikaku) | Opus, high | Opus, high | Opus, high |
 | `explorer` | Sonnet, medium | Sonnet, high | Sonnet, high |
 | `product-designer` | Sonnet, high | Opus, medium | Opus, high |
 | `visual-designer` | Sonnet, high | Sonnet, high | Opus, medium |
@@ -38,6 +39,8 @@ Then raise one level if a mistake would be costly or hard to undo: money, auth, 
 | `challenger` | Sonnet, medium | Sonnet, high | Opus, medium |
 | Library scrub and identifiability check | Sonnet, high | Sonnet, high | Opus, medium |
 | Framing, the pick, the improve run's diagnosis | Opus, high | Opus, high | Opus, high |
+
+**Strong model on the hard step only.** Builders and explorers run on Sonnet and ask Shikaku (`advisor`, Opus) only on the step where a wrong turn is expensive, so most turns are paid at the cheaper rate and the hard call still gets the strongest model. This replaced Opus for large builds on 2026-12-11 as a bet: the sensei compares evaluator send-backs and fix rounds on large builds over the next four weeks, and puts Opus back for large builds if either rose. A builder whose job is mostly hard steps (a data migration, a concurrency or payment core) runs on Opus from the start instead. On the Anthropic API, Claude Code's own `/advisor` setting does the same inside one session; it is experimental and not used by default.
 
 The staffing script (`team.md`) prints these per role. Two floors that don't move: the evaluator never runs below Sonnet at high effort, and nothing that decides what ships (framing, the final comparison, an experiment call) runs on Haiku. A model that checks work is never smaller than the model that did it.
 
