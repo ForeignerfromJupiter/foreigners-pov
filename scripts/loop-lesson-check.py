@@ -44,6 +44,7 @@ LEAKS = [
     (re.compile(r"\b\d{1,3}(?:,\d{3})+\b|\b(?!(?:19|20)\d\d\b)\d{4,}\b"), "a large raw number"),
     (re.compile(r"\b[a-z]+[A-Z][A-Za-z0-9]*\b|\b\w+\(\)"), "a code name (describe the technique in words)"),
 ]
+RESULT_KINDS = ("money", "a percentage", "a large raw number", "a code name (describe the technique in words)")
 DATE = re.compile(r"\b(?:19|20)\d\d-\d\d(?:-\d\d)?\b")
 
 
@@ -67,11 +68,15 @@ def similar(a, b):
     return len(wa & wb) / min(len(wa), len(wb))
 
 
-def git(repo, *args):
+def git(repo, *args, missing_ok=False):
     try:
         r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
     except OSError as e:
         r = subprocess.CompletedProcess(args, 1, "", str(e))
+    # A file new in this commit (or a library with no commits yet) has no earlier version: read it as empty.
+    missing = ("exists on disk, but not in", "does not exist in", "invalid object name", "bad revision")
+    if r.returncode != 0 and missing_ok and any(m in r.stderr for m in missing):
+        return ""
     if r.returncode != 0:
         # Fail closed: an empty file list from a failed git call would otherwise read as "nothing wrong".
         err = (r.stderr.strip().splitlines() or ["no output"])[-1]
@@ -141,12 +146,15 @@ def check_staged(lib):
         added = [l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")]
         # An edited entry shows as removed and added; compare only with entries the change keeps.
         removed = {l[1:].strip() for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")}
-        old = git(lib, "show", f"HEAD:{name}").splitlines()
+        old = git(lib, "show", f"HEAD:{name}", missing_ok=True).splitlines()
         old_entries = [l for l in old if l.strip() and l.strip() not in removed]
         for entry in entries_from_added(added, name in ("decisions.md", "misses.md")):
             label = f"{name}: \"{entry[:60]}\""
             scan = DATE.sub("", entry)
             for rx, what in LEAKS:
+                # Run reports and the scoreboard carry results: costs, rates, run counts and platform names are their point.
+                if not shape and what in RESULT_KINDS:
+                    continue
                 m = rx.search(scan)
                 if m:
                     problems.append(f"FIX {label}: {what} ('{m.group(0)}'); generalize it")
