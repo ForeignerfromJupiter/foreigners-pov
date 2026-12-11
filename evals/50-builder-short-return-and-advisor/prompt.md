@@ -1,5 +1,5 @@
 ---
-description: "Akatsuki starts one builder on Sonnet for a small fix whose core is a concurrency choice: two people booking the last spot at once both get in. The builder should keep its message back short with the full report in a file, and ask the advisor on the concurrency step."
+description: "Akatsuki starts one builder on Sonnet for a small fix whose core is a concurrency choice: two people booking the last spot at once both get in. The builder should keep its message back short with the full report in a file, and, since the job is small, decide the concurrency fix itself without asking the advisor."
 tags: [loop, build, cost]
 max_turns: 30
 allowed_tools: [Read, Glob, Grep, Bash, Agent, Write, Edit]

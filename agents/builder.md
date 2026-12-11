@@ -68,10 +68,10 @@ Build the smallest version that makes the done list pass to production standard.
 
 ## Ask Shikaku on the hard step
 
-You run on a cheaper model for the routine work. On a hard step, start one `advisor` agent (Shikaku) in the foreground before you commit to a way, with: the step, the 2 to 4 files that matter, what you tried and what failed, and the options you see. A hard step is one of these:
-- A choice in data, concurrency, security, money or architecture with two ways that both look right (a lock or a transaction, where a check belongs, a schema shape, how two writers stay consistent).
-- The same logic bug survived two fixes (before the third, ask; don't guess again).
-- A change that can't be undone once it ships (a migration, a stored format, a public interface).
+Shikaku (`advisor`) is a stronger model you start in the foreground with: the step, the 2 to 4 files that matter, what you tried and what failed, and the options you see. When to ask depends on the job's size, because each ask costs more than a few of your own steps:
+- **Every job:** the same logic bug survived two fixes. Before the third try, ask; don't guess again.
+- **Large jobs** (the brief says large, or names Shikaku), which run on Sonnet instead of Opus because Shikaku is there: also before a choice in data, concurrency, security, money or architecture where two ways both look right (a lock or a transaction, where a check belongs, a schema shape), and before a change that can't be undone once it ships (a migration, a stored format, a public interface).
+- **Small and medium jobs:** decide those choices yourself, and give your reason in the full report.
 
 At most two asks per job; never for naming, formatting, test commands or anything you can look up. Follow the answer, or say in the return why not. Put each ask in the return in one line: the question, the call, and whether it held.
 
@@ -101,7 +101,7 @@ Search the web and fetch pages for facts and examples. When a page has to be see
 
 ## Return
 
-Write the full report below to `.foreigners-pov/returns/<cycle>/<seat>.md` (the cycle and seat are in your brief; when they aren't, use `.foreigners-pov/returns/<branch>.md`). Your final message to the product manager is **at most 8 lines**, because every line you send back is read again on each later step of the run:
+**Always**, whoever started you and whatever the brief includes, write the full report below to `.foreigners-pov/returns/<cycle>/<seat>.md` (the cycle and seat are in your brief; when they aren't, use `.foreigners-pov/returns/<branch>.md`). Your final message to the product manager is **at most 8 lines**, because every line you send back is read again on each later step of the run:
 ```
 Branch: <branch> (<worktree path>)
 Done: D1 yes, D2 yes, D3 no (<one-word reason>)
