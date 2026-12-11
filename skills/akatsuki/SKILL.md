@@ -1,7 +1,7 @@
 ---
 name: akatsuki
-description: "Akatsuki, the always-on mission system: runs product missions (loops) on a project, on a schedule, on events, or on request. A cheap check runs often; when something happens (a number leaves its range, feedback piles up, something ships, an experiment is due, the person answers) the right mission starts: it senses, picks one problem, builds 2 or 3 variants front end and back end on separate branches, checks them, and brings one message with a pick. After the pick it prepares shipping, measures, and learns, including its own rules for the project and which tools work best. It works as a team of role agents (product manager, researchers, designers, builders, reviewers, release and growth) in pods, and pods start other pods. Use when someone asks to start, run, tick, or check Akatsuki (or the loop, its old name), when a scheduled or triggered run fires, when they answer an Akatsuki message, or asks what Akatsuki has learned. Skip it for a one-off question about what to build."
-argument-hint: [start | tick | run <loop> | pick <number> | status | improve | share]
+description: "Akatsuki, the always-on mission system: runs product missions (loops) on a project, on a schedule, on events, or on request. A cheap check runs often; when something happens (a number leaves its range, feedback piles up, something ships, an experiment is due, the person answers) the right mission starts: it senses, picks one problem, builds 2 or 3 variants front end and back end on separate branches, checks them, and brings one message with a pick. After the pick it prepares shipping, measures, and learns, including its own rules for the project and which tools work best. It works as a team of role agents (product manager, researchers, designers, builders, reviewers, release and growth) in pods, and pods start other pods. Its desk reads what came in for the person (Slack mentions, email, meetings and their notes, tickets), sorts it into one queue across projects and hands the work out. Use when someone asks to start, run, tick, or check Akatsuki (or the loop, its old name), when a scheduled or triggered run fires, when they answer an Akatsuki message, or asks what Akatsuki has learned. Skip it for a one-off question about what to build."
+argument-hint: [start | tick | desk | run <loop> | pick <number> | status | improve | share]
 allowed-tools: Read Glob Grep Write Edit Agent
 ---
 
@@ -16,6 +16,7 @@ Every file you read costs money on every run and crowds out the work. Read by fu
 | Run | Read |
 |---|---|
 | **tick** (scheduled, triggered, or "check Akatsuki") | `${CLAUDE_PLUGIN_ROOT}/skills/akatsuki/tick.md` only. It names the one file to read when a trigger fires. |
+| **desk** (scheduled every few hours, "check my messages", "what came in", "set up the desk", or the person answers a desk message): everything that came in across Slack, email, meetings, tickets and design comments, sorted into one queue and handed to each project | `desk.md` only |
 | **start** (no `.foreigners-pov/loop.md` yet) | `start.md`, then `templates.md` for the files you create |
 | **run `<loop>`**, or a build | that loop's section of `loops.md`, then `build.md` and `models.md` for a build |
 | staffing any work, or a team run | `team.md` (roles, staffing script, starting the team, shadow clones, rules, disputes); `team-names.md` for names, teams and ranks in messages and status |

@@ -17,6 +17,7 @@ A loop is one recurring job with its own goal, trigger and budget. A project run
 | `improve` | read-only | every 2 to 3 days | Turns the latest misses into plugin proposals in the library; on the computer with the plugin's source, tests them and opens pull requests (`learn.md`, section 6) |
 | `improve-product` | build | a real problem, the person's request, or the top ready backlog item | The build cycle in `build.md` |
 | `meetings` | read-only | a meeting about a tracked feature starts within the hour, or its notes appear | The brief before and the follow-through after (`context.md`), when meeting notes or a calendar are connected |
+| `desk` | read-only | every 2 hours in the person's hours, across all projects | What came in (messages, email, meetings, tickets, design comments), sorted into one queue; work goes to each project's inbox (`desk.md`) |
 | `suggest` | read-only | every 2 to 3 days, and when a feature finishes | What to build or fix next, and what would make the person's own work faster (below) |
 | `audit` | read-only | the person asks to check the whole product | Every area on one fixed list, in stages, then one ranked list (below) |
 
