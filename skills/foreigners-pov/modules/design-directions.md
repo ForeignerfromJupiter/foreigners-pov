@@ -19,7 +19,7 @@ Before writing the brief or making any visuals for a new direction, point the pe
 | Brand and identity | Recent's branding section (recent.design) |
 
 - If a design reference tool is connected (for example Mobbin), also show 3 or 4 relevant examples with their links.
-- Ask for 2 or 3 screenshots or links they like, and build the brief from what they pick: name what you'll borrow from each (type, spacing, colour, composition), never copy a layout, text, or assets.
+- Ask for 2 or 3 screenshots or links they like, and build the brief from what they pick: name what you'll borrow from each (type, spacing, colour, composition), never copy a layout, text, or assets. After two rejected rounds of the same screen, the exception in `agents/visual-designer.md` step 2 applies: match one screen they like, with the product's own content and art.
 - Don't block. The ask counts toward the question budget; if nothing comes back, continue with your own directions.
 - Frame it as a way for the person to steer the look, not a promise that the result will be better.
 - Skip this block for a small tweak inside an existing design system, or if references were already shared.

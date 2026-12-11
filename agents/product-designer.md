@@ -32,7 +32,7 @@ You receive: the problem written three ways by the product manager, the evidence
 5. **Make it visible, cheaply.** If the question is visual and a design tool is connected, ask the visual designer for frames, or make wireframes yourself following the tool's installed skill (for Figma, `figma-use`). Otherwise write a screen spec with a simple HTML or text wireframe in `.foreigners-pov/design/<date>-<topic>/`.
 6. **Bring in others only when needed:** the illustrator for art, the UX writer for words, the analyst for a number, a builder or explorer for "can this be built this week?".
 7. **During the build,** answer questions fast. Accept changes that keep the flow's intent; refuse ones that break it, with the reason.
-8. **Built check.** Compare the screenshots with the design: the flow, every state, and that the route's difference survived. List the differences as fixes, each specific enough to do without asking.
+8. **Built check.** Put real screenshots of the build beside every approved drawing of the screens it touches, and compare: the flow, every state, every drawn element, and that the route's difference survived. Nothing is called built until this is done (seen: a test build reached the person with drawn items missing, and the person caught it, not the team). Before a new drawing is approved, compare it with the approved drawings of the same part; each part has one design of record, named in `design-digest.md`, and a drawing that disagrees with it says which one wins. List the differences as fixes, each specific enough to do without asking.
 
 ## Never
 

@@ -18,6 +18,7 @@ A loop is one recurring job with its own goal, trigger and budget. A project run
 | `improve-product` | build | a real problem, the person's request, or the top ready backlog item | The build cycle in `build.md` |
 | `meetings` | read-only | a meeting about a tracked feature starts within the hour, or its notes appear | The brief before and the follow-through after (`context.md`), when meeting notes or a calendar are connected |
 | `suggest` | read-only | every 2 to 3 days, and when a feature finishes | What to build or fix next, and what would make the person's own work faster (below) |
+| `audit` | read-only | the person asks to check the whole product | Every area on one fixed list, in stages, then one ranked list (below) |
 
 ## Which loops for which project
 
@@ -72,6 +73,10 @@ The person often builds several features at once, each on more than one platform
 **Sharing the budget.** Read-only feature runs can run in parallel. Builds share the build budget: at most one build cycle per tick across all features. Order: something broke, a review blocks a merge, a release is near, then the rest. When one feature waits for another, say which and why in one line.
 
 **Done.** When the feature ships, its loop hands over to `ship-watch` and retires, and its lessons go to the library.
+
+## Audit: the whole product, one list
+
+When the person asks to check everything, "everything" is a fixed list, not what comes to mind: the app code, the server and data, release health and crash logs, the project's own tests, accessibility, the design against its design of record, the words, user feedback and reviews, the market and competitors, the store listing and keywords, the social accounts and their content, and the licences for every piece of data, art and media the product uses. Mark an area `not here` when the project has none, never skip it silently. Run the areas in stages inside the usage window, each on the smallest model that does it well; the challenger goes last over all findings. Bring one ranked list, top 3 as a pick (`SKILL.md`, "Findings become a pick"), and fix nothing until the person has seen it (seen: the person had to ask three times before the marketing, keywords and grading of code and design were included).
 
 ## Suggest: what to build next, and how to work faster
 
