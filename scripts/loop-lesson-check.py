@@ -44,6 +44,7 @@ LEAKS = [
     (re.compile(r"\b\d{1,3}(?:,\d{3})+\b|\b(?!(?:19|20)\d\d\b)\d{4,}\b"), "a large raw number"),
     (re.compile(r"\b[a-z]+[A-Z][A-Za-z0-9]*\b|\b\w+\(\)"), "a code name (describe the technique in words)"),
 ]
+RESULT_KINDS = ("money", "a percentage", "a large raw number", "a code name (describe the technique in words)")
 DATE = re.compile(r"\b(?:19|20)\d\d-\d\d(?:-\d\d)?\b")
 
 
@@ -151,6 +152,9 @@ def check_staged(lib):
             label = f"{name}: \"{entry[:60]}\""
             scan = DATE.sub("", entry)
             for rx, what in LEAKS:
+                # Run reports and the scoreboard carry results: costs, rates, run counts and platform names are their point.
+                if not shape and what in RESULT_KINDS:
+                    continue
                 m = rx.search(scan)
                 if m:
                     problems.append(f"FIX {label}: {what} ('{m.group(0)}'); generalize it")
