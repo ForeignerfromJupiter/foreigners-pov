@@ -14,7 +14,7 @@ The desk lives on this computer in `~/.foreigners-pov/desk/`. It is never in a r
 
 `desk.md`, written once with the person at setup and kept current:
 ```
-Me: <the names and handles people use for the person, e.g. @ashik, "Ashik", their email>
+Me: <the names and handles people use for the person, e.g. @sam, "Sam", their email>
 Groups: <channels, groups and lists that are the person's work, e.g. #design-team, #app-releases>
 Topics: <words that make a message the person's business even without a mention, e.g. design, onboarding, the product's name>
 Projects: <name> = <folder> | belongs: <channels, repos, ticket projects, words> (one line each; "none" items stay on the desk)
