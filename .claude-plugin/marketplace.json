@@ -1,0 +1,18 @@
+{
+  "name": "foreignerfromjupiter",
+  "description": "Plugins by Ashik (Foreigner From Jupiter)",
+  "owner": {
+    "name": "Ashik",
+    "url": "https://www.foreignerfromjupiter.com/"
+  },
+  "plugins": [
+    {
+      "name": "foreigner",
+      "source": "./",
+      "description": "Foreigner's POV: stage-aware designer-founder partner. Reframe, dissect, define good, research, converge, stress test, pre-flight, launch, retro, with a project brain that remembers killed ideas."
+    }
+  ],
+  "renames": {
+    "design-founder": "foreigner"
+  }
+}
